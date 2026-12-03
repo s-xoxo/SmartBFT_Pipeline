@@ -1,0 +1,84 @@
+// Copyright IBM Corp. All Rights Reserved.
+//
+// SPDX-License-Identifier: Apache-2.0
+//
+
+package test
+
+import (
+	"strings"
+	"sync"
+	"testing"
+	"time"
+
+	"github.com/hyperledger/SmartBFT/pkg/api"
+	"github.com/stretchr/testify/require"
+	"go.uber.org/zap"
+	"go.uber.org/zap/zapcore"
+)
+
+// slowWAL takes a while to append a record, as a disk that is slow to sync does.
+type slowWAL struct {
+	api.WriteAheadLog
+	delay time.Duration
+}
+
+func (w *slowWAL) Append(entry []byte, truncateTo bool) error {
+	time.Sleep(w.delay)
+	return w.WriteAheadLog.Append(entry, truncateTo)
+}
+
+// TestFirstProposalOfNewViewReachesSlowFollower makes sure that the first proposal of a new view is decided in that
+// view when one of the followers starts the view a little later than the leader.
+// With 4 nodes and the leader of view 0 gone, the three nodes left are exactly a quorum, so the leader of view 1
+// needs the votes of both followers. Node 4 writes its new view record slowly, and the leader's pre-prepare, which
+// follows the new view message at once, arrives while node 4 is still in between the two views.
+func TestFirstProposalOfNewViewReachesSlowFollower(t *testing.T) {
+	t.Parallel()
+	network := NewNetwork()
+	defer network.Shutdown()
+
+	testDir := t.TempDir()
+
+	var lock sync.Mutex
+	var viewsStarted []string // the views that node 2 started
+
+	numberOfNodes := 4
+	nodes := make([]*App, 0, numberOfNodes)
+	for i := 1; i <= numberOfNodes; i++ {
+		n := newNode(uint64(i), network, t.Name(), testDir, false, 0)
+		nodes = append(nodes, n)
+	}
+	nodes[1].Consensus.Logger = nodes[1].logger.Desugar().WithOptions(zap.Hooks(func(entry zapcore.Entry) error {
+		if strings.Contains(entry.Message, "Starting view with number") {
+			lock.Lock()
+			viewsStarted = append(viewsStarted, entry.Message)
+			lock.Unlock()
+		}
+		return nil
+	})).Sugar()
+	nodes[3].Consensus.WAL = &slowWAL{WriteAheadLog: nodes[3].Consensus.WAL, delay: 200 * time.Millisecond}
+	startNodes(nodes, network)
+
+	nodes[0].Disconnect() // the leader of view 0 goes away
+	lock.Lock()
+	viewsStarted = nil
+	lock.Unlock()
+
+	start := time.Now()
+	for i := 1; i < numberOfNodes; i++ {
+		nodes[i].Submit(Request{ID: "1", ClientID: "alice"})
+	}
+	for i := 1; i < numberOfNodes; i++ {
+		select {
+		case <-nodes[i].Delivered:
+		case <-time.After(3 * time.Minute):
+			t.Fatalf("node %d didn't deliver the request", i+1)
+		}
+	}
+	t.Logf("the request was delivered %s after it was submitted", time.Since(start))
+
+	lock.Lock()
+	defer lock.Unlock()
+	require.Len(t, viewsStarted, 1, "the request should be decided in view 1, but node 2 started %v", viewsStarted)
+}
