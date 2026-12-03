@@ -81,6 +81,7 @@ AdaptiveBatch      bool          // false = 원본 동작 (기본값)
 | 5 | `feat/state-wal-window` | `WindowMark` 레코드, 절단 규칙, `Restore` 다중 in-flight 복원 | `PipelineDepthMax` | 4 |
 | 6 | `feat/viewchange-multi-inflight` | `repeated in_flight`, 연속 prepared 접두사 복구 규칙, 폐기 접미사 인증서 파기(D1), `commitInFlightProposal` 반복, 뒤처진 리더 sync→재시작 경로 테스트 | `PipelineDepthMax` | 5 |
 | — | `fix/view-start-race` | 리더 재전송에 자기 prepare 포함(뷰 시작 시 첫 pre-prepare·prepare 유실 복구), 리더 분리 뷰 체인지 테스트 | `PipelineDepthMax` (>1) | 6 |
+| — | `fix/follower-window` | 수용 창 `[low, low+4W]`(처리 창은 `[low, low+W)` 유지, 그 위는 보관), 하트비트 sync 임계값 `ourSeq + 4W < hb.Seq`, 피어별 지연 통합 테스트 | `PipelineDepthMax` (>1) | 4, 6 |
 | 7 | `feat/config-barrier` | 설정 트랜잭션 전후 파이프라인 flush, 팔로워 측 거부 규칙 | `PipelineDepthMax` | 4 |
 | 8 | `feat/api-prev-proposal` | `pkg/api` 에 직전 제안 헤더를 받는 `*After` 메서드 추가 (Fabric 파급) | `PipelineDepthMax` | 4 |
 | 9 | (fabric) `feat/smartbft-pipeline-verifier` | `verifier.go`/`assembler.go` 의 `*After` 구현, 배리어 신호, `Options` proto 필드, `go.mod` replace → 포크, 채널 설정에 `PipelineDepthMax` 노출 | Fabric 채널 설정 | 7, 8 |

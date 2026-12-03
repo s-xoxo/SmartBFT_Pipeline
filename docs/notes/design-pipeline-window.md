@@ -16,7 +16,7 @@
 
 | 영역 | 변경 | 절 |
 |---|---|---|
-| `internal/bft/view.go` | 2슬롯(`current/next`) 상태기계를 `slots map[seq]*seqState` 윈도우로 재구성. 라우팅 `[low-W, low) / [low, low+W] / 그 밖`, `processPrepares/processCommits` 의 블로킹 루프를 슬롯별 non-blocking 스텝으로, in-order Decide 게이트, `ViewSequences` 에 low watermark 발행, prev 재전송 링(W개), **팔로워 prepare 선행 조건 D2**, **리더 pre-prepare 재브로드캐스트(W>1 전용)**, `GetMetadata/Propose` 가 `head` 기준 | §3 §4 §5 |
+| `internal/bft/view.go` | 2슬롯(`current/next`) 상태기계를 `slots map[seq]*seqState` 윈도우로 재구성. 라우팅 `[low-W, low) / [low, low+W] / 그 밖` (2026-12-03 `fix/follower-window`: 수용 상한 `low+A`, A=1(W=1)·4W(W>1), §19), `processPrepares/processCommits` 의 블로킹 루프를 슬롯별 non-blocking 스텝으로, in-order Decide 게이트, `ViewSequences` 에 low watermark 발행, prev 재전송 링(W개), **팔로워 prepare 선행 조건 D2**, **리더 pre-prepare 재브로드캐스트(W>1 전용)**, `GetMetadata/Propose` 가 `head` 기준 | §3 §4 §5 |
 | `internal/bft/controller.go` | `leaderToken` 을 cap W 세마포어로, `propose()` 를 `proposerLoop` 고루틴으로 분리, 회수 규칙 R1–R7, `decide` 로테이션 경로 중복 발급 수정, drain 루프 3곳, `maybePruneInFlight` → `clearUpTo`, 전달 후 `InFlight.pruneDelivered` | §6 |
 | `internal/bft/requestpool.go` | 예약 상태(`requestItem.reserved`), `Reserve/UnreserveAll` (신규), `NextRequests` 가 예약 건 건너뜀 | §7 |
 | `internal/bft/util.go` | `InFlightData` 를 `map[seq]` 로 다중화, `StorePrepares(view, seq)` 가 인자 사용, `clearUpTo/pruneDelivered` (신규) | §8 |
@@ -53,7 +53,7 @@
 | `View.processCommits` `:550-582` → `stepCommits(slot)` (신규) | 서명 검증 고루틴은 유지(`:570-572`), 결과를 뷰 단일 채널 `verifiedSigs` 로 받음(seq 태그) | 검증 결과 도착이 `run` 의 select 를 깨우므로 현재의 `validVotes` case(`:573`) 와 동치 |
 | `View.prepared` `:333-357` + `decide` `:882-888` + `startNextSeq` `:890-932` → `onCommitQuorum(slot)` + `tryDeliver()` (신규) | 정족수 시 로그·메트릭, **slot.seq == low 일 때만** `advanceLow()`(= startNextSeq 의 ++/Store/로그) 후 `Decider.Decide` | W=1: 정족수가 차는 슬롯은 항상 `low` → 즉시 전달. 로그 순서 `"%d processed commits…"` → `"Deciding on seq %d"` → `"Sequence: %d-->%d"` → `Decide` 동일 |
 | `View.handlePrevSeqMessage` `:749-787` | `prevPrepareSent/prevCommitSent` 대신 `slots[s].prepareSent/commitSent` | W=1: 링 크기 1 = 직전 seq. §2.3 의 예외 1 참고 |
-| `View.discoverIfSyncNeeded` `:789-849` | **변경 없음** | 같은 뷰의 commit 이 여기 오는 경로는 `:231` 분기(수용 구간 밖)뿐이고, 수용 구간이 `[low, low+W]` 이면 그런 commit 은 항상 `seq > low+W ≥ low+1` 이어서 `:839` 조건(`vote.seq <= ProposalSequence`)은 거짓 → 동작 동일 |
+| `View.discoverIfSyncNeeded` `:789-849` | **변경 없음** | 같은 뷰의 commit 이 여기 오는 경로는 `:231` 분기(수용 구간 밖)뿐이고, 수용 구간이 `[low, low+W]` (§19 이후 `[low, low+A]`) 이면 그런 commit 은 항상 `seq > low+W ≥ low+1` 이어서 `:839` 조건(`vote.seq <= ProposalSequence`)은 거짓 → 동작 동일 |
 | `View.verifyProposal` `:584-635` | `:603` `md.LatestSequence != v.ProposalSequence` → `!= slot.seq`; `:608` `md.DecisionsInView != v.DecisionsInView` → `!= v.expectedDecisions(slot.seq)` (§6.7) | W=1: 처리되는 슬롯은 `low` 만 → `slot.seq == ProposalSequence`, `expectedDecisions(low) == DecisionsInView`. 로그 문자열·에러 문자열 동일 |
 | `View.GetMetadata` `:935-963` | `LatestSequence: v.head`, `DecisionsInView: expectedDecisions(head)`; `seqLock` 보호 | W=1: 토큰이 있으면 in-flight 0 ⇒ `head == low` (I2) → 현재와 같은 값. 로그 `"GetMetadata with view %d, seq %d, dec %d"` 동일 |
 | `View.Propose` `:989-1015` | `seq := v.ProposalSequence` (`:995`) → `seq := v.head; v.head++` | 위와 같은 이유로 동일 seq |
@@ -347,7 +347,7 @@ func (v *View) advanceLow() {
 - `ViewSequences.Store` 는 (a) `NewProposer` (`util.go:313-316`, 값 = 시작 seq = low), (b) `advanceLow` (= 새 low), (c) `run` 종료 defer (`ViewActive:false`). 세 곳 모두 **low watermark** 를 발행하므로 W=1 과 값이 같다.
 - 독자 3곳이 수정 없이 동작하는 이유:
   1. 리더 하트비트 `heartbeatmonitor.go:355-358` 는 `ProposalSeq` 를 `HeartBeat.Seq` 에 싣는다 → low_L.
-  2. 팔로워 `handleHeartBeat :232-251` 은 `ourSeq+1 < hb.Seq → Sync`, `ourSeq+1 == hb.Seq → followerBehind`. 두 노드의 low 차이는 **전달 지연** 차이이고 파이프라인 깊이와 무관하다(각 seq 의 전달은 각자의 commit 정족수 시점). 또한 리더의 pre-prepare/prepare/commit 을 하트비트로 변환하는 `controller.go:318-320, 350-361` 은 `Seq = proposalSequence(m)`(= head 부근)를 싣지만 `handleHeartBeat :233` 의 `if active && !artificial` 가드로 **인공 하트비트는 seq 비교를 건너뛴다**. 따라서 head 가 비교에 쓰이는 일은 없다 (I10).
+  2. 팔로워 `handleHeartBeat :232-251` 은 `ourSeq+1 < hb.Seq → Sync`, `ourSeq+1 == hb.Seq → followerBehind`. 두 노드의 low 차이는 **전달 지연** 차이이고 파이프라인 깊이와 무관하다(각 seq 의 전달은 각자의 commit 정족수 시점). 또한 리더의 pre-prepare/prepare/commit 을 하트비트로 변환하는 `controller.go:318-320, 350-361` 은 `Seq = proposalSequence(m)`(= head 부근)를 싣지만 `handleHeartBeat :233` 의 `if active && !artificial` 가드로 **인공 하트비트는 seq 비교를 건너뛴다**. 따라서 head 가 비교에 쓰이는 일은 없다 (I10). **정정(2026-12-03, §19):** "low 차이는 파이프라인 깊이와 무관" 은 틀렸다. 실제 네트워크는 피어별 스트림이라 느린 팔로워는 리더 스트림을 다른 팔로워의 투표보다 먼저 읽고, 리더는 그 팔로워 없이 정족수로 전진하므로 low 차이가 W 근처까지 벌어진다. 하트비트 규칙은 `ourSeq + A < hb.Seq → Sync`, `ourSeq < hb.Seq → followerBehind` 로 일반화했다(W=1 은 A=1 로 원문과 동일).
   3. `respondToStateTransferRequest controller.go:334-348` → `Sequence: low`; `sync() :664` 의 `response.Seq == latestDecisionSeq+1` 은 low 의 의미 그대로; `run :506-510` 의 재시작 seq 도 low → 새 뷰가 low 부터 다시 제안(in-flight 는 풀에 남아 재제안).
 
 ### 3.8 prev 링과 `handlePrevSeqMessage`
@@ -755,7 +755,7 @@ test-harness 노트의 15개(이 체크아웃 위치): `"%d collected %d prepare
 7. **`StoreProposal` 의 seq 추출** — 메타데이터 언마셜(실패 시 키 0) vs 시그니처를 `StoreProposal(seq, prop)` 로 바꾸고 `state.go:58-67, 161, 221` 세 호출자를 수정(`state.go` 는 브랜치 5 영역). (권고: 메타데이터 추출; 운영 경로에서 메타데이터는 항상 유효.)
 8. **prev 응답의 baseline 결함 재현 여부** (§2.3-1) — 슬롯 정확 응답(권고) vs 결함 복제.
 9. **`Reserve` 키 계산 비용** — `RequestInspector.RequestID` 를 배치마다 호출. Fabric 의 `RequestID` 는 envelope 파싱이다. 대안: `NextRequests` 가 `RequestInfo` 도 반환(인터페이스 변경 폭 확대). (권고: 현 안; 리더가 어차피 `VerifyProposal` 에서 같은 파싱을 한다.)
-10. **팔로워 수용 구간 W+1 칸** (§3.3) — `[low, low+W]` 수용/`[low, low+W)` 처리 분리가 맞는지 확인. 대안 `[low, low+W)` 만 수용은 W=1 에서 baseline 의 `next` 슬롯을 없애 즉시 회귀한다. (권고: W+1.)
+10. **팔로워 수용 구간 W+1 칸** (§3.3) — `[low, low+W]` 수용/`[low, low+W)` 처리 분리가 맞는지 확인. 대안 `[low, low+W)` 만 수용은 W=1 에서 baseline 의 `next` 슬롯을 없애 즉시 회귀한다. (권고: W+1.) → 2차 벤치 발견 A 로 W>1 의 수용 상한을 `low+4W` 로 넓힘(§19).
 11. **`view_in_flight_proposals` 의 의미** — PR #2 의 정의(pre-prepare 수신~전달)는 팔로워에서도 W 까지 오른다. 리더 전용 "제안~전달" 게이지를 따로 둘지. (권고: 그대로; 벤치는 로그 차이로 계산.)
 12. **간극 지속 시 추가 sync 트리거** — W>1 에서 pre-prepare 간극이 재브로드캐스트로도 메워지지 않으면(리더 교체 직전 등) 기존 하트비트 behind 카운터에만 의존. (권고: 추가 없음; 뷰 체인지가 해결.)
 
@@ -777,3 +777,26 @@ test-harness 노트의 15개(이 체크아웃 위치): `"%d collected %d prepare
 - **`Batcher.Reset` 순서**: 설계 편차가 아니라 proposer 고루틴 분리가 드러낸 순서 의존성으로 재분류. [leader-token-flow.md](leader-token-flow.md) 회수 규칙에 **R8 (배처 열기 → 뷰 시작 → 토큰 발급)** 로 기록. PR 본문의 "차이 2" 는 그대로 두되 이 문서가 정본.
 - **히스토그램 판정 방식**: 승인. 논문 서술은 **"pre-prepare / prepare / commit / view-data / new-view 메시지 수가 원본과 정확히 일치"** 만 본문에, 범위 비교 종류(assist 응답, state transfer, view-change 재전송, heartbeat)는 각주로.
 - **D1 과 `InFlightData`**: 코드 확인 결과 뷰 체인지 경로에 clear 지점이 없어 W>1 에서 폐기 접미사 항목이 남는다. feat 6 요구 사항으로 확정(`clearAbove(low)` in `changeView`). 상세: [viewchange-trace.md](viewchange-trace.md) "D1 코드 확인".
+
+## 19. 수용 창 확장 — `fix/follower-window` (2026-12-03, 리뷰 10라운드)
+
+**문제(2차 벤치 발견 A).** 수용 창 `[low, low+W]` 은 팔로워 자신의 low 기준이다. 인메모리 테스트 네트워크는 전역 FIFO 하나라 모든 노드가 같은 순서로 메시지를 보지만, 실제 네트워크는 **피어별 스트림**이다. 느린 팔로워는 리더 스트림(pre-prepare)을 다른 팔로워의 투표보다 먼저 읽고, 리더는 그 팔로워 없이 정족수(2f+1)로 전진한다. 팔로워 low 가 리더 low 보다 2 이상 뒤처지는 순간 리더의 새 pre-prepare(`≤ 리더 low + W − 1`)가 팔로워 창 밖이 되어 버려지고, 간극 뒤 순번을 처리할 수 없어 f+1 commit 을 본 뒤 sync 로만 회복한다. sync 동안 지나간 pre-prepare 를 또 놓치므로 파도마다 반복된다. 하트비트 규칙 `ourSeq+1 < hb.Seq → Sync` 도 같은 팔로워를 즉시 sync 로 보낸다(§12 I10 의 "깊이와 무관" 가정이 틀렸음).
+
+**결정(PBFT 워터마크 방식).** `seq < low` 는 prev 링 또는 폐기, `seq ≥ low` 는 **메모리 상한 `low + A` 까지 보관**, 처리는 `[low, low+W)` 그대로.
+
+| | W=1 | W>1 |
+|---|---|---|
+| 수용 상한 A (`acceptDepth`) | 1 → `{S, S+1}` (baseline 과 동일) | `storedWindows × W` = 4W |
+| 처리 구간 | `[low, low+1)` | `[low, low+W)` (D2 접두사 규칙 불변) |
+| 하트비트: 즉시 sync | `ourSeq + 1 < hb.Seq` | `ourSeq + 4W < hb.Seq` |
+| 하트비트: `followerBehind` | `ourSeq + 1 == hb.Seq` | `ourSeq < hb.Seq ≤ ourSeq + 4W` |
+
+- 상한을 넘는 메시지는 지금처럼 버리고 `discoverIfSyncNeeded` 로 간다. 슬롯 수 상한은 `W(prev) + 4W + 1`.
+- 보관만 한 pre-prepare 는 WAL 에 쓰지 않는다. WAL 저장·prepare 송신은 슬롯이 처리 구간에 들어와 접두사 조건을 만족할 때(`stepWindow`) 일어나므로 feat 5 의 `C+W` 복원 상한, feat 6 의 in-flight 접두사 규칙은 그대로다.
+- 안전성: 수용 범위는 "무엇을 기억하는가" 만 바꾸고 "언제 투표하는가"(D2, 슬롯당 pre-prepare 1개, 송신자당 1표)는 바꾸지 않는다. 바이잔틴 리더가 채울 수 있는 메모리는 `4W` 슬롯으로 유한하다.
+- `followerBehind` 는 진행이 있으면 `behindCounter` 가 리셋되므로, 뒤처졌지만 따라오는 팔로워는 sync 하지 않고, 멈춘 팔로워만 `NumOfTicksBehindBeforeSyncing` 틱 뒤 sync 한다.
+- **하지 않은 것(리뷰 결정 "지금은 아님"):** 보관한 pre-prepare + commit 정족수만으로 sync 없이 따라잡기(투표를 놓친 순번의 commit 인증서 재전송이 필요), 간극 발견 시 pre-prepare 요청 메시지.
+
+**코드.** `internal/bft/util.go` `storedWindows`, `acceptDepth(depth)`; `view.go` `processMsg` 의 상한 `low + v.acceptDepth()`; `heartbeatmonitor.go` `HeartbeatMonitor.PipelineDepth` + `handleHeartBeat`; `pkg/consensus/consensus.go` 에서 `EffectivePipelineDepth()` 주입.
+
+**테스트.** `TestViewSlotRouting`(경계 `low+4W` 수용, `low+4W+1` 거부; W=1 은 `low+1`/`low+2`), `TestViewKeepsPrePreparesAboveWindow`, `TestFollowerBehindPipelined`, 통합 `TestPipelineFollowerBehindKeepsUp`: 인메모리 네트워크에 **피어별 스트림 지연**을 만드는 `laggingHandler`(노드 4 가 팔로워 2·3 의 투표를 2W 순번 늦게 받음)로 발견 A 를 재현한다. 옛 창에서는 실패(폐기 로그, 노드 4 가 sync 로 따라옴), 새 창에서는 sync 0·폐기 0 으로 전 순번을 순서대로 전달한다.

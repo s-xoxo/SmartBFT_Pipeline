@@ -128,3 +128,17 @@ PR #7 → merge `e845b957`. 커밋 6개(a D1·복원, b proto·뷰 체인저, c 
 - 1차 전체 실행은 Mac 유휴 슬립으로 폐기(`caffeinate -is` 로 재실행; 노드가 `clock_jump_ms` 기록).
 
 **결정 요청:** (1) 발견 A 의 (i) 를 `fix/follower-window` 로 feat 7 전에 넣을지, (2) 발견 B 의 upstream 이슈 게시, (3) adaptive-depth 목표 함수는 발견 A 수정 후 ※ 없는 매트릭스를 다시 뽑은 뒤 정하는 것이 맞는지.
+
+## 10라운드 — 발견 A·B 판정, 재측정 순서 (리뷰 수신, 실행 2026-12-03)
+
+1. **`fix/follower-window` 승인 — PBFT 워터마크 방식.** `seq < low` 는 버림, `seq ≥ low` 는 메모리 상한(4W 슬롯)까지 보관, 처리는 `[low, low+W)`. 상한 초과는 버림. W=1 은 `{S, S+1}` 유지(바이트 동일). "보관한 pre-prepare + commit 정족수로 sync 없이 따라잡기" 는 지금은 하지 않음. **병합 기준:** RTT 0 에서 W∈{2,4,8} 이 15 s 를 ※(팔로워 sync) 없이 완주, 느린 팔로워 2개(GOMAXPROCS 1) 주입 셀 추가.
+2. **발견 B upstream 보고 승인.** 조건은 #752 와 동일: baseline 만으로 재현, 제목은 현상("First pre-prepare after view change lost when it arrives before followers install the new view; recovery waits for ViewChangeTimeout"), 수정안은 제안으로(PR #8 의 재전송 또는 뷰 설치 전 도착 메시지 버퍼링). 재현은 bench 가 아니라 upstream `test/` 하네스로 작성, #752 상호 참조. 논문: 두 건을 "연구 과정에서 발견·보고한 원본 결함" 으로 묶고, B 는 부수 결과(W=4 2.68 s vs W=1 30.6 s). Fabric 크래시 셀은 baseline 과 "W=1 + 재전송" 둘 다 측정.
+3. **adaptive-depth 목표 함수는 재측정 뒤 결정.** N=7, N=10 셀 추가. N² 메시지에서도 무릎(knee)이 안 보이면 적응형 깊이를 "팔로워 뒤처짐 완화"(리더가 prepare 도착 분포로 뒤처짐을 감지해 W 를 낮춤)로 좁힌다.
+4. 순서: `fix/follower-window` → 재측정(※ 없는 매트릭스 + N 스윕 + 크래시 셀 baseline/W=1/W=4) → upstream 이슈 2 → feat 7 config-barrier → 8 → 9 → Fabric 1차 → adaptive-batch 조정 → feat 10.
+
+### 실행 중 내린 선택 (사용자 위임 "너가 선택하고", 2026-12-03)
+
+- **하트비트 임계값을 `fix/follower-window` 에 포함.** 수용 창만 넓히면 `handleHeartBeat` 의 `ourSeq+1 < hb.Seq → Sync` 가 같은 팔로워를 sync 로 보내 효과가 없다. 같은 상수(`acceptDepth`)로 두 규칙을 묶음. W=1 은 A=1 로 원문 그대로.
+- **발견 B 는 새 이슈가 아니라 upstream [#810](https://github.com/hyperledger/SmartBFT/issues/810) 의 코멘트로 보고.** 2026-12-02 에 upstream 메인테이너가 같은 현상("A message of a new view that arrives before the node starts that view is lost")을 이슈로 올렸다. 중복 이슈 대신 재현 조건(N=4, 리더 정지, 3 노드 생존)과 복구 시간 수치를 그 이슈에 보탠다.
+- **#752 는 upstream 에서 수정 완료**(2026-11-04, upstream PR #753).
+- **upstream sync 는 feat 7 뒤로 미룸.** upstream main 이 f55a7d12 → 46d5d10f (28 커밋, "carried proposal" 연속 변경 #770–#809)로 뷰 체인지·재시작·sync 경로가 크게 바뀌어 feat 5·6 과 충돌 범위가 넓다. baseline 태그 32a628d6 는 그대로.

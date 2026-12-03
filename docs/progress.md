@@ -14,6 +14,7 @@ SmartBFT 포크 main 에 들어간 변경과 그 근거 PR. 논문 구현 장에
 | 2026-11-04 | 5 | feat/state-wal-window | [#6](https://github.com/s-xoxo/SmartBFT/pull/6) | aab360af | WAL 다중 in-flight 복원: `Restore` 를 seq 별 fold 로 재작성(NewView/ViewChange 경계, 체크포인트 필터, `C+W` 상한 error, 뷰 불일치 Warn), truncateTo = `seq == low`, View 다중 슬롯 복원 핸드오프, `Proposer.RestoredCount` → 토큰 `W − m`, W>1 재시작 거부 제거, `wal_records_since_boundary`. W=1 편차 4번(stale PP 복원 안 함, baseline 결함) + upstream 테스트 1개 `RestartSync(false)` 조정. 전체 스위트 155s | `PipelineDepthMax` |
 | 2026-11-05 | 6 | feat/viewchange-multi-inflight | [#7](https://github.com/s-xoxo/SmartBFT/pull/7) | e845b957 | 뷰 체인지 다중 in-flight 복구: `ViewData.in_flight`(필드 6, 4/5 유지), seq 별 A1/A2/B 접두사 판정(`CheckInFlightPrefix`), 접두사 커밋 반복, D1 `clearAbove(newProposalSequence)`, VC-마지막 WAL 복원(InFlightData 만, upstream #748), 복원 등록 검증 5항, 혼합 배포 거부. 수정 2건(재전송 `head` 경쟁, `Batcher.Closed` 경쟁) + 테스트 하네스 교정. 통합 테스트 5개(S1 반복 리더 교체, 뒤처진 리더 L1/L2, 재시작 접합 2종). 전체 스위트 222s | `PipelineDepthMax` |
 | 2026-11-05 | — | fix/view-start-race | [#8](https://github.com/s-xoxo/SmartBFT/pull/8) | 18fad70c | 리더 재전송에 자기 prepare 포함(뷰 시작 시 첫 pre-prepare·prepare 유실 → 리더 분리 3-노드에서 연쇄 뷰 체인지 방지). `TestMultiInFlightThenLeaderDisconnect`. 통합 231s, 통합 -race 230s(신규 게이트) | `PipelineDepthMax` (>1 에서만) |
+| 2026-12-03 | — | fix/follower-window | [#9](https://github.com/s-xoxo/SmartBFT/pull/9) | 761e7d46 | W>1 전용: 수용 창을 `[low, low+4W]` 로 확장(처리 창 `[low, low+W)` 는 그대로, 그 위는 보관만), 하트비트 sync 임계값을 `ourSeq + 4W < hb.Seq` 로 일반화. 2차 벤치 발견 A(팔로워 탈락 → 리더 정지) 해소: RTT 0 TPS W=2/4/8 15.9k/6.9k/4.7k → 183k/200k/213k. `TestPipelineFollowerBehindKeepsUp`(피어별 지연 `laggingHandler`). 통합 227s, 통합 -race 233s | `PipelineDepthMax` (>1 에서만) |
 
 PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 기록.
 
@@ -23,6 +24,7 @@ PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 
 병합 후 main aab360af 전체 게이트 (2026-11-04): `go test ./test -count=1` → `ok 155.869s`.
 병합 후 main e845b957 전체 게이트 (2026-11-05): `go test ./test -count=1` → `ok 225.997s`.
 병합 후 main 18fad70c 전체 게이트 (2026-11-05): `go test ./test -count=1` → `ok 224.292s`.
+병합 후 main 761e7d46 전체 게이트 (2026-12-03): `go test ./test -count=1` → `ok 234.585s`.
 
 ## fabric 포크
 

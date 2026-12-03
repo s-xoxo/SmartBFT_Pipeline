@@ -35,6 +35,9 @@ type opts struct {
 	basePort              int
 	verbose               bool
 	heartbeat             time.Duration
+	slow                  map[int]bool // node ids that run with GOMAXPROCS=1 (slow followers)
+	slowList, label       string
+	appendCSV             bool
 }
 
 type cell struct {
@@ -78,7 +81,20 @@ func main() {
 	flag.IntVar(&o.basePort, "base-port", 23000, "first port; cell i uses base+10*i+id")
 	flag.BoolVar(&o.verbose, "verbose", false, "pass -verbose to the nodes")
 	flag.DurationVar(&o.heartbeat, "heartbeat-timeout", 0, "pass -heartbeat-timeout to the nodes of the throughput cells (0 = lib.Config default 60s)")
+	flag.StringVar(&o.slowList, "slow", "", "comma-separated node ids that run with GOMAXPROCS=1 (slow followers)")
+	flag.StringVar(&o.label, "label", "", "label of this run: a CSV column and a suffix of the cell names (e.g. baseline, slow34, n7)")
+	flag.BoolVar(&o.appendCSV, "append", false, "append to an existing matrix.csv / crash.csv instead of replacing it")
 	flag.Parse()
+	o.slow = map[int]bool{}
+	if o.slowList != "" {
+		for _, id := range parseList(o.slowList) {
+			o.slow[int(id)] = true
+		}
+	}
+	suffix := ""
+	if o.label != "" {
+		suffix = "-" + o.label
+	}
 
 	cores := runtime.NumCPU()
 	if o.gomaxprocs*o.n > cores {
@@ -105,13 +121,13 @@ func main() {
 	if *mode == "matrix" || *mode == "all" {
 		for _, rtt := range parseList(*rtts) {
 			for _, w := range parseList(*ws) {
-				cells = append(cells, cell{name: fmt.Sprintf("w%d-rtt%d", w, rtt), w: w, rtt: rtt, duration: o.duration})
+				cells = append(cells, cell{name: fmt.Sprintf("w%d-rtt%d%s", w, rtt, suffix), w: w, rtt: rtt, duration: o.duration})
 			}
 		}
 	}
 	if *mode == "crash" || *mode == "all" {
 		for _, w := range parseList(*crashW) {
-			cells = append(cells, cell{name: fmt.Sprintf("crash-w%d-rtt%d", w, *crashRTT), w: w, rtt: *crashRTT, crash: true,
+			cells = append(cells, cell{name: fmt.Sprintf("crash-w%d-rtt%d%s", w, *crashRTT, suffix), w: w, rtt: *crashRTT, crash: true,
 				duration: *crashDuration, crashAt: *crashAt, clientNode: *crashClient, k: *crashK})
 		}
 	}
@@ -137,8 +153,8 @@ func main() {
 		}
 		if !c.crash {
 			if matrixW == nil {
-				matrixF, matrixW = openCSV(filepath.Join(*out, "matrix.csv"),
-					"w,rtt_ms,k,batch,n,gomaxprocs,duration_s,decisions,requests,tps,decisions_per_s,lat_p50_ms,lat_p99_ms,lat_mean_ms,lat_max_ms,deliver_mean_us,max_in_flight,view_changes,syncs,warnings,dropped,follower_lag,clock_jump_ms,note")
+				matrixF, matrixW = openCSV(filepath.Join(*out, "matrix.csv"), o.appendCSV,
+					"w,rtt_ms,k,batch,n,gomaxprocs,duration_s,decisions,requests,tps,decisions_per_s,lat_p50_ms,lat_p99_ms,lat_mean_ms,lat_max_ms,deliver_mean_us,max_in_flight,view_changes,syncs,follower_syncs,warnings,dropped,follower_lag,clock_jump_ms,label,slow,note")
 			}
 			row, t, l50, l99 := matrixRow(o, c, oc)
 			_ = matrixW.Write(row)
@@ -148,12 +164,12 @@ func main() {
 			continue
 		}
 		if crashW2 == nil {
-			crashF, crashW2 = openCSV(filepath.Join(*out, "crash.csv"),
-				"w,rtt_ms,k,node,leader_at_end,t0_unix_nano,tail_ms,first_view_start_ms,recovery_ms,gaps,view_changes,in_flight_commits,pre_crash_tps,post_recovery_tps_15s,post_15s_complete,syncs,warnings,resubmits,dropped,clock_jump_ms,note")
+			crashF, crashW2 = openCSV(filepath.Join(*out, "crash.csv"), o.appendCSV,
+				"w,rtt_ms,k,node,leader_at_end,t0_unix_nano,tail_ms,first_view_start_ms,recovery_ms,gaps,view_changes,in_flight_commits,pre_crash_tps,post_recovery_tps_15s,post_15s_complete,syncs,warnings,resubmits,dropped,clock_jump_ms,label,note")
 		}
 		for _, row := range crashRows(o, c, oc) {
 			_ = crashW2.Write(row)
-			fmt.Fprintf(os.Stderr, "\n   node %s: tail=%sms vc-start=%sms recovery=%sms vc=%s inflight=%s pre=%s post15=%s note=%s", row[3], row[6], row[7], row[8], row[10], row[11], row[12], row[13], row[19])
+			fmt.Fprintf(os.Stderr, "\n   node %s: tail=%sms vc-start=%sms recovery=%sms vc=%s inflight=%s pre=%s post15=%s note=%s", row[3], row[6], row[7], row[8], row[10], row[11], row[12], row[13], row[21])
 		}
 		crashW2.Flush()
 		fmt.Fprintln(os.Stderr)
@@ -170,7 +186,16 @@ func main() {
 	}
 }
 
-func openCSV(path, header string) (*os.File, *csv.Writer) {
+func openCSV(path string, appendTo bool, header string) (*os.File, *csv.Writer) {
+	if appendTo {
+		if st, err := os.Stat(path); err == nil && st.Size() > 0 {
+			f, err := os.OpenFile(path, os.O_APPEND|os.O_WRONLY, 0o644)
+			if err != nil {
+				log.Fatal(err)
+			}
+			return f, csv.NewWriter(f)
+		}
+	}
 	f, err := os.Create(path)
 	if err != nil {
 		log.Fatal(err)
@@ -250,7 +275,11 @@ func runCell(o opts, c cell, idx int) cellOutcome {
 			args = append(args, "-k", strconv.Itoa(o.k))
 		}
 		cmd := exec.Command(o.nodeBin, args...)
-		cmd.Env = append(os.Environ(), "GOMAXPROCS="+strconv.Itoa(o.gomaxprocs))
+		procsOf := o.gomaxprocs
+		if o.slow[id] {
+			procsOf = 1
+		}
+		cmd.Env = append(os.Environ(), "GOMAXPROCS="+strconv.Itoa(procsOf))
 		logf, err := os.Create(filepath.Join(o.logDir, fmt.Sprintf("%s-node%d.log", c.name, id)))
 		if err != nil {
 			oc.err = err
@@ -363,7 +392,7 @@ func matrixRow(o opts, c cell, oc cellOutcome) (row []string, tps, p50, p99 stri
 	if oc.err != nil {
 		note = append(note, oc.err.Error())
 	}
-	var vc, syncs, warnings, dropped uint64
+	var vc, syncs, followerSyncs, warnings, dropped uint64
 	minFollower := uint64(1<<63 - 1)
 	first := ""
 	for id := 1; id <= o.n; id++ {
@@ -378,6 +407,7 @@ func matrixRow(o opts, c cell, oc cellOutcome) (row []string, tps, p50, p99 stri
 		dropped += r.Dropped
 		if id > 1 {
 			minFollower = min(minFollower, r.TotalDecisions)
+			followerSyncs += r.Syncs
 		}
 		if r.Note != "" {
 			note = append(note, fmt.Sprintf("node%d: %s", id, strings.TrimSpace(r.Note)))
@@ -397,7 +427,7 @@ func matrixRow(o opts, c cell, oc cellOutcome) (row []string, tps, p50, p99 stri
 	}
 	if leader == nil {
 		row = []string{u(c.w), u(c.rtt), strconv.Itoa(o.k), u(o.batch), strconv.Itoa(o.n), strconv.Itoa(o.gomaxprocs), fs(c.duration.Seconds()),
-			"", "", "", "", "", "", "", "", "", "", u(vc), u(syncs), u(warnings), u(dropped), "", "", strings.Join(note, "; ")}
+			"", "", "", "", "", "", "", "", "", "", u(vc), u(syncs), u(followerSyncs), u(warnings), u(dropped), "", "", o.label, o.slowList, strings.Join(note, "; ")}
 		return row, "error", "error", "error"
 	}
 	lag := int64(leader.TotalDecisions) - int64(minFollower)
@@ -405,8 +435,11 @@ func matrixRow(o opts, c cell, oc cellOutcome) (row []string, tps, p50, p99 stri
 		fs(float64(leader.MeasureEndUnixNano-leader.MeasureStartUnixNano)/1e9 - leader.ClockJumpMs/1e3),
 		u(leader.Decisions), u(leader.Requests), fs(leader.TPS), fs(leader.DecisionsPerSec),
 		fs(leader.LatP50Ms), fs(leader.LatP99Ms), fs(leader.LatMeanMs), fs(leader.LatMaxMs), fs(leader.DeliverMeanUs), fs(leader.MaxInFlight),
-		u(vc), u(syncs), u(warnings), u(dropped), strconv.FormatInt(lag, 10), fs(leader.ClockJumpMs), strings.Join(note, "; ")}
+		u(vc), u(syncs), u(followerSyncs), u(warnings), u(dropped), strconv.FormatInt(lag, 10), fs(leader.ClockJumpMs), o.label, o.slowList, strings.Join(note, "; ")}
 	mark := ""
+	if followerSyncs > 0 {
+		mark = " ※"
+	}
 	if vc > 0 || leader.Decisions == 0 || leader.ClockJumpMs > 2000 {
 		mark = " (!)"
 	}
@@ -469,14 +502,14 @@ func crashRows(o opts, c cell, oc cellOutcome) [][]string {
 		}
 		rows = append(rows, []string{u(c.w), u(c.rtt), strconv.Itoa(k), strconv.Itoa(id), u(r.Leader), strconv.FormatInt(t0, 10),
 			tail, firstVC, recovery, strconv.Itoa(len(r.Gaps)), u(r.ViewChanges), u(r.InFlightCommits), pre, post, complete,
-			u(r.Syncs), u(r.Warnings), u(r.Resubmits), u(r.Dropped), fs(r.ClockJumpMs), strings.Join(note, "; ")})
+			u(r.Syncs), u(r.Warnings), u(r.Resubmits), u(r.Dropped), fs(r.ClockJumpMs), o.label, strings.Join(note, "; ")})
 	}
 	if len(rows) == 0 {
 		msg := "no results"
 		if oc.err != nil {
 			msg = oc.err.Error()
 		}
-		rows = append(rows, []string{u(c.w), u(c.rtt), strconv.Itoa(k), "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", msg})
+		rows = append(rows, []string{u(c.w), u(c.rtt), strconv.Itoa(k), "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", "", o.label, msg})
 	}
 	return rows
 }
