@@ -2,7 +2,7 @@
 # Runs one cell: a fresh network of the given build and depth, the given round trip time between orderers, a
 # Caliper round, and optionally a crash. Leaves the logs and summary.json in $OUT_DIR/<name>.
 #   cell.sh <name> <base|pipe|exp> <depth> <rtt ms> [normal|follower-crash|leader-crash] [seconds]
-# Environment: LOAD (fixed-load backlog) or RATE (fixed-rate tps), WORKERS, ADAPTIVE_BATCH, ADAPTIVE_DEPTH,
+# Environment: LOAD (fixed-load backlog) or RATE (fixed-rate tps), WORKERS, ADAPTIVE_BATCH, ADAPTIVE_DEPTH, SYNC_FOLLOW,
 # GENESIS (a block under work/config), NETEM_WHEN (early, or late as in the first run), NETEM_SIDE (send or
 # recv), SLOW4_MS (extra one-way delay between orderer 4 and the others), CPUS4 (CPU limit of orderer 4),
 # GHOST4 (follower-crash: an idle container takes orderer 4's address while it is down).
@@ -12,7 +12,7 @@ NAME=$1 VARIANT=$2 DEPTH=$3 RTT=$4 MODE=${5:-normal} DURATION=${6:-60}
 LOAD=${LOAD:-400} RATE=${RATE:-} WORKERS=${WORKERS:-4} CRASH_AFTER=${CRASH_AFTER:-30} DOWN_FOR=${DOWN_FOR:-10}
 GENESIS=${GENESIS:-genesis.block} NETEM_WHEN=${NETEM_WHEN:-early} NETEM_SIDE=${NETEM_SIDE:-send}
 SLOW4_MS=${SLOW4_MS:-0} CPUS4=${CPUS4:-} GHOST4=${GHOST4:-}
-export ADAPTIVE_BATCH=${ADAPTIVE_BATCH:-false} ADAPTIVE_DEPTH=${ADAPTIVE_DEPTH:-false}
+export ADAPTIVE_BATCH=${ADAPTIVE_BATCH:-false} ADAPTIVE_DEPTH=${ADAPTIVE_DEPTH:-false} SYNC_FOLLOW=${SYNC_FOLLOW:-false}
 OUT=${OUT_DIR:-$HERE/work/results}/$NAME
 TLS=/var/hyperledger/orderer/tls
 mkdir -p "$OUT"
@@ -72,7 +72,7 @@ retry peer chaincode invoke $ORD -C bench -n kv -c '{"Args":["put","warm","up"]}
 
 TMPL=benchmark.tmpl.yaml; [ -z "$RATE" ] || TMPL=benchmark-rate.tmpl.yaml
 sed -e "s/@DURATION@/$DURATION/" -e "s/@LOAD@/$LOAD/" -e "s/@RATE@/$RATE/" -e "s/@WORKERS@/$WORKERS/" "$HERE/caliper/$TMPL" > "$OUT/benchmark.yaml"
-echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\"}" > "$OUT/cell.json"
+echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"sync_follow\":$SYNC_FOLLOW,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\"}" > "$OUT/cell.json"
 now > "$OUT/load-start"
 (cd "$HERE/caliper" && npx caliper launch manager --caliper-workspace . --caliper-networkconfig network.yaml \
   --caliper-benchconfig "$OUT/benchmark.yaml" --caliper-flow-only-test --caliper-report-path "$OUT/report.html" > "$OUT/caliper.log" 2>&1) &

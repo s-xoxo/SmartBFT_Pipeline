@@ -341,6 +341,9 @@ ViewChanged(currView, mySequence+1)                    // 1228 그대로
 **보조 규칙 (pre-prepare 재브로드캐스트, feat 4 범위).** 리더는 pre-prepare 를 1회만 보내고(`view.go:426`) `doPhase` 재전송과 `handlePrevSeqMessage` 는 prepare/commit 만 다루므로, 윈도우에서는 slot k 의 pre-prepare 를 놓친 팔로워가 k+1 의 prepare 를 받아도 k 를 영영 채우지 못한다. 리더는 **미커밋 slot 전체의 pre-prepare 를 `doPhase` 주기로 재브로드캐스트**한다 (팔로워가 빈 slot 을 발견해 요청하는 방식보다 코드가 적고 기존 재전송 패턴과 같다). 팔로워 측 중복 pre-prepare 는 지금처럼 폐기(I1).
 
 **Lemma 형태 정리 (논문 4장 뼈대).**
+
+> 2026-12-04 정정: 아래 Lemma 1 과 3 은 적힌 그대로는 거짓이다. 규칙 D2 가 `prepared(k-1)` 을 요구하지 않기로 한 것도 커밋 서명에 대해서는 뒤집혔다(PR #18, 규칙 R1). 대체 논증은 [safety-argument-2026-12-04.md](safety-argument-2026-12-04.md).
+
 - *Lemma 1 (seq 별 배타성).* 임의의 뷰 v, seq s 에 대해 정족수 ViewData 집합에서 A(s) 와 B(s) 는 동시에 성립하지 않는다. (초안 1·2, 기존 `CheckInFlight` 의 근거를 seq 별로 적용)
 - *Lemma 2 (전달 가능성의 접두사성).* 정직 노드가 seq s 를 전달했다면 모든 s' < s 도 전달했다. (in-order 게이트, `MutuallyExclusiveDeliver`)
 - *Lemma 3 (보존 충분성).* 어떤 정직 노드가 s 를 전달했을 가능성이 있으면 A(s) 가 성립하고, 접두사 규칙은 s 를 같은 값으로 보존한다. (Lemma 1 + 초안 1)
