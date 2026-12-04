@@ -1,0 +1,1 @@
+{"name":"batch100-load400-w4-adaptive-fix","variant":"pipe","depth":4,"rtt_ms":20,"mode":"normal","duration_s":40,"load":400,"rate":"","workers":4,"adaptive_batch":true,"adaptive_depth":false,"genesis":"genesis-b100.block","netem_when":"early","netem_side":"send","slow4_ms":0,"cpus4":""}

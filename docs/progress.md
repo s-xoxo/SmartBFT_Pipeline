@@ -17,6 +17,9 @@ SmartBFT 포크 main 에 들어간 변경과 그 근거 PR. 논문 구현 장에
 | 2026-12-03 | — | fix/follower-window | [#9](https://github.com/s-xoxo/SmartBFT/pull/9) | 761e7d46 | W>1 전용: 수용 창을 `[low, low+4W]` 로 확장(처리 창 `[low, low+W)` 는 그대로, 그 위는 보관만), 하트비트 sync 임계값을 `ourSeq + 4W < hb.Seq` 로 일반화. 2차 벤치 발견 A(팔로워 탈락 → 리더 정지) 해소: RTT 0 TPS W=2/4/8 15.9k/6.9k/4.7k → 183k/200k/213k. `TestPipelineFollowerBehindKeepsUp`(피어별 지연 `laggingHandler`). 통합 227s, 통합 -race 233s | `PipelineDepthMax` (>1 에서만) |
 | 2026-12-03 | 7 | feat/config-barrier | [#10](https://github.com/s-xoxo/SmartBFT/pull/10) | fdfc1d56 | 선택 의존성 `api.PipelineBarrier`. 장벽 제안(재구성, 검증 순번 상승)은 가장 낮은 미전달 순번일 때만 처리하고 전달 전에는 그 위를 처리하지 않는다(P1, P2). 리더는 장벽을 조립하면 토큰을 치워 두고 결정 시 재발급(L1~L4). 대조군: 장벽 없이 깊이 3 에서 재구성 뒤 wrong digest 로 정지. `TestReconfigFlushesPipeline`. 통합 233s, 통합 -race 230s | `PipelineDepthMax` + `Consensus.PipelineBarrier` |
 | 2026-12-03 | 8 | feat/api-prev-proposal | [#11](https://github.com/s-xoxo/SmartBFT/pull/11) | f6903d8c | 선택 인터페이스 `api.PipelineAssembler.AssembleProposalAfter`, `api.PipelineVerifier.VerifyProposalAfter`. 깊이 2 이상에서 직전 제안(전달 전일 수 있음)을 조립기와 검증기에 넘긴다. 대조군: 직전 제안 없이 체인 검증을 하면 타이밍에 따라 거부. 요청 예약 수정(제안에 실린 요청만, 깊이 2 이상에서만 예약). 통합 244s, 통합 -race 249s | `PipelineDepthMax` (>1 에서만) |
+| 2026-12-03 | 9 | feat/smartbft-pipeline (fabric 포크) | — | 아래 "fabric 포크" 표 | Fabric 의 `Assembler`·`Verifier` 가 `PipelineAssembler`·`PipelineVerifier`·`PipelineBarrier` 를 구현. 깊이 옵션은 orderer.yaml `Consensus` 절(노드 로컬) | `Consensus.PipelineDepthMax` 등 (orderer.yaml) |
+| 2026-12-03 | 10 | feat/adaptive-depth | [#12](https://github.com/s-xoxo/SmartBFT/pull/12) | 3985d775 | 리더가 팔로워별 뒤처짐(투표한 가장 높은 순번 기준)을 보고 유효 깊이를 낮췄다가 되돌린다(`DepthGovernor`: lag ≥ W 절반, lag ≤ W/2 +1, 3W 초과 팔로워 무시, 변경 간격 W 결정). 토큰 보류로 집행. 처리량 목표 함수 없음. `TestAdaptiveDepthFollowerBehind`. 통합 244s, 통합 -race 248s | `AdaptiveDepth` (깊이 2 이상에서만) |
+| 2026-12-04 | — | fix/adaptive-batch-pipeline | [#13](https://github.com/s-xoxo/SmartBFT/pull/13) | e9bb140a | `BatchTuner` 가 결정을 제안 순번으로 자기 표본과 맞춘다(전에는 마지막 제안 1개만 기억해 W>1 에서 지연이 결정 간격으로 재지고 G2 가 계속 걸렸다). 파라미터 세대: 바뀌기 전에 만든 배치는 G2·성장 규칙의 증거가 아니다. 풀 신호에서 예약된 요청 제외. Fabric 측정(W=4 adaptive 480.9 TPS 대 정적 685.3)의 원인을 찾다 발견. **병합 뒤 재측정에서 Fabric 결과는 그대로다(531.3, 487.0 TPS). 그 느려짐의 주원인은 지연 가드 G2 의 제어 법칙이고 고치지 않았다.** 통합 250s, 통합 -race 242s | `AdaptiveBatch` (깊이 2 이상에서만 달라짐) |
 
 PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 기록.
 
@@ -29,12 +32,17 @@ PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 
 병합 후 main 761e7d46 전체 게이트 (2026-12-03): `go test ./test -count=1` → `ok 234.585s`.
 병합 후 main fdfc1d56 (2026-12-03): 게이트를 통과한 브랜치 트리 6fc3dc2c 와 동일, diff 없음. 재실행 생략.
 병합 후 main f6903d8c (2026-12-03): 게이트를 통과한 브랜치 트리 b321cb2d 와 동일, diff 없음. 재실행 생략.
+병합 후 main 3985d775 (2026-12-03): 게이트를 통과한 브랜치 트리 037cfa19 와 동일, diff 없음. 재실행 생략.
+병합 후 main e9bb140a (2026-12-04): 게이트를 통과한 브랜치 트리 b19fac64 와 동일, diff 없음. 재실행 생략.
 
 ## fabric 포크
 
 | 날짜 | 내용 |
 |---|---|
 | 2026-11-02 | baseline 태그 = upstream main 98dc3b24. 변경 없음 |
+| 2026-12-03 | 브랜치 `feat/smartbft-pipeline` (origin `s-xoxo/fabric` 에만 push, upstream 에는 올리지 않음). `5275b30ac3` SmartBFT 포크 f6903d8c 로 replace + vendor, `686bc74d81` in-flight 블록 뒤 조립·검증과 config 블록 barrier, 깊이 옵션. [feat-fabric-pipeline.md](pr/feat-fabric-pipeline.md) |
+| 2026-12-03 | `528d5ed991` SmartBFT 포크 3985d775 (PR #12), `69dccf947a` `Consensus.AdaptiveDepth` 옵션. 측정 전용 브랜치 `exp/w1-resend` `e5e6e72a04` (깊이 1 에서 재전송만 켠 빌드, 병합 대상 아님) |
+| 2026-12-04 | `710084e762` SmartBFT 포크 e9bb140a (PR #13). `go test ./orderer/consensus/smartbft/ -count=1` ok 103.5 s |
 
 ## 다음
 
@@ -49,3 +57,13 @@ PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 
 - 2026-11-05 9라운드: `fix/view-start-race` 병합(PR #8, 18fad70c). 다음: **2차 벤치**(프로세스 분리, p50/p99, W∈{1,2,4,8}×RTT∈{0,50,100,200}, 리더 크래시 복구 1셀) → feat 7 config-barrier → 8 api-prev-proposal → 9 fabric verifier → Fabric+netem+Caliper 1차 → adaptive-batch 조정 → 10 adaptive-depth.
 - feat 4 가 남긴 한계(브랜치 5/6/8 범위; W>1 in-flight 재시작 error 는 feat 5 로 해소; 뷰 체인지 1건 복구는 feat 6 으로 해소): 뷰 체인지는 최저 in-flight 1건만 복구, config barrier 미구현. 재전송 틱 = 하트비트 주기(6 s)로 netem 손실 실험에서 p99 에 드러날 수 있음 — gap-triggered 재전송은 후속 후보.
 - 2026-12-03 10라운드 뒤 자율 진행(선택 목록 [docs/notes/decisions-2026-12-03.md](notes/decisions-2026-12-03.md)): `fix/follower-window` 병합(PR #9). **3차 벤치** [results/2026-12-03-third-bench](../results/2026-12-03-third-bench/README.md): 발견 A 해소(RTT 0 TPS 132k → 225k, RTT 50~200 전 셀 sync 0), 발견 B 는 baseline·upstream·포크 W=1 공통(9회 중 6회 35 s 안 미복구, 포크 W=4 는 2.6~2.9 s), N=4/7/10 에서 RTT 10 ms 이상은 W=16 까지 선형 → **adaptive-depth 목적을 "팔로워 뒤처짐 완화" 로 축소**. 발견 B upstream 보고: [hyperledger/SmartBFT#810 코멘트](https://github.com/hyperledger/SmartBFT/issues/810#issuecomment-7377295677), 재현 기록 [results/2026-12-03-view-start-race](../results/2026-12-03-view-start-race/README.md).
+- 2026-12-03~04 자율 진행 2부. `feat/config-barrier`(PR #10), `feat/api-prev-proposal`(PR #11), `feat/adaptive-depth`(PR #12, 3985d775), Fabric 포크 `feat/smartbft-pipeline`, **Fabric + netem + Caliper 1차 측정** [results/2026-12-03-fabric-first](../results/2026-12-03-fabric-first/README.md):
+  - 정상 구간(run 2): RTT 20/50/100 ms 에서 W=4 가 baseline 의 2.54× / 3.77× / 4.18× (615.6, 410.6, 233.7 TPS), W=2 는 1.87× / 2.05× / 2.12×. RTT 0 은 W 와 무관하게 호스트 상한(약 580 TPS). run 1 의 RTT>0 셀은 gRPC 창 아티팩트(연결 뒤에 netem 추가)로 무효, 원인 확인 뒤 재측정.
+  - 리더 크래시(RTT 20): baseline 공백 31.8 s, 117.8 s(실패 439). 재전송만 켠 W=1 은 10.6 s, W=4 는 9.4–9.6 s.
+  - 팔로워 크래시: W=1 빌드는 4회 모두 약 11.4 s 공백, W=4 는 3회 모두 0.3 s 이하. 메커니즘은 Fabric cluster comm 쪽이고 확정하지 못했다. 프로토콜 성질로 주장하지 않는다.
+  - 열린 문제: 재시작한 팔로워가 전부하의 W=4 에서 합의로 합류하지 못한다(3/3, sync 로만 따라옴). baseline 도 3회 중 1회.
+  - 발견: 뒤처진 orderer 가 전달한 요청이 리더의 처리 완료 ID 창(1000개)을 지나 **중복 순서화**된다(처리량 590 tx/s 이상에서 블록의 tx 가 22–41 % 초과). upstream 한계, 문서화만.
+  - adaptive depth: Fabric 에서 이득을 보인 셀이 없다(탈락을 늦출 뿐 막지 못함, 따라올 수 있는 팔로워에서는 약 7 % 비용). 기본 off 유지.
+  - adaptive batch: W=4 포화 부하에서 정적 배치에 뒤진다. PR #13 으로 표본 대응 결함을 고쳤으나 결과는 같고, 진단 셀로 G2 제어 법칙이 원인임을 확인. 두 번째 수정은 하지 않음([fix-adaptive-batch-pipeline.md](pr/fix-adaptive-batch-pipeline.md)).
+  - upstream 동기화: 병합하지 않음. 충돌 목록과 선결 사항 [upstream-sync-2026-12-03.md](notes/upstream-sync-2026-12-03.md).
+- 남은 후속 후보(다음 리뷰에서 순서 결정): ① G2 재설계(기준 지연, 백로그 조건) ② 재시작 팔로워 합류(전부하 W>1) ③ 팔로워 크래시 공백의 메커니즘 규명 ④ 처리 완료 ID 창과 전달 타임아웃의 관계(upstream 보고 여부) ⑤ `sync/` upstream 병합 설계 ⑥ 다중 호스트에서 재측정(단일 호스트 상한 약 60–64 blocks/s 제거), 셀당 반복 수 확대.

@@ -1,0 +1,77 @@
+{
+ "name": "steady-rtt100-w2",
+ "variant": "pipe",
+ "depth": 2,
+ "rtt_ms": 100,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "workers": 4,
+ "caliper": {
+  "succ": 3974.0,
+  "fail": 0.0,
+  "send_tps": 95.1,
+  "max_latency_s": 4.94,
+  "min_latency_s": 0.27,
+  "avg_latency_s": 2.62,
+  "tps": 92.6
+ },
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 3977,
+   "pipeline": "Pipeline options applied: depth 2, adaptive batch false channel=bench",
+   "blocks": 402,
+   "last_block": 402,
+   "load_blocks": 399,
+   "blocks_per_s": 9.53,
+   "tx_per_s": 95.1,
+   "tx_per_block": 9.98,
+   "longest_gap_s": 0.836,
+   "longest_gap_from": "12:53:58.239"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 3974,
+   "pipeline": "Pipeline options applied: depth 2, adaptive batch false channel=bench",
+   "blocks": 402,
+   "last_block": 402,
+   "load_blocks": 399,
+   "blocks_per_s": 9.53,
+   "tx_per_s": 95.1,
+   "tx_per_block": 9.98,
+   "longest_gap_s": 0.844,
+   "longest_gap_from": "12:53:58.236"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 3974,
+   "pipeline": "Pipeline options applied: depth 2, adaptive batch false channel=bench",
+   "blocks": 402,
+   "last_block": 402,
+   "load_blocks": 399,
+   "blocks_per_s": 9.56,
+   "tx_per_s": 95.4,
+   "tx_per_block": 9.98,
+   "longest_gap_s": 0.841,
+   "longest_gap_from": "12:53:58.239"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 3974,
+   "pipeline": "Pipeline options applied: depth 2, adaptive batch false channel=bench",
+   "blocks": 402,
+   "last_block": 402,
+   "load_blocks": 399,
+   "blocks_per_s": 9.56,
+   "tx_per_s": 95.4,
+   "tx_per_block": 9.98,
+   "longest_gap_s": 0.872,
+   "longest_gap_from": "12:53:58.236"
+  }
+ }
+}

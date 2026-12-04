@@ -1,0 +1,1 @@
+{"name":"steady-rtt100-w4","variant":"pipe","depth":4,"rtt_ms":100,"mode":"normal","duration_s":40,"load":400,"rate":"","workers":4,"adaptive_batch":false,"adaptive_depth":false,"genesis":"genesis.block","netem_when":"early","netem_side":"send","slow4_ms":0,"cpus4":""}

@@ -1,0 +1,1 @@
+{"name":"steady-rtt100-w4","variant":"pipe","depth":4,"rtt_ms":100,"mode":"normal","duration_s":40,"load":400,"workers":4}

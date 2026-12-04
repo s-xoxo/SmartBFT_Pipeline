@@ -1,0 +1,280 @@
+{
+ "name": "slow-follower-w4-adaptive-2",
+ "variant": "pipe",
+ "depth": 4,
+ "rtt_ms": 20,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "rate": "",
+ "workers": 4,
+ "adaptive_batch": false,
+ "adaptive_depth": true,
+ "genesis": "genesis.block",
+ "netem_when": "early",
+ "netem_side": "send",
+ "slow4_ms": 100,
+ "cpus4": "",
+ "caliper": {
+  "succ": 16639.0,
+  "fail": 0.0,
+  "send_tps": 424.5,
+  "max_latency_s": 2.13,
+  "min_latency_s": 0.06,
+  "avg_latency_s": 0.58,
+  "tps": 423.1
+ },
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 16654,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth true channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 5,
+   "depth_changes_first": [
+    [
+     "14:02:41.263",
+     4,
+     2,
+     4
+    ],
+    [
+     "14:02:41.551",
+     2,
+     1,
+     9
+    ],
+    [
+     "14:02:41.806",
+     1,
+     2,
+     0
+    ],
+    [
+     "14:02:41.936",
+     2,
+     3,
+     0
+    ],
+    [
+     "14:02:42.014",
+     3,
+     4,
+     0
+    ]
+   ],
+   "blocks": 2270,
+   "last_block": 2270,
+   "load_blocks": 2267,
+   "blocks_per_s": 58.9,
+   "tx_per_s": 586.8,
+   "tx_per_block": 9.96,
+   "by_5s": [
+    [
+     0,
+     80,
+     9.9
+    ],
+    [
+     5,
+     261,
+     9.9
+    ],
+    [
+     10,
+     281,
+     10.0
+    ],
+    [
+     15,
+     330,
+     10.0
+    ],
+    [
+     20,
+     305,
+     10.0
+    ],
+    [
+     25,
+     241,
+     10.0
+    ],
+    [
+     30,
+     343,
+     9.9
+    ],
+    [
+     35,
+     285,
+     9.9
+    ],
+    [
+     40,
+     141,
+     9.7
+    ]
+   ],
+   "median_gap_ms": 11.0,
+   "longest_gap_s": 0.808,
+   "longest_gap_from": "14:02:40.391"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 16658,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth true channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 2270,
+   "last_block": 2270,
+   "load_blocks": 2267,
+   "blocks_per_s": 58.84,
+   "tx_per_s": 586.2,
+   "tx_per_block": 9.96,
+   "by_5s": [
+    [
+     0,
+     80,
+     9.9
+    ],
+    [
+     5,
+     261,
+     9.9
+    ],
+    [
+     10,
+     282,
+     10.0
+    ],
+    [
+     15,
+     331,
+     10.0
+    ],
+    [
+     20,
+     303,
+     10.0
+    ],
+    [
+     25,
+     240,
+     10.0
+    ],
+    [
+     30,
+     343,
+     9.9
+    ],
+    [
+     35,
+     286,
+     9.9
+    ],
+    [
+     40,
+     141,
+     9.7
+    ]
+   ],
+   "median_gap_ms": 10.0,
+   "longest_gap_s": 0.816,
+   "longest_gap_from": "14:02:40.391"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 16664,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth true channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 2270,
+   "last_block": 2270,
+   "load_blocks": 2267,
+   "blocks_per_s": 58.87,
+   "tx_per_s": 586.5,
+   "tx_per_block": 9.96,
+   "by_5s": [
+    [
+     0,
+     80,
+     9.9
+    ],
+    [
+     5,
+     261,
+     9.9
+    ],
+    [
+     10,
+     282,
+     10.0
+    ],
+    [
+     15,
+     329,
+     10.0
+    ],
+    [
+     20,
+     305,
+     10.0
+    ],
+    [
+     25,
+     241,
+     10.0
+    ],
+    [
+     30,
+     343,
+     9.9
+    ],
+    [
+     35,
+     284,
+     9.9
+    ],
+    [
+     40,
+     142,
+     9.7
+    ]
+   ],
+   "median_gap_ms": 11.0,
+   "longest_gap_s": 0.817,
+   "longest_gap_from": "14:02:40.390"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 12,
+   "warnings": 16696,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth true channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 6,
+   "synced_to": 1942,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 0,
+   "last_block": null,
+   "load_blocks": 0
+  }
+ },
+ "peer_source": "orderer3"
+}

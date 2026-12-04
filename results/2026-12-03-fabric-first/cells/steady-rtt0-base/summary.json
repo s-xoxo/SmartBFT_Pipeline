@@ -1,0 +1,77 @@
+{
+ "name": "steady-rtt0-base",
+ "variant": "base",
+ "depth": 1,
+ "rtt_ms": 0,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "workers": 4,
+ "caliper": {
+  "succ": 23158.0,
+  "fail": 0.0,
+  "send_tps": 585.4,
+  "max_latency_s": 2.08,
+  "min_latency_s": 0.02,
+  "avg_latency_s": 0.4,
+  "tps": 584.8
+ },
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 23162,
+   "pipeline": null,
+   "blocks": 2337,
+   "last_block": 2337,
+   "load_blocks": 2334,
+   "blocks_per_s": 62.08,
+   "tx_per_s": 615.9,
+   "tx_per_block": 9.92,
+   "longest_gap_s": 0.928,
+   "longest_gap_from": "12:41:40.417"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 23158,
+   "pipeline": null,
+   "blocks": 2337,
+   "last_block": 2337,
+   "load_blocks": 2334,
+   "blocks_per_s": 62.08,
+   "tx_per_s": 615.9,
+   "tx_per_block": 9.92,
+   "longest_gap_s": 0.748,
+   "longest_gap_from": "12:41:40.596"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 23159,
+   "pipeline": null,
+   "blocks": 2337,
+   "last_block": 2337,
+   "load_blocks": 2334,
+   "blocks_per_s": 62.08,
+   "tx_per_s": 615.9,
+   "tx_per_block": 9.92,
+   "longest_gap_s": 0.885,
+   "longest_gap_from": "12:41:40.463"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 138,
+   "warnings": 23392,
+   "pipeline": null,
+   "blocks": 2087,
+   "last_block": 2337,
+   "load_blocks": 2084,
+   "blocks_per_s": 54.16,
+   "tx_per_s": 536.9,
+   "tx_per_block": 9.91,
+   "longest_gap_s": 3.234,
+   "longest_gap_from": "12:41:12.298"
+  }
+ }
+}

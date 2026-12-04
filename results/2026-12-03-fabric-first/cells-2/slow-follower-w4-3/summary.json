@@ -1,0 +1,264 @@
+{
+ "name": "slow-follower-w4-3",
+ "variant": "pipe",
+ "depth": 4,
+ "rtt_ms": 20,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "rate": "",
+ "workers": 4,
+ "adaptive_batch": false,
+ "adaptive_depth": false,
+ "genesis": "genesis.block",
+ "netem_when": "early",
+ "netem_side": "send",
+ "slow4_ms": 100,
+ "cpus4": "",
+ "caliper": {
+  "succ": 18142.0,
+  "fail": 0.0,
+  "send_tps": 460.6,
+  "max_latency_s": 1.83,
+  "min_latency_s": 0.06,
+  "avg_latency_s": 0.52,
+  "tps": 459.6
+ },
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 18161,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 2547,
+   "last_block": 2547,
+   "load_blocks": 2544,
+   "blocks_per_s": 65.01,
+   "tx_per_s": 647.9,
+   "tx_per_block": 9.97,
+   "by_5s": [
+    [
+     0,
+     83,
+     9.9
+    ],
+    [
+     5,
+     280,
+     10.0
+    ],
+    [
+     10,
+     285,
+     10.0
+    ],
+    [
+     15,
+     391,
+     10.0
+    ],
+    [
+     20,
+     338,
+     10.0
+    ],
+    [
+     25,
+     334,
+     10.0
+    ],
+    [
+     30,
+     291,
+     10.0
+    ],
+    [
+     35,
+     381,
+     10.0
+    ],
+    [
+     40,
+     150,
+     9.8
+    ],
+    [
+     45,
+     11,
+     7.5
+    ]
+   ],
+   "median_gap_ms": 10.0,
+   "longest_gap_s": 3.81,
+   "longest_gap_from": "04:23:16.885"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 18160,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 2547,
+   "last_block": 2547,
+   "load_blocks": 2544,
+   "blocks_per_s": 65.01,
+   "tx_per_s": 647.9,
+   "tx_per_block": 9.97,
+   "by_5s": [
+    [
+     0,
+     83,
+     9.9
+    ],
+    [
+     5,
+     280,
+     10.0
+    ],
+    [
+     10,
+     284,
+     10.0
+    ],
+    [
+     15,
+     392,
+     10.0
+    ],
+    [
+     20,
+     338,
+     10.0
+    ],
+    [
+     25,
+     333,
+     10.0
+    ],
+    [
+     30,
+     292,
+     10.0
+    ],
+    [
+     35,
+     381,
+     10.0
+    ],
+    [
+     40,
+     150,
+     9.8
+    ],
+    [
+     45,
+     11,
+     7.5
+    ]
+   ],
+   "median_gap_ms": 10.0,
+   "longest_gap_s": 3.81,
+   "longest_gap_from": "04:23:16.885"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 18167,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 2547,
+   "last_block": 2547,
+   "load_blocks": 2544,
+   "blocks_per_s": 65.01,
+   "tx_per_s": 647.9,
+   "tx_per_block": 9.97,
+   "by_5s": [
+    [
+     0,
+     83,
+     9.9
+    ],
+    [
+     5,
+     280,
+     10.0
+    ],
+    [
+     10,
+     284,
+     10.0
+    ],
+    [
+     15,
+     392,
+     10.0
+    ],
+    [
+     20,
+     338,
+     10.0
+    ],
+    [
+     25,
+     333,
+     10.0
+    ],
+    [
+     30,
+     292,
+     10.0
+    ],
+    [
+     35,
+     382,
+     10.0
+    ],
+    [
+     40,
+     149,
+     9.8
+    ],
+    [
+     45,
+     11,
+     7.5
+    ]
+   ],
+   "median_gap_ms": 10.0,
+   "longest_gap_s": 3.81,
+   "longest_gap_from": "04:23:16.885"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 12,
+   "warnings": 18205,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 6,
+   "synced_to": 2046,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 0,
+   "last_block": null,
+   "load_blocks": 0
+  }
+ },
+ "peer_source": "orderer2"
+}
