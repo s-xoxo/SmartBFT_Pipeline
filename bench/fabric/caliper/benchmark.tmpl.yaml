@@ -1,0 +1,16 @@
+# fixed-load keeps @LOAD@ transactions unfinished, so the send rate follows what the network can order.
+test:
+  name: pipebft-fabric
+  description: blind puts under a fixed backlog
+  workers:
+    number: @WORKERS@
+  rounds:
+    - label: put
+      txDuration: @DURATION@
+      rateControl:
+        type: fixed-load
+        opts:
+          transactionLoad: @LOAD@
+          startingTps: 100
+      workload:
+        module: workload/put.js

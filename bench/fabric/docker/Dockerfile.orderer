@@ -1,0 +1,6 @@
+# The stock orderer image with the orderer binary, osnadmin and orderer.yaml of the build under test.
+FROM hyperledger/fabric-orderer:3.1
+ARG VARIANT
+COPY bin/orderer-${VARIANT} /usr/local/bin/orderer
+COPY bin/osnadmin /usr/local/bin/osnadmin
+COPY img/orderer-${VARIANT}.yaml /etc/hyperledger/fabric/orderer.yaml

@@ -1,0 +1,22 @@
+OrdererOrgs:
+  - Name: Orderer
+    Domain: example.com
+    EnableNodeOUs: true
+    Specs:
+      - Hostname: orderer1
+        SANS: [localhost]
+      - Hostname: orderer2
+        SANS: [localhost]
+      - Hostname: orderer3
+        SANS: [localhost]
+      - Hostname: orderer4
+        SANS: [localhost]
+PeerOrgs:
+  - Name: Org1
+    Domain: org1.example.com
+    EnableNodeOUs: true
+    Template:
+      Count: 1
+      SANS: [localhost]
+    Users:
+      Count: 1
