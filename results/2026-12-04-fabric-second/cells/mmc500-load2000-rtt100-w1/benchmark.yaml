@@ -1,0 +1,16 @@
+# fixed-load keeps 2000 transactions unfinished, so the send rate follows what the network can order.
+test:
+  name: pipebft-fabric
+  description: blind puts under a fixed backlog
+  workers:
+    number: 4
+  rounds:
+    - label: put
+      txDuration: 40
+      rateControl:
+        type: fixed-load
+        opts:
+          transactionLoad: 2000
+          startingTps: 100
+      workload:
+        module: workload/put.js

@@ -20,6 +20,9 @@ SmartBFT 포크 main 에 들어간 변경과 그 근거 PR. 논문 구현 장에
 | 2026-12-03 | 9 | feat/smartbft-pipeline (fabric 포크) | — | 아래 "fabric 포크" 표 | Fabric 의 `Assembler`·`Verifier` 가 `PipelineAssembler`·`PipelineVerifier`·`PipelineBarrier` 를 구현. 깊이 옵션은 orderer.yaml `Consensus` 절(노드 로컬) | `Consensus.PipelineDepthMax` 등 (orderer.yaml) |
 | 2026-12-03 | 10 | feat/adaptive-depth | [#12](https://github.com/s-xoxo/SmartBFT/pull/12) | 3985d775 | 리더가 팔로워별 뒤처짐(투표한 가장 높은 순번 기준)을 보고 유효 깊이를 낮췄다가 되돌린다(`DepthGovernor`: lag ≥ W 절반, lag ≤ W/2 +1, 3W 초과 팔로워 무시, 변경 간격 W 결정). 토큰 보류로 집행. 처리량 목표 함수 없음. `TestAdaptiveDepthFollowerBehind`. 통합 244s, 통합 -race 248s | `AdaptiveDepth` (깊이 2 이상에서만) |
 | 2026-12-04 | — | fix/adaptive-batch-pipeline | [#13](https://github.com/s-xoxo/SmartBFT/pull/13) | e9bb140a | `BatchTuner` 가 결정을 제안 순번으로 자기 표본과 맞춘다(전에는 마지막 제안 1개만 기억해 W>1 에서 지연이 결정 간격으로 재지고 G2 가 계속 걸렸다). 파라미터 세대: 바뀌기 전에 만든 배치는 G2·성장 규칙의 증거가 아니다. 풀 신호에서 예약된 요청 제외. Fabric 측정(W=4 adaptive 480.9 TPS 대 정적 685.3)의 원인을 찾다 발견. **병합 뒤 재측정에서 Fabric 결과는 그대로다(531.3, 487.0 TPS). 그 느려짐의 주원인은 지연 가드 G2 의 제어 법칙이고 고치지 않았다.** 통합 250s, 통합 -race 242s | `AdaptiveBatch` (깊이 2 이상에서만 달라짐) |
+| 2026-12-04 | — | fix/follower-rejoin | [#14](https://github.com/s-xoxo/SmartBFT/pull/14) | ffd0f2d3 | W>1 전용: 뷰가 없는 동안(sync, 뷰 교체) 도착한 pre-prepare 와 투표를 컨트롤러의 `MessageBacklog` 에 보관하고 다음 뷰가 이어받는다. 보관 범위 `catchUpDepth` = 16 × W 순번, 하트비트 즉시 sync 임계값도 같은 값. Fabric 에서 재시작한 팔로워가 부하 중에 합류하지 못하던 결함(baseline 도 같음). `TestPipelineFollowerRejoinsAfterSync`. 통합 250s, 통합 -race 250s | `PipelineDepthMax` (>1 에서만) |
+| 2026-12-04 | — | fix/adaptive-batch-guard | [#15](https://github.com/s-xoxo/SmartBFT/pull/15) | adafcdb5 | `BatchTuner` 의 지연 가드 G2 는 풀에 대기 요청이 없을 때만 배치를 줄인다. 대기 요청이 있으면 배치가 커져 라운드가 길어지는 것이 정상이라 가드가 성장을 매번 되돌렸다. `TestTunerLatencyGuardYieldsToBacklog`. 통합 256s, 통합 -race 254s. **rebase 없이 병합**(겹치는 파일 없음, 합친 상태의 게이트는 #16) | `AdaptiveBatch` |
+| 2026-12-04 | — | fix/processed-request-memory | [#16](https://github.com/s-xoxo/SmartBFT/pull/16) | 69c93043 | W>1 전용: 요청 풀이 처리한 요청을 최신 1000개에 더해 `RequestForwardTimeout + RequestComplainTimeout` 동안 기억한다. 뒤처진 노드가 전달한 사본이 다시 순서화되던 결함(Fabric 에서 블록의 tx 22~41 % 초과). `TestPoolProcessedMemoryKeepsWhatIsRecent`. 통합 249s, 통합 -race 250s | `PipelineDepthMax` (>1 에서만) |
 
 PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 기록.
 
@@ -34,6 +37,8 @@ PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 
 병합 후 main f6903d8c (2026-12-03): 게이트를 통과한 브랜치 트리 b321cb2d 와 동일, diff 없음. 재실행 생략.
 병합 후 main 3985d775 (2026-12-03): 게이트를 통과한 브랜치 트리 037cfa19 와 동일, diff 없음. 재실행 생략.
 병합 후 main e9bb140a (2026-12-04): 게이트를 통과한 브랜치 트리 b19fac64 와 동일, diff 없음. 재실행 생략.
+병합 후 main e9bb140a 재실행 (2026-12-04, 11라운드 지적): PR #13 은 lint 지적으로 테스트 상수를 바꾼 뒤 통합 스위트를 다시 돌리지 않고 병합했다(규칙 위반). 병합된 main 에서 `go test ./test -count=1` → `ok 246.518s`, `go test -race ./test -count=1` → `ok 243.954s`, DATA RACE 0.
+병합 후 main 69c93043 (2026-12-04): 게이트를 통과한 브랜치 `fix/processed-request-memory` 13b97cf9 의 트리와 동일, diff 없음. 재실행 생략.
 
 ## fabric 포크
 
@@ -43,6 +48,7 @@ PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 
 | 2026-12-03 | 브랜치 `feat/smartbft-pipeline` (origin `s-xoxo/fabric` 에만 push, upstream 에는 올리지 않음). `5275b30ac3` SmartBFT 포크 f6903d8c 로 replace + vendor, `686bc74d81` in-flight 블록 뒤 조립·검증과 config 블록 barrier, 깊이 옵션. [feat-fabric-pipeline.md](pr/feat-fabric-pipeline.md) |
 | 2026-12-03 | `528d5ed991` SmartBFT 포크 3985d775 (PR #12), `69dccf947a` `Consensus.AdaptiveDepth` 옵션. 측정 전용 브랜치 `exp/w1-resend` `e5e6e72a04` (깊이 1 에서 재전송만 켠 빌드, 병합 대상 아님) |
 | 2026-12-04 | `710084e762` SmartBFT 포크 e9bb140a (PR #13). `go test ./orderer/consensus/smartbft/ -count=1` ok 103.5 s |
+| 2026-12-04 | `523f5eee5b` SmartBFT 포크 69c93043 (PR #14, #15, #16). origin `s-xoxo/fabric` 에만 push. 측정 이미지 `fix` |
 
 ## 다음
 
@@ -66,4 +72,15 @@ PR 본문 사본: `docs/pr/`. 게이트 결과는 각 PR 본문과 코멘트에 
   - adaptive depth: Fabric 에서 이득을 보인 셀이 없다(탈락을 늦출 뿐 막지 못함, 따라올 수 있는 팔로워에서는 약 7 % 비용). 기본 off 유지.
   - adaptive batch: W=4 포화 부하에서 정적 배치에 뒤진다. PR #13 으로 표본 대응 결함을 고쳤으나 결과는 같고, 진단 셀로 G2 제어 법칙이 원인임을 확인. 두 번째 수정은 하지 않음([fix-adaptive-batch-pipeline.md](pr/fix-adaptive-batch-pipeline.md)).
   - upstream 동기화: 병합하지 않음. 충돌 목록과 선결 사항 [upstream-sync-2026-12-03.md](notes/upstream-sync-2026-12-03.md).
-- 남은 후속 후보(다음 리뷰에서 순서 결정): ① G2 재설계(기준 지연, 백로그 조건) ② 재시작 팔로워 합류(전부하 W>1) ③ 팔로워 크래시 공백의 메커니즘 규명 ④ 처리 완료 ID 창과 전달 타임아웃의 관계(upstream 보고 여부) ⑤ `sync/` upstream 병합 설계 ⑥ 다중 호스트에서 재측정(단일 호스트 상한 약 60–64 blocks/s 제거), 셀당 반복 수 확대.
+- (2026-12-03 시점) 남은 후속 후보: ① G2 재설계(기준 지연, 백로그 조건) ② 재시작 팔로워 합류(전부하 W>1) ③ 팔로워 크래시 공백의 메커니즘 규명 ④ 처리 완료 ID 창과 전달 타임아웃의 관계(upstream 보고 여부) ⑤ `sync/` upstream 병합 설계 ⑥ 다중 호스트에서 재측정(단일 호스트 상한 약 60–64 blocks/s 제거), 셀당 반복 수 확대.
+- 2026-12-04 "완전히 구축" 지시 뒤(결정 [decisions-2026-12-04.md](notes/decisions-2026-12-04.md) 끝 절, 측정 [results/2026-12-04-fabric-second](../results/2026-12-04-fabric-second/README.md) B 부). 위 "남은 후속 후보" 중 ①②④ 를 고쳐 병합(PR #14, #15, #16)하고 Fabric 이미지 `fix`(fabric `523f5eee5b`)로 다시 쟀다.
+  - 재시작 팔로워 합류(RTT 20, W=4): 재시작한 orderer 가 합의로 받은 블록이 4470/4470, 1625/1625, 2714/2714 (수정 전 1534/4930, 521/1631, 865/2713). sync 진입 4, 4, 2 회(수정 전 124, 110, 156).
+  - adaptive batch(W=4 포화): 702.1, 696.7 TPS, 정적 배치 713.4, 622.8 (수정 전 487.0~531.3). 정적 배치를 이긴다고 주장하지 않는다. 뒤지지 않게 됐다.
+  - 중복 순서화: 모든 셀에서 0 (수정 전 최대 7,179).
+  - 정상 구간(수정 전 이미지 `pipe` 와 번갈아 4회씩): W=1 중앙값 pipe 233.4, fix 220.1. W=4 중앙값 pipe 580.8, fix 596.7. 깊이 1 의 코드 경로는 두 이미지가 같고, 이 측정으로 보이는 회귀는 없다. 첫 묶음의 `fix` 셀 3개(212.0, 206.6, 433.4)가 낮은 이유는 밝히지 못했다(부하 쪽 멈춤이 더 많았다는 것까지만 확인).
+  - 고치지 않은 한계: 계속 느린 팔로워(왕복 +200 ms)는 2회 중 1회 탈락했다(합의 블록 14/1909). baseline 도 탈락한다. 죽은 orderer 의 주소가 사라질 때의 약 11 s 정지는 Fabric cluster comm 쪽이다.
+  - 무효 셀: `fix-rejoin-rate300-w4`, `fix-rtt20-w1`, `fix-rtt20-w4`, `fix-rtt100-w4` 는 같은 호스트에서 테스트가 돌던 중에 쟀다. README 에 무효로 적고 다시 쟀다.
+  - 규칙 위반 기록: PR #15 는 #14 병합 뒤 rebase 하지 않고 병합했다(강제 push 가 거부됐고 우회하지 않았다). 병합된 main 69c93043 의 트리는 게이트를 통과한 `fix/processed-request-memory` 13b97cf9 와 같다.
+  - upstream 동기화: 브랜치 `sync/upstream-fb0b9446` `4c8009aa`, draft PR [#17](https://github.com/s-xoxo/SmartBFT/pull/17). 빌드·vet·lint·mockery·단위 -race·통합 -race 통과, 통합 스위트는 4회 중 1회 실패(히스토그램 테스트의 view-change 57개, 손대지 않은 upstream 은 7회 모두 54개, 원인 미확정). **병합하지 않았다.** 이유와 선결 사항은 [sync-upstream-fb0b9446.md](pr/sync-upstream-fb0b9446.md).
+  - 다중 호스트 측정: 이 장비(노트북 1대, Docker Desktop)에서는 할 수 없다. 하지 않았다.
+- 남은 후속 후보(2026-12-04 갱신): ① upstream 동기화 PR 병합 — 선결: 대조군 태그 `baseline-2`(fb0b9446) 와 새 baseline 이미지, 리더 크래시 셀 재측정, `AddAhead` 와 깊이 2 이상 carried prefix 의 통합 테스트 ② 계속 느린 팔로워의 탈락(baseline 과 공통, adaptive depth 로는 막지 못함) ③ 다중 호스트 재측정(단일 호스트 상한 약 700 tx/s, 60~64 blocks/s 제거)과 셀당 반복 수 확대 ④ 정상 구간 첫 묶음에서 본 부하 쪽 멈춤의 원인 ⑤ 팔로워 크래시 뒤 약 11 s 정지(Fabric cluster comm) 의 메커니즘.

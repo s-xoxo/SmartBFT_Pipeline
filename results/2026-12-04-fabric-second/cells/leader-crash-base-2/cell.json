@@ -1,0 +1,1 @@
+{"name":"leader-crash-base-2","variant":"base","depth":1,"rtt_ms":20,"mode":"leader-crash","duration_s":90,"load":400,"rate":"","workers":4,"adaptive_batch":false,"adaptive_depth":false,"genesis":"genesis.block","netem_when":"early","netem_side":"send","slow4_ms":0,"cpus4":"","ghost4":""}

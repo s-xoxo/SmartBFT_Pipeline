@@ -1,0 +1,15 @@
+# fixed-rate sends 500 transactions per second whatever the network orders: a load below its capacity.
+test:
+  name: pipebft-fabric
+  description: blind puts at a fixed rate
+  workers:
+    number: 4
+  rounds:
+    - label: put
+      txDuration: 40
+      rateControl:
+        type: fixed-rate
+        opts:
+          tps: 500
+      workload:
+        module: workload/put.js

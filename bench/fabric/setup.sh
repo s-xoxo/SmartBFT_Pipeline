@@ -35,10 +35,12 @@ mkdir -p "$W/config" "$W/pkg"
 "$W/bin/cryptogen" generate --config="$HERE/config/crypto-config.yaml" --output="$W/crypto"
 cp "$HERE/config/configtx.yaml" "$W/configtx.yaml"
 FABRIC_CFG_PATH="$W" "$W/bin/configtxgen" -profile Bench -channelID bench -outputBlock "$W/config/genesis.block"
-# the same channel with up to 100 transactions per block, for the adaptive batch cells
-mkdir -p "$W/b100" && ln -sfn "$W/crypto" "$W/b100/crypto"
-sed 's/MaxMessageCount: 10$/MaxMessageCount: 100/' "$HERE/config/configtx.yaml" > "$W/b100/configtx.yaml"
-FABRIC_CFG_PATH="$W/b100" "$W/bin/configtxgen" -profile Bench -channelID bench -outputBlock "$W/config/genesis-b100.block"
+# the same channels with up to 100 and 500 transactions per block
+for n in 100 500; do
+  mkdir -p "$W/b$n" && ln -sfn "$W/crypto" "$W/b$n/crypto"
+  sed "s/MaxMessageCount: 10\$/MaxMessageCount: $n/" "$HERE/config/configtx.yaml" > "$W/b$n/configtx.yaml"
+  FABRIC_CFG_PATH="$W/b$n" "$W/bin/configtxgen" -profile Bench -channelID bench -outputBlock "$W/config/genesis-b$n.block"
+done
 
 echo '{"address":"kv-cc:9999","dial_timeout":"10s","tls_required":false}' > "$W/pkg/connection.json"
 echo '{"type":"ccaas","label":"kv_1"}' > "$W/pkg/metadata.json"
