@@ -82,8 +82,20 @@ for line in (read('caliper.log') or '').splitlines():
                            [float(c) for c in cells[2:9]]))
 summary['caliper'] = caliper
 
+# The workload module leaves the latency of every committed transaction, in ms, in lat/worker-<n>.json.
+lat = []
+lat_dir = os.path.join(out, 'lat')
+if os.path.isdir(lat_dir):
+    for name in sorted(os.listdir(lat_dir)):
+        lat += json.load(open(os.path.join(lat_dir, name)))
+if lat:
+    lat.sort()
+    at = lambda q: round(lat[min(len(lat) - 1, int(q * len(lat)))] / 1000, 3)
+    summary['latency'] = {'n': len(lat), 'p50_s': at(0.50), 'p90_s': at(0.90), 'p95_s': at(0.95), 'p99_s': at(0.99),
+                          'p999_s': at(0.999), 'max_s': round(lat[-1] / 1000, 3)}
+
 orderers = {}
-for i in range(1, 5):
+for i in range(1, summary.get('orderers', 4) + 1):
     blocks, notes = blocks_of('orderer%d' % i)
     load = [b for b in blocks if start <= b[0] <= end]
     changes = notes.pop('depth_changes')
@@ -154,7 +166,8 @@ if restart:
 json.dump(summary, open(os.path.join(out, 'summary.json'), 'w'), indent=1, default=str)
 c = caliper or {}
 o = orderers.get('orderer2', {})
-print('%-26s caliper tps %-7s avg %-5s fail %-5s | orderer2 blocks/s %-6s tx/s %-7s tx/block %-6s gap %-6s vc %s depth changes %s peer on %s' % (
-    summary['name'], c.get('tps'), c.get('avg_latency_s'), c.get('fail'), o.get('blocks_per_s'), o.get('tx_per_s'),
+q = summary.get('latency', {})
+print('%-26s caliper tps %-7s avg %-5s fail %-5s p50 %-6s p95 %-6s p99 %-6s | orderer2 blocks/s %-6s tx/s %-7s tx/block %-6s gap %-6s vc %s depth changes %s peer on %s' % (
+    summary['name'], c.get('tps'), c.get('avg_latency_s'), c.get('fail'), q.get('p50_s'), q.get('p95_s'), q.get('p99_s'), o.get('blocks_per_s'), o.get('tx_per_s'),
     o.get('tx_per_block'), o.get('longest_gap_s'), o.get('view_changes'),
     sum(e.get('depth_changes', 0) for e in orderers.values()), summary.get('peer_source')))

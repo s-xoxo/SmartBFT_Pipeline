@@ -4,3 +4,4 @@ results/**/raw/
 !results/**/raw/.gitkeep
 *.log.gz
 report.html
+results/**/lat/

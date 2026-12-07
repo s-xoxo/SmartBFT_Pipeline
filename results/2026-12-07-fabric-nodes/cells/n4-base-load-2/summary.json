@@ -1,0 +1,313 @@
+{
+ "name": "n4-base-load-2",
+ "variant": "base",
+ "depth": 1,
+ "rtt_ms": 50,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "rate": "",
+ "workers": 4,
+ "adaptive_batch": false,
+ "adaptive_depth": false,
+ "sync_follow": false,
+ "genesis": "genesis.block",
+ "netem_when": "early",
+ "netem_side": "send",
+ "slow4_ms": 0,
+ "cpus4": "",
+ "ghost4": "",
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 4396,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 443,
+   "last_block": 443,
+   "load_blocks": 440,
+   "blocks_per_s": 10.79,
+   "tx_per_s": 107.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     15,
+     9.6
+    ],
+    [
+     5,
+     45,
+     10.0
+    ],
+    [
+     10,
+     52,
+     10.0
+    ],
+    [
+     15,
+     49,
+     10.0
+    ],
+    [
+     20,
+     57,
+     10.0
+    ],
+    [
+     25,
+     56,
+     10.0
+    ],
+    [
+     30,
+     56,
+     10.0
+    ],
+    [
+     35,
+     57,
+     10.0
+    ],
+    [
+     40,
+     53,
+     10.0
+    ]
+   ],
+   "median_gap_ms": 87.0,
+   "longest_gap_s": 0.823,
+   "longest_gap_from": "07:52:57.764"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 4393,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 443,
+   "last_block": 443,
+   "load_blocks": 440,
+   "blocks_per_s": 10.79,
+   "tx_per_s": 107.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     15,
+     9.6
+    ],
+    [
+     5,
+     46,
+     10.0
+    ],
+    [
+     10,
+     51,
+     10.0
+    ],
+    [
+     15,
+     49,
+     10.0
+    ],
+    [
+     20,
+     57,
+     10.0
+    ],
+    [
+     25,
+     56,
+     10.0
+    ],
+    [
+     30,
+     56,
+     10.0
+    ],
+    [
+     35,
+     57,
+     10.0
+    ],
+    [
+     40,
+     53,
+     10.0
+    ]
+   ],
+   "median_gap_ms": 87.0,
+   "longest_gap_s": 0.848,
+   "longest_gap_from": "07:52:57.764"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 4393,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 443,
+   "last_block": 443,
+   "load_blocks": 440,
+   "blocks_per_s": 10.79,
+   "tx_per_s": 107.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     15,
+     9.6
+    ],
+    [
+     5,
+     46,
+     10.0
+    ],
+    [
+     10,
+     51,
+     10.0
+    ],
+    [
+     15,
+     49,
+     10.0
+    ],
+    [
+     20,
+     57,
+     10.0
+    ],
+    [
+     25,
+     56,
+     10.0
+    ],
+    [
+     30,
+     56,
+     10.0
+    ],
+    [
+     35,
+     57,
+     10.0
+    ],
+    [
+     40,
+     53,
+     10.0
+    ]
+   ],
+   "median_gap_ms": 87.0,
+   "longest_gap_s": 0.824,
+   "longest_gap_from": "07:52:57.765"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 4393,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 443,
+   "last_block": 443,
+   "load_blocks": 440,
+   "blocks_per_s": 10.79,
+   "tx_per_s": 107.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     15,
+     9.6
+    ],
+    [
+     5,
+     46,
+     10.0
+    ],
+    [
+     10,
+     51,
+     10.0
+    ],
+    [
+     15,
+     49,
+     10.0
+    ],
+    [
+     20,
+     57,
+     10.0
+    ],
+    [
+     25,
+     56,
+     10.0
+    ],
+    [
+     30,
+     56,
+     10.0
+    ],
+    [
+     35,
+     57,
+     10.0
+    ],
+    [
+     40,
+     53,
+     10.0
+    ]
+   ],
+   "median_gap_ms": 87.0,
+   "longest_gap_s": 0.845,
+   "longest_gap_from": "07:52:57.765"
+  }
+ },
+ "caliper": {
+  "succ": 4393.0,
+  "fail": 0.0,
+  "send_tps": 104.6,
+  "max_latency_s": 4.43,
+  "min_latency_s": 0.13,
+  "avg_latency_s": 2.62,
+  "tps": 104.2
+ },
+ "latency": {
+  "n": 4393,
+  "p50_s": 2.626,
+  "p90_s": 3.671,
+  "p95_s": 4.013,
+  "p99_s": 4.185,
+  "p999_s": 4.379,
+  "max_s": 4.428
+ },
+ "peer_source": "orderer4"
+}
