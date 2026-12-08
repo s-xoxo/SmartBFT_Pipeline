@@ -1,0 +1,735 @@
+{
+ "cell": "p1base-n16-w4-r2",
+ "orderers": 16,
+ "depth": 4,
+ "quorum": {
+  "prepare_phase": {
+   "leader": {
+    "n": 489,
+    "p50": 91.759,
+    "p95": 196.819,
+    "p99": 275.14,
+    "mean": 106.411,
+    "max": 350.764
+   },
+   "follower": {
+    "n": 7335,
+    "p50": 36.517,
+    "p95": 102.966,
+    "p99": 165.989,
+    "mean": 46.014,
+    "max": 328.7
+   }
+  },
+  "commit_phase": {
+   "leader": {
+    "n": 489,
+    "p50": 44.084,
+    "p95": 133.823,
+    "p99": 223.387,
+    "mean": 57.082,
+    "max": 364.08
+   },
+   "follower": {
+    "n": 7335,
+    "p50": 45.319,
+    "p95": 136.474,
+    "p99": 206.632,
+    "mean": 58.09,
+    "max": 373.802
+   }
+  },
+  "prepare_detect": {
+   "leader": {
+    "n": 489,
+    "p50": 0.039,
+    "p95": 30.936,
+    "p99": 80.161,
+    "mean": 6.671,
+    "max": 130.891
+   },
+   "follower": {
+    "n": 7335,
+    "p50": 1.227,
+    "p95": 52.631,
+    "p99": 96.175,
+    "mean": 10.987,
+    "max": 262.623
+   }
+  },
+  "commit_detect": {
+   "leader": {
+    "n": 489,
+    "p50": 7.345,
+    "p95": 77.15,
+    "p99": 151.604,
+    "mean": 18.263,
+    "max": 338.993
+   },
+   "follower": {
+    "n": 7335,
+    "p50": 10.17,
+    "p95": 89.694,
+    "p99": 148.143,
+    "mean": 22.624,
+    "max": 315.608
+   }
+  }
+ },
+ "rtt_ms": 50,
+ "leader": 1,
+ "window": {
+  "seconds": 32.13,
+  "sequences": 489
+ },
+ "rates": {
+  "blocks_per_s": 15.22,
+  "tx_per_s": 148.0,
+  "tx_per_block": 9.73
+ },
+ "messages": {
+  "leader_sent_per_seq": {
+   "pre-prepare": {
+    "count": 16.78,
+    "bytes": 505832
+   },
+   "prepare": {
+    "count": 16.88,
+    "bytes": 1196
+   },
+   "commit": {
+    "count": 17.75,
+    "bytes": 4816
+   }
+  },
+  "follower_sent_per_seq": {
+   "prepare": {
+    "count": 15.09,
+    "bytes": 1070
+   },
+   "commit": {
+    "count": 17.53,
+    "bytes": 4757
+   }
+  },
+  "leader_received_per_seq": {
+   "prepare": {
+    "count": 15.12,
+    "bytes": 1072
+   },
+   "commit": {
+    "count": 17.3,
+    "bytes": 4694
+   }
+  },
+  "follower_received_per_seq": {
+   "pre-prepare": {
+    "count": 1.12,
+    "bytes": 33722
+   },
+   "prepare": {
+    "count": 15.21,
+    "bytes": 1078
+   },
+   "commit": {
+    "count": 17.56,
+    "bytes": 4765
+   }
+  },
+  "cluster_sent_per_seq": 540.8,
+  "cluster_bytes_per_seq": 599243,
+  "cluster_sent_per_seq_by_type": {
+   "pre-prepare": 16.8,
+   "prepare": 243.3,
+   "commit": 280.8
+  },
+  "cluster_bytes_per_seq_by_type": {
+   "pre-prepare": 505832,
+   "prepare": 17245,
+   "commit": 76166
+  },
+  "expected_cluster_sent_per_seq": 495
+ },
+ "leader_path": {
+  "proposal": {
+   "n": 489,
+   "p50": 14.219,
+   "p95": 69.948,
+   "p99": 134.205,
+   "mean": 23.807,
+   "max": 283.648
+  },
+  "proposal_verify": {
+   "n": 489,
+   "p50": 3.075,
+   "p95": 23.529,
+   "p99": 72.55,
+   "mean": 6.358,
+   "max": 98.829
+  },
+  "proposal_wal": {
+   "n": 489,
+   "p50": 6.649,
+   "p95": 33.891,
+   "p99": 63.682,
+   "mean": 10.535,
+   "max": 105.928
+  },
+  "prepare_arrival": {
+   "n": 489,
+   "p50": 87.423,
+   "p95": 169.373,
+   "p99": 250.686,
+   "mean": 99.74,
+   "max": 348.469
+  },
+  "prepare_detect": {
+   "n": 489,
+   "p50": 0.039,
+   "p95": 30.936,
+   "p99": 80.161,
+   "mean": 6.671,
+   "max": 130.891
+  },
+  "prepared": {
+   "n": 489,
+   "p50": 6.012,
+   "p95": 36.274,
+   "p99": 69.456,
+   "mean": 11.2,
+   "max": 155.463
+  },
+  "prepared_sign": {
+   "n": 489,
+   "p50": 0.091,
+   "p95": 1.168,
+   "p99": 7.006,
+   "mean": 0.512,
+   "max": 94.875
+  },
+  "prepared_wal": {
+   "n": 489,
+   "p50": 5.322,
+   "p95": 33.047,
+   "p99": 64.445,
+   "mean": 10.115,
+   "max": 150.012
+  },
+  "commit_arrival": {
+   "n": 489,
+   "p50": 33.068,
+   "p95": 76.913,
+   "p99": 124.064,
+   "mean": 38.819,
+   "max": 215.13
+  },
+  "commit_detect": {
+   "n": 489,
+   "p50": 7.345,
+   "p95": 77.15,
+   "p99": 151.604,
+   "mean": 18.263,
+   "max": 338.993
+  },
+  "hol": {
+   "n": 489,
+   "p50": 0.023,
+   "p95": 0.552,
+   "p99": 6.648,
+   "mean": 0.282,
+   "max": 51.176
+  },
+  "deliver": {
+   "n": 489,
+   "p50": 1.417,
+   "p95": 14.951,
+   "p99": 53.091,
+   "mean": 3.968,
+   "max": 76.174
+  },
+  "total": {
+   "n": 489,
+   "p50": 185.737,
+   "p95": 370.695,
+   "p99": 520.604,
+   "mean": 202.75,
+   "max": 597.879
+  },
+  "prepare_phase": {
+   "n": 489,
+   "p50": 91.759,
+   "p95": 196.819,
+   "p99": 275.14,
+   "mean": 106.411,
+   "max": 350.764
+  },
+  "commit_phase": {
+   "n": 489,
+   "p50": 44.084,
+   "p95": 133.823,
+   "p99": 223.387,
+   "mean": 57.082,
+   "max": 364.08
+  }
+ },
+ "follower_path": {
+  "proposal": {
+   "n": 7335,
+   "p50": 12.598,
+   "p95": 53.54,
+   "p99": 95.828,
+   "mean": 18.737,
+   "max": 286.335
+  },
+  "proposal_verify": {
+   "n": 7335,
+   "p50": 3.816,
+   "p95": 21.228,
+   "p99": 52.241,
+   "mean": 6.56,
+   "max": 244.598
+  },
+  "proposal_wal": {
+   "n": 7335,
+   "p50": 7.038,
+   "p95": 37.313,
+   "p99": 70.35,
+   "mean": 11.611,
+   "max": 193.5
+  },
+  "prepare_arrival": {
+   "n": 7335,
+   "p50": 30.821,
+   "p95": 74.38,
+   "p99": 115.499,
+   "mean": 35.026,
+   "max": 261.62
+  },
+  "prepare_detect": {
+   "n": 7335,
+   "p50": 1.227,
+   "p95": 52.631,
+   "p99": 96.175,
+   "mean": 10.987,
+   "max": 262.623
+  },
+  "prepared": {
+   "n": 7335,
+   "p50": 5.766,
+   "p95": 35.329,
+   "p99": 67.454,
+   "mean": 10.5,
+   "max": 178.21
+  },
+  "prepared_sign": {
+   "n": 7335,
+   "p50": 0.088,
+   "p95": 0.969,
+   "p99": 6.036,
+   "mean": 0.382,
+   "max": 120.485
+  },
+  "prepared_wal": {
+   "n": 7335,
+   "p50": 5.105,
+   "p95": 32.899,
+   "p99": 66.007,
+   "mean": 9.618,
+   "max": 178.062
+  },
+  "commit_arrival": {
+   "n": 7335,
+   "p50": 31.421,
+   "p95": 73.046,
+   "p99": 113.79,
+   "mean": 35.466,
+   "max": 228.857
+  },
+  "commit_detect": {
+   "n": 7335,
+   "p50": 10.17,
+   "p95": 89.694,
+   "p99": 148.143,
+   "mean": 22.624,
+   "max": 315.608
+  },
+  "hol": {
+   "n": 7335,
+   "p50": 0.023,
+   "p95": 0.6,
+   "p99": 3.528,
+   "mean": 0.215,
+   "max": 79.31
+  },
+  "deliver": {
+   "n": 7335,
+   "p50": 0.298,
+   "p95": 22.535,
+   "p99": 56.184,
+   "mean": 4.289,
+   "max": 186.328
+  },
+  "total": {
+   "n": 7335,
+   "p50": 122.063,
+   "p95": 262.062,
+   "p99": 384.836,
+   "mean": 137.846,
+   "max": 552.231
+  },
+  "prepare_phase": {
+   "n": 7335,
+   "p50": 36.517,
+   "p95": 102.966,
+   "p99": 165.989,
+   "mean": 46.014,
+   "max": 328.7
+  },
+  "commit_phase": {
+   "n": 7335,
+   "p50": 45.319,
+   "p95": 136.474,
+   "p99": 206.632,
+   "mean": 58.09,
+   "max": 373.802
+  }
+ },
+ "rx_wait": {
+  "pre-prepare": {
+   "n": 8205,
+   "p50": 2.575,
+   "p95": 58.172,
+   "p99": 112.17,
+   "mean": 12.509,
+   "max": 304.497
+  },
+  "all": {
+   "n": 264463,
+   "p50": 5.352,
+   "p95": 67.842,
+   "p99": 130.317,
+   "mean": 15.709,
+   "max": 355.55
+  },
+  "prepare": {
+   "n": 118960,
+   "p50": 5.741,
+   "p95": 71.171,
+   "p99": 132.804,
+   "mean": 16.547,
+   "max": 355.55
+  },
+  "commit": {
+   "n": 137298,
+   "p50": 5.17,
+   "p95": 65.021,
+   "p99": 128.833,
+   "mean": 15.175,
+   "max": 355.533
+  },
+  "from_backlog_share": 0.0,
+  "queue_longest": 161
+ },
+ "transit": {
+  "pre-prepare": {
+   "n": 7335,
+   "p50": 28.948,
+   "p95": 58.521,
+   "p99": 94.771,
+   "mean": 33.637,
+   "max": 245.901
+  },
+  "prepare": {
+   "n": 117360,
+   "p50": 27.995,
+   "p95": 50.428,
+   "p99": 81.691,
+   "mean": 31.718,
+   "max": 303.263
+  },
+  "commit": {
+   "n": 117360,
+   "p50": 28.422,
+   "p95": 50.082,
+   "p99": 82.303,
+   "mean": 32.047,
+   "max": 295.379
+  }
+ },
+ "hol": {
+  "n": 7824,
+  "p50": 0.023,
+  "p95": 0.587,
+  "p99": 3.539,
+  "mean": 0.219,
+  "max": 79.31,
+  "by_position": {
+   "0": {
+    "n": 7745,
+    "p50": 0.023,
+    "p95": 0.479,
+    "p99": 2.629,
+    "mean": 0.144,
+    "max": 27.509
+   },
+   "1": {
+    "n": 79,
+    "p50": 1.2,
+    "p95": 48.465,
+    "p99": 79.31,
+    "mean": 7.589,
+    "max": 79.31
+   }
+  },
+  "committed_out_of_order_share": 0.0101
+ },
+ "follower_behind_leader": {
+  "n": 7335,
+  "p50": 1.978,
+  "p95": 71.095,
+  "p99": 131.509,
+  "mean": 4.817,
+  "max": 326.99
+ },
+ "wal": {
+  "fsync": {
+   "n": 15890,
+   "p50": 4.928,
+   "p95": 28.258,
+   "p99": 54.575,
+   "mean": 8.591,
+   "max": 174.995
+  },
+  "fsyncs_per_s_per_node": 30.9,
+  "fsync_time_share_per_node": 0.2656
+ },
+ "send_queue": {
+  "wait": {
+   "n": 268821,
+   "p50": 0.323,
+   "p95": 3.031,
+   "p99": 10.558,
+   "mean": 0.904,
+   "max": 217.926
+  },
+  "send": {
+   "n": 268821,
+   "p50": 0.005,
+   "p95": 0.033,
+   "p99": 3.828,
+   "mean": 0.206,
+   "max": 233.923
+  },
+  "longest": 9,
+  "sends_per_s_per_node": 523.0
+ },
+ "proposer": {
+  "batch_wait": {
+   "n": 489,
+   "p50": 0.008,
+   "p95": 50.968,
+   "p99": 56.673,
+   "mean": 7.69,
+   "max": 77.225
+  },
+  "assemble": {
+   "n": 489,
+   "p50": 0.102,
+   "p95": 2.666,
+   "p99": 15.858,
+   "mean": 0.72,
+   "max": 61.391
+  },
+  "in_flight_mean": 3.12,
+  "time_at_full_depth_share": 0.6934,
+  "batch_size": {
+   "n": 489,
+   "p50": 10.0,
+   "p95": 10.0,
+   "p99": 10.0,
+   "mean": 9.726,
+   "max": 10.0
+  }
+ },
+ "view_busy": {
+  "leader": 0.5802,
+  "followers_median": 0.5664,
+  "followers_max": 0.6044
+ },
+ "sched_late": {
+  "n": 39747,
+  "p50": 1.054,
+  "p95": 11.88,
+  "p99": 32.573,
+  "mean": 2.891,
+  "max": 168.912
+ },
+ "submit": {
+  "ns": {
+   "n": 75117,
+   "p50": 0.024,
+   "p95": 0.516,
+   "p99": 13.189,
+   "mean": 0.494,
+   "max": 187.752
+  },
+  "per_s_per_orderer": 146.1,
+  "failed": 61
+ },
+ "sigv": {
+  "ns": {
+   "n": 97390,
+   "p50": 0.114,
+   "p95": 4.15,
+   "p99": 21.771,
+   "mean": 1.125,
+   "max": 191.277
+  },
+  "per_seq_per_node": 12.45
+ },
+ "app": {
+  "deliver": {
+   "n": 7824,
+   "p50": 0.13,
+   "p95": 21.322,
+   "p99": 53.909,
+   "mean": 3.817,
+   "max": 186.18
+  },
+  "pool_remove": {
+   "n": 7824,
+   "p50": 0.019,
+   "p95": 0.09,
+   "p99": 1.095,
+   "mean": 0.083,
+   "max": 61.886
+  }
+ },
+ "encode": {
+  "per_seq": 549.75,
+  "bytes_per_seq": 601054,
+  "per_message_sent": 1.0
+ },
+ "runtime": {
+  "goroutines_median": 234,
+  "goroutines_max": 352,
+  "alloc_mb_per_s": 1319.45,
+  "alloc_kb_per_block": 86689.8,
+  "alloc_objects_per_block": 213543,
+  "gc_cores": 3.7099,
+  "gc_cpu_ms_per_block": 243.743,
+  "gc_cycles_per_s_per_node": 3.94,
+  "live_heap_mb_median": 34.8,
+  "sched_wait_p50_us": 1.3,
+  "sched_wait_p99_us": 7340.0,
+  "sched_wait_p99_us_max": 41943.0,
+  "sched_waits_per_block": 1621
+ },
+ "cgroup": {
+  "orderer_cores": 3.7,
+  "peer_cores": 1.103,
+  "leader_cores": 0.256,
+  "orderer_cpu_some_pct_median": 11.84,
+  "orderer_io_some_pct_median": 0.79,
+  "peer_cpu_some_pct": 23.04,
+  "containers": {
+   "orderer8": {
+    "cores": 0.238,
+    "cpu_some_pct": 12.25,
+    "io_some_pct": 0.77
+   },
+   "orderer9": {
+    "cores": 0.209,
+    "cpu_some_pct": 11.46,
+    "io_some_pct": 0.81
+   },
+   "orderer16": {
+    "cores": 0.234,
+    "cpu_some_pct": 11.46,
+    "io_some_pct": 0.79
+   },
+   "orderer1": {
+    "cores": 0.256,
+    "cpu_some_pct": 12.32,
+    "io_some_pct": 0.81
+   },
+   "orderer15": {
+    "cores": 0.229,
+    "cpu_some_pct": 11.39,
+    "io_some_pct": 0.77
+   },
+   "orderer2": {
+    "cores": 0.23,
+    "cpu_some_pct": 11.84,
+    "io_some_pct": 0.81
+   },
+   "orderer3": {
+    "cores": 0.235,
+    "cpu_some_pct": 12.14,
+    "io_some_pct": 0.75
+   },
+   "orderer14": {
+    "cores": 0.24,
+    "cpu_some_pct": 11.93,
+    "io_some_pct": 0.8
+   },
+   "peer0": {
+    "cores": 1.103,
+    "cpu_some_pct": 23.04,
+    "io_some_pct": 0.39
+   },
+   "orderer10": {
+    "cores": 0.235,
+    "cpu_some_pct": 11.76,
+    "io_some_pct": 0.8
+   },
+   "orderer7": {
+    "cores": 0.201,
+    "cpu_some_pct": 10.87,
+    "io_some_pct": 0.84
+   },
+   "orderer6": {
+    "cores": 0.23,
+    "cpu_some_pct": 12.01,
+    "io_some_pct": 0.79
+   },
+   "orderer11": {
+    "cores": 0.232,
+    "cpu_some_pct": 11.92,
+    "io_some_pct": 0.84
+   },
+   "orderer13": {
+    "cores": 0.231,
+    "cpu_some_pct": 11.47,
+    "io_some_pct": 0.74
+   },
+   "orderer4": {
+    "cores": 0.232,
+    "cpu_some_pct": 11.5,
+    "io_some_pct": 0.73
+   },
+   "orderer5": {
+    "cores": 0.233,
+    "cpu_some_pct": 11.88,
+    "io_some_pct": 0.74
+   },
+   "orderer12": {
+    "cores": 0.235,
+    "cpu_some_pct": 11.39,
+    "io_some_pct": 0.77
+   }
+  },
+  "orderer_cpu_ms_per_block": 302.89,
+  "blocks_in_load": 590
+ },
+ "vm": {
+  "cpus": 10,
+  "busy_cores": 5.3,
+  "user_cores": 3.89,
+  "system_cores": 1.04,
+  "softirq_cores": 0.37,
+  "iowait_cores": 0.38,
+  "steal_cores": 0.0,
+  "cpu_some_pct": 48.8
+ }
+}

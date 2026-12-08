@@ -17,6 +17,9 @@ What is measured, per sequence of the steady part of the load (5 s after its sta
   transit       from the sender handing a message to its transport until the receiver's transport handed it over
   hol           from the commit quorum of a sequence until its delivery began: the wait for the sequences before it
   wal, send_queue, proposer, view_busy, sched_late, submit, cgroup: what is not consensus
+  encode        wire encodings of consensus messages (event mar), per sequence and per message handed to the transport
+  runtime       the Go runtime's own counters (event rt, once a second): allocation, garbage collection, goroutines,
+                and how long a runnable goroutine waited for a processor
 """
 import datetime
 import glob
@@ -48,6 +51,14 @@ KEYS = [  # the rows of --table: (label, path into the summary)
     ('submit p50', 'submit.ns.p50'), ('submit p99', 'submit.ns.p99'), ('submits/s per orderer', 'submit.per_s_per_orderer'),
     ('messages sent per sequence (cluster)', 'messages.cluster_sent_per_seq'), ('bytes sent per sequence (cluster)', 'messages.cluster_bytes_per_seq'),
     ('CPU cores used, orderers', 'cgroup.orderer_cores'), ('CPU cores used, peer', 'cgroup.peer_cores'),
+    ('CPU ms per block, all orderers', 'cgroup.orderer_cpu_ms_per_block'),
+    ('commit signatures verified per sequence per node', 'sigv.per_seq_per_node'),
+    ('wire encodings per sequence (cluster)', 'encode.per_seq'), ('wire encodings per message sent', 'encode.per_message_sent'),
+    ('allocated kB per block (all orderers)', 'runtime.alloc_kb_per_block'), ('allocated objects per block', 'runtime.alloc_objects_per_block'),
+    ('GC CPU ms per block', 'runtime.gc_cpu_ms_per_block'), ('GC cores (all orderers)', 'runtime.gc_cores'),
+    ('goroutines per orderer (median)', 'runtime.goroutines_median'), ('goroutines per orderer (max)', 'runtime.goroutines_max'),
+    ('runnable goroutine wait p50 (us)', 'runtime.sched_wait_p50_us'), ('runnable goroutine wait p99 (us)', 'runtime.sched_wait_p99_us'),
+    ('times a goroutine became runnable, per block', 'runtime.sched_waits_per_block'),
     ('time stalled for CPU, orderers (median %)', 'cgroup.orderer_cpu_some_pct_median'),
     ('time stalled for IO, orderers (median %)', 'cgroup.orderer_io_some_pct_median'),
     ('time stalled for CPU, peer (%)', 'cgroup.peer_cpu_some_pct'),
@@ -71,6 +82,7 @@ class Node:
         self.propose, self.ppstore, self.prop, self.prepq, self.prepd = {}, {}, {}, {}, {}
         self.commitq, self.dlv, self.app = {}, {}, {}
         self.rx, self.tx, self.sq, self.sub, self.wal, self.sigv, self.loop, self.sched = [], [], [], [], [], [], [], []
+        self.mar, self.rt = [], []
         opener = gzip.open if path.endswith('.gz') else open
         with opener(path, 'rt') as f:
             for line in f:
@@ -97,6 +109,10 @@ class Node:
                     self.wal.append((ts, *a))
                 elif kind == 'sigv' and len(a) == 3:
                     self.sigv.append((ts, *a))
+                elif kind == 'mar' and len(a) == 1:
+                    self.mar.append((ts, a[0]))     # bytes of one wire encoding of a consensus message
+                elif kind == 'rt' and len(a) == 9:
+                    self.rt.append((ts, *a))        # goroutines, alloc bytes, alloc objects, gc cpu ns, gc cycles, live heap, sched p50, p99, waits
                 elif kind == 'loop' and len(a) == 4:
                     self.loop.append((ts, *a))
                 elif kind in ('propose', 'prop', 'prepd', 'commitq', 'dlv', 'app'):
@@ -261,6 +277,29 @@ def summarize(cell):
     out['app'] = {'deliver': dist([v[1] for i in nodes for s, v in nodes[i].app.items() if s in seqset]),
                   'pool_remove': dist([v[2] for i in nodes for s, v in nodes[i].app.items() if s in seqset])}
 
+    # wire encodings of consensus messages, and what the Go runtime reports (traces of the Phase 1 builds only)
+    mar = [e for i in nodes for e in nodes[i].mar if inwin(e[0])]
+    sent_in_window = sum(1 for i in nodes for e in nodes[i].tx if inwin(e[0]))
+    if mar:
+        out['encode'] = {'per_seq': round(len(mar) / len(seqs), 2), 'bytes_per_seq': round(sum(e[1] for e in mar) / len(seqs)),
+                         'per_message_sent': round(len(mar) / max(1, sent_in_window), 4)}
+    rt = {i: [r for r in nodes[i].rt if inwin(r[0])] for i in nodes}
+    rt = {i: rows for i, rows in rt.items() if len(rows) > 1}
+    if rt:
+        span = lambda rows: (rows[-1][0] - rows[0][0]) / 1e9
+        rate = lambda col: sum((rows[-1][col] - rows[0][col]) / span(rows) for rows in rt.values())  # of all the orderers, per second
+        blocks_per_s = len(seqs) / seconds
+        samples = [r for rows in rt.values() for r in rows]
+        mid = lambda v: sorted(v)[len(v) // 2]
+        out['runtime'] = {'goroutines_median': mid([r[1] for r in samples]), 'goroutines_max': max(r[1] for r in samples),
+                          'alloc_mb_per_s': round(rate(2) / 1e6, 2), 'alloc_kb_per_block': round(rate(2) / 1e3 / blocks_per_s, 1),
+                          'alloc_objects_per_block': round(rate(3) / blocks_per_s), 'gc_cores': round(rate(4) / 1e9, 4),
+                          'gc_cpu_ms_per_block': round(rate(4) / 1e6 / blocks_per_s, 3), 'gc_cycles_per_s_per_node': round(rate(5) / len(rt), 2),
+                          'live_heap_mb_median': round(mid([r[6] for r in samples]) / 1e6, 1),
+                          'sched_wait_p50_us': round(mid([r[7] for r in samples]) / 1e3, 1), 'sched_wait_p99_us': round(mid([r[8] for r in samples]) / 1e3, 1),
+                          'sched_wait_p99_us_max': round(max(r[8] for r in samples) / 1e3, 1),
+                          'sched_waits_per_block': round(sum(sum(r[9] for r in rows[1:]) / span(rows) for rows in rt.values()) / blocks_per_s)}
+
     # the kernel's accounting of every container over the whole load, not only its steady part
     wall = (load_end - load_start) / 1e3  # microseconds
     cg = {}
@@ -277,6 +316,10 @@ def summarize(cell):
                      'leader_cores': cg.get('orderer%d' % leader, {}).get('cores'),
                      'orderer_cpu_some_pct_median': med('cpu_some_pct'), 'orderer_io_some_pct_median': med('io_some_pct'),
                      'peer_cpu_some_pct': cg.get('peer0', {}).get('cpu_some_pct'), 'containers': cg}
+    delivered = sum(1 for s, v in lead.dlv.items() if load_start <= v[0] <= load_end)  # blocks of the whole load
+    if orderers and delivered:
+        out['cgroup']['orderer_cpu_ms_per_block'] = round(sum(v['cores'] for v in orderers) * wall / 1e3 / delivered, 2)
+        out['cgroup']['blocks_in_load'] = delivered
     # the whole VM: processors busy (softirq is the kernel's network work, which no container is charged for)
     try:
         vm = []

@@ -8,14 +8,15 @@
 # GHOST4 (follower-crash: an idle container takes orderer 4's address while it is down), N (orderers, 4 unless
 # setup-n.sh made the network of that size), TRACE (the trace build: keep the event trace of every orderer and the
 # CPU and IO accounting of every container over the load), PROFILE (orderers to take a 20 s CPU profile of, "1 2"),
-# RAMDISK (diagnosis only: the orderers keep their WAL and ledger in memory, so that an fsync costs nothing).
+# RAMDISK (diagnosis only: the orderers keep their WAL and ledger in memory, so that an fsync costs nothing),
+# CGROUPS (keep the CPU and IO accounting of every container over the load for a build without the trace).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 NAME=$1 VARIANT=$2 DEPTH=$3 RTT=$4 MODE=${5:-normal} DURATION=${6:-60}
 LOAD=${LOAD:-400} RATE=${RATE:-} WORKERS=${WORKERS:-4} CRASH_AFTER=${CRASH_AFTER:-30} DOWN_FOR=${DOWN_FOR:-10}
 GENESIS=${GENESIS:-genesis.block} NETEM_WHEN=${NETEM_WHEN:-early} NETEM_SIDE=${NETEM_SIDE:-send}
 SLOW4_MS=${SLOW4_MS:-0} CPUS4=${CPUS4:-} GHOST4=${GHOST4:-} N=${N:-4} TRACE=${TRACE:-} PROFILE=${PROFILE:-}
-RAMDISK=${RAMDISK:-}
+RAMDISK=${RAMDISK:-} CGROUPS=${CGROUPS:-}
 COMPOSE=$HERE/compose.yaml
 [ "$N" = 4 ] || { COMPOSE=$HERE/work/compose-n$N.yaml; GENESIS=${GENESIS_N:-genesis-n$N.block}; }
 export ADAPTIVE_BATCH=${ADAPTIVE_BATCH:-false} ADAPTIVE_DEPTH=${ADAPTIVE_DEPTH:-false} SYNC_FOLLOW=${SYNC_FOLLOW:-false}
@@ -98,7 +99,7 @@ TMPL=benchmark.tmpl.yaml; [ -z "$RATE" ] || TMPL=benchmark-rate.tmpl.yaml
 sed -e "s/@DURATION@/$DURATION/" -e "s/@LOAD@/$LOAD/" -e "s/@RATE@/$RATE/" -e "s/@WORKERS@/$WORKERS/" "$HERE/caliper/$TMPL" > "$OUT/benchmark.yaml"
 echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"sync_follow\":$SYNC_FOLLOW,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\",\"orderers\":$N,\"ramdisk\":\"$RAMDISK\"}" > "$OUT/cell.json"
 rm -rf "$OUT/lat"; mkdir -p "$OUT/lat"; export LAT_DIR=$OUT/lat
-[ -z "$TRACE" ] || cgroups start
+[ -z "$TRACE$CGROUPS" ] || cgroups start
 now > "$OUT/load-start"
 (cd "$HERE/caliper" && npx caliper launch manager --caliper-workspace . --caliper-networkconfig network.yaml \
   --caliper-benchconfig "$OUT/benchmark.yaml" --caliper-flow-only-test --caliper-report-path "$OUT/report.html" > "$OUT/caliper.log" 2>&1) &
@@ -122,8 +123,8 @@ case "$MODE" in
 esac
 wait $CALIPER || echo "caliper exited with an error" >> "$OUT/setup.log"
 now > "$OUT/load-end"
+[ -z "$TRACE$CGROUPS" ] || cgroups end
 if [ -n "$TRACE" ]; then
-  cgroups end
   for i in $(seq 1 "$N"); do docker cp "orderer$i:/tmp/trace.csv" "$OUT/trace-orderer$i.csv" >> "$OUT/setup.log" 2>&1 || true; done
 fi
 
