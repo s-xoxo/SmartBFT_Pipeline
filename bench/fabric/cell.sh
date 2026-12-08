@@ -12,16 +12,19 @@
 # PROFILE alone keeps the CPU profile and a goroutine dump),
 # RAMDISK (diagnosis only: the orderers keep their WAL and ledger in memory, so that an fsync costs nothing),
 # CGROUPS (keep the CPU and IO accounting of every container over the load for a build without the trace).
+# REQ_CACHE (true: the orderers skip the write policy for a request they already checked on broadcast; needs a
+# build that has the option), LEDGER (compare the block header hashes of the running orderers after the load).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 NAME=$1 VARIANT=$2 DEPTH=$3 RTT=$4 MODE=${5:-normal} DURATION=${6:-60}
 LOAD=${LOAD:-400} RATE=${RATE:-} WORKERS=${WORKERS:-4} CRASH_AFTER=${CRASH_AFTER:-30} DOWN_FOR=${DOWN_FOR:-10}
 GENESIS=${GENESIS:-genesis.block} NETEM_WHEN=${NETEM_WHEN:-early} NETEM_SIDE=${NETEM_SIDE:-send}
 SLOW4_MS=${SLOW4_MS:-0} CPUS4=${CPUS4:-} GHOST4=${GHOST4:-} N=${N:-4} TRACE=${TRACE:-} PROFILE=${PROFILE:-}
-RAMDISK=${RAMDISK:-} CGROUPS=${CGROUPS:-}
+RAMDISK=${RAMDISK:-} CGROUPS=${CGROUPS:-} LEDGER=${LEDGER:-}
 COMPOSE=$HERE/compose.yaml
 [ "$N" = 4 ] || { COMPOSE=$HERE/work/compose-n$N.yaml; GENESIS=${GENESIS_N:-genesis-n$N.block}; }
 export ADAPTIVE_BATCH=${ADAPTIVE_BATCH:-false} ADAPTIVE_DEPTH=${ADAPTIVE_DEPTH:-false} SYNC_FOLLOW=${SYNC_FOLLOW:-false}
+export REQ_CACHE=${REQ_CACHE:-false}
 export PIPEBFT_TRACE= PROFILE_ENABLED=false
 [ -z "$TRACE" ] || PIPEBFT_TRACE=/tmp/trace.csv
 [ -z "$PROFILE" ] || PROFILE_ENABLED=true
@@ -46,7 +49,7 @@ osn() { local i=$1; shift; docker exec "orderer$i" osnadmin channel "$@" -o loca
 cgroups() {
   local c
   for c in $(seq -f orderer%g 1 "$N") peer0; do
-    docker exec "$c" sh -c 'cd /sys/fs/cgroup && for f in cpu.stat cpu.pressure io.pressure io.stat; do echo "== $f"; cat $f; done' > "$OUT/cg-$1-$c.txt" 2>&1 &
+    docker exec "$c" sh -c 'cd /sys/fs/cgroup && for f in cpu.stat cpu.pressure io.pressure io.stat memory.current memory.peak; do echo "== $f"; cat $f; done' > "$OUT/cg-$1-$c.txt" 2>&1 &
   done
   # the whole Docker VM: what all of its processors did, and how long some task waited for one
   docker exec orderer1 sh -c 'head -1 /proc/stat; nproc; cat /proc/pressure/cpu' > "$OUT/vm-$1.txt" 2>&1 &
@@ -102,7 +105,7 @@ retry peer chaincode invoke $ORD -C bench -n kv -c '{"Args":["put","warm","up"]}
 
 TMPL=benchmark.tmpl.yaml; [ -z "$RATE" ] || TMPL=benchmark-rate.tmpl.yaml
 sed -e "s/@DURATION@/$DURATION/" -e "s/@LOAD@/$LOAD/" -e "s/@RATE@/$RATE/" -e "s/@WORKERS@/$WORKERS/" "$HERE/caliper/$TMPL" > "$OUT/benchmark.yaml"
-echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"sync_follow\":$SYNC_FOLLOW,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\",\"orderers\":$N,\"ramdisk\":\"$RAMDISK\"}" > "$OUT/cell.json"
+echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"sync_follow\":$SYNC_FOLLOW,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\",\"orderers\":$N,\"ramdisk\":\"$RAMDISK\",\"req_cache\":$REQ_CACHE}" > "$OUT/cell.json"
 rm -rf "$OUT/lat"; mkdir -p "$OUT/lat"; export LAT_DIR=$OUT/lat
 [ -z "$TRACE$CGROUPS" ] || cgroups start
 now > "$OUT/load-start"
@@ -139,6 +142,7 @@ if [ -n "$TRACE" ]; then
 fi
 
 for c in $(seq -f orderer%g 1 "$N") peer0; do docker logs "$c" > "$OUT/$c.log" 2>&1 || true; done
+[ -z "$LEDGER" ] || python3 "$HERE/ledger.py" "$OUT" "$N" || true
 python3 "$HERE/parse.py" "$OUT"
 gzip -f "$OUT"/orderer*.log "$OUT/peer0.log"
 [ -z "$TRACE" ] || { python3 "$HERE/trace.py" "$OUT" || true; gzip -f "$OUT"/trace-orderer*.csv; }

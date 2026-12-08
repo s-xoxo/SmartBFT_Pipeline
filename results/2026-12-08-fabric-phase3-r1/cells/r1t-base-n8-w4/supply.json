@@ -1,0 +1,187 @@
+{
+ "cell": "r1t-base-n8-w4",
+ "orderers": 8,
+ "quorum": 6,
+ "window_s": 41.3,
+ "caliper": {
+  "succ": 13072.0,
+  "fail": 0.0,
+  "send_tps": 329.3,
+  "max_latency_s": 1.49,
+  "min_latency_s": 0.17,
+  "avg_latency_s": 0.79,
+  "tps": 327.9
+ },
+ "gateway": {
+  "Endorse": {
+   "n": 12280,
+   "mean": 35.517,
+   "p50": 18.86,
+   "p95": 129.246,
+   "p99": 184.707,
+   "max": 309.049,
+   "per_s": 297.5,
+   "inside_mean": 10.6
+  },
+  "Submit": {
+   "n": 12320,
+   "mean": 20.087,
+   "p50": 10.063,
+   "p95": 72.666,
+   "p99": 117.705,
+   "max": 231.085,
+   "per_s": 298.5,
+   "inside_mean": 6.0
+  },
+  "CommitStatus": {
+   "n": 12598,
+   "mean": 681.279,
+   "p50": 655.5,
+   "p95": 1037.937,
+   "p99": 1123.266,
+   "max": 1265.764,
+   "per_s": 305.2,
+   "inside_mean": 208.0
+  }
+ },
+ "in_peer": 224.6,
+ "backlog": 259.0,
+ "deliver": {
+  "to_peer": {
+   "n": 1260,
+   "mean": 43.222,
+   "p50": 15.0,
+   "p95": 198.0,
+   "p99": 274.0,
+   "max": 363.0
+  },
+  "to_commit": {
+   "n": 1260,
+   "mean": 61.745,
+   "p50": 29.0,
+   "p95": 239.0,
+   "p99": 320.0,
+   "max": 446.0
+  }
+ },
+ "peer_commit": {
+  "busy_share": 0.565,
+  "per_block": {
+   "n": 1260,
+   "mean": 18.523,
+   "p50": 10.0,
+   "p95": 67.0,
+   "p99": 132.0,
+   "max": 223.0
+  },
+  "pause_before_block": {
+   "n": 1260,
+   "mean": 10.894,
+   "p50": 1.0,
+   "p95": 47.0,
+   "p99": 70.0,
+   "max": 164.0
+  },
+  "taken_without_pause": 0.526,
+  "blocks_waiting_when_taken": {
+   "n": 1260,
+   "mean": 0.896,
+   "p50": 0,
+   "p95": 3,
+   "p99": 6,
+   "max": 8
+  },
+  "written_to_taken_after_a_pause": {
+   "n": 597,
+   "mean": 22.68,
+   "p50": 8.0,
+   "p95": 108.0,
+   "p99": 242.0,
+   "max": 363.0
+  }
+ },
+ "fanout": {
+  "transactions": 12303,
+  "first_answer": {
+   "n": 12303,
+   "mean": 6.723,
+   "p50": 3.0,
+   "p95": 27.0,
+   "p99": 46.0,
+   "max": 93.0
+  },
+  "quorum_answer": {
+   "n": 12303,
+   "mean": 17.249,
+   "p50": 9.0,
+   "p95": 64.0,
+   "p99": 107.0,
+   "max": 174.0
+  },
+  "all_answers": {
+   "n": 12303,
+   "mean": 27.058,
+   "p50": 14.0,
+   "p95": 99.0,
+   "p99": 170.0,
+   "max": 233.0
+  }
+ },
+ "commit": {
+  "blocks_per_s": 30.55,
+  "tx_per_block": 9.99,
+  "total": {
+   "n": 1261,
+   "mean": 14.294,
+   "p50": 8,
+   "p95": 54,
+   "p99": 97,
+   "max": 144
+  },
+  "state_validation": {
+   "n": 1261,
+   "mean": 0.117,
+   "p50": 0,
+   "p95": 0,
+   "p99": 2,
+   "max": 38
+  },
+  "block_commit": {
+   "n": 1261,
+   "mean": 8.532,
+   "p50": 4,
+   "p95": 31,
+   "p99": 69,
+   "max": 110
+  },
+  "state_commit": {
+   "n": 1261,
+   "mean": 2.555,
+   "p50": 1,
+   "p95": 10,
+   "p99": 38,
+   "max": 92
+  }
+ },
+ "leader_pool": {
+  "leader": 1,
+  "held_when_cut": {
+   "n": 1253,
+   "mean": 186.52,
+   "p50": 192,
+   "p95": 276,
+   "p99": 294,
+   "max": 314
+  },
+  "wait": {
+   "n": 12518,
+   "mean": 532.467,
+   "p50": 537.969,
+   "p95": 750.041,
+   "p99": 868.548,
+   "max": 983.399
+  },
+  "cut_with_less_than_two_batches": 0.006,
+  "cut_with_less_than_one_batch": 0.002
+ }
+}

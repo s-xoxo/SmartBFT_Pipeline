@@ -1,0 +1,315 @@
+{
+ "name": "r1-base-n4-w4-r2",
+ "variant": "p3base",
+ "depth": 4,
+ "rtt_ms": 50,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "rate": "",
+ "workers": 4,
+ "adaptive_batch": false,
+ "adaptive_depth": false,
+ "sync_follow": false,
+ "genesis": "genesis.block",
+ "netem_when": "early",
+ "netem_side": "send",
+ "slow4_ms": 0,
+ "cpus4": "",
+ "ghost4": "",
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 17070,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 1711,
+   "last_block": 1711,
+   "load_blocks": 1708,
+   "blocks_per_s": 44.63,
+   "tx_per_s": 446.3,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     67,
+     9.9
+    ],
+    [
+     5,
+     217,
+     10.0
+    ],
+    [
+     10,
+     223,
+     10.0
+    ],
+    [
+     15,
+     230,
+     10.0
+    ],
+    [
+     20,
+     228,
+     10.0
+    ],
+    [
+     25,
+     224,
+     10.0
+    ],
+    [
+     30,
+     217,
+     10.0
+    ],
+    [
+     35,
+     219,
+     10.0
+    ],
+    [
+     40,
+     83,
+     9.9
+    ]
+   ],
+   "median_gap_ms": 17.0,
+   "longest_gap_s": 0.81,
+   "longest_gap_from": "12:43:11.740"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 17067,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 1711,
+   "last_block": 1711,
+   "load_blocks": 1708,
+   "blocks_per_s": 44.63,
+   "tx_per_s": 446.3,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     67,
+     9.9
+    ],
+    [
+     5,
+     217,
+     10.0
+    ],
+    [
+     10,
+     223,
+     10.0
+    ],
+    [
+     15,
+     230,
+     10.0
+    ],
+    [
+     20,
+     228,
+     10.0
+    ],
+    [
+     25,
+     224,
+     10.0
+    ],
+    [
+     30,
+     217,
+     10.0
+    ],
+    [
+     35,
+     220,
+     10.0
+    ],
+    [
+     40,
+     82,
+     9.9
+    ]
+   ],
+   "median_gap_ms": 17.0,
+   "longest_gap_s": 0.81,
+   "longest_gap_from": "12:43:11.740"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 17067,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 1711,
+   "last_block": 1711,
+   "load_blocks": 1708,
+   "blocks_per_s": 44.63,
+   "tx_per_s": 446.3,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     67,
+     9.9
+    ],
+    [
+     5,
+     217,
+     10.0
+    ],
+    [
+     10,
+     224,
+     10.0
+    ],
+    [
+     15,
+     229,
+     10.0
+    ],
+    [
+     20,
+     228,
+     10.0
+    ],
+    [
+     25,
+     224,
+     10.0
+    ],
+    [
+     30,
+     217,
+     10.0
+    ],
+    [
+     35,
+     220,
+     10.0
+    ],
+    [
+     40,
+     82,
+     9.9
+    ]
+   ],
+   "median_gap_ms": 18.0,
+   "longest_gap_s": 0.813,
+   "longest_gap_from": "12:43:11.740"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 17067,
+   "pipeline": "Pipeline options applied: depth 4, adaptive batch false, adaptive depth false channel=bench",
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 1711,
+   "last_block": 1711,
+   "load_blocks": 1708,
+   "blocks_per_s": 44.63,
+   "tx_per_s": 446.3,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     67,
+     9.9
+    ],
+    [
+     5,
+     217,
+     10.0
+    ],
+    [
+     10,
+     223,
+     10.0
+    ],
+    [
+     15,
+     230,
+     10.0
+    ],
+    [
+     20,
+     228,
+     10.0
+    ],
+    [
+     25,
+     224,
+     10.0
+    ],
+    [
+     30,
+     217,
+     10.0
+    ],
+    [
+     35,
+     219,
+     10.0
+    ],
+    [
+     40,
+     83,
+     9.9
+    ]
+   ],
+   "median_gap_ms": 17.0,
+   "longest_gap_s": 0.81,
+   "longest_gap_from": "12:43:11.740"
+  }
+ },
+ "ramdisk": "",
+ "req_cache": false,
+ "caliper": {
+  "succ": 17067.0,
+  "fail": 0.0,
+  "send_tps": 432.3,
+  "max_latency_s": 1.0,
+  "min_latency_s": 0.22,
+  "avg_latency_s": 0.59,
+  "tps": 429.7
+ },
+ "latency": {
+  "n": 17067,
+  "p50_s": 0.591,
+  "p90_s": 0.755,
+  "p95_s": 0.794,
+  "p99_s": 0.883,
+  "p999_s": 0.939,
+  "max_s": 1.005
+ },
+ "peer_source": "orderer4"
+}

@@ -1,0 +1,38 @@
+{
+ "compared": [
+  "orderer1",
+  "orderer2",
+  "orderer3",
+  "orderer4",
+  "orderer5",
+  "orderer6",
+  "orderer7",
+  "orderer8"
+ ],
+ "not_running": [],
+ "height": {
+  "orderer1": 429,
+  "orderer2": 429,
+  "orderer3": 429,
+  "orderer4": 429,
+  "orderer5": 429,
+  "orderer6": 429,
+  "orderer7": 429,
+  "orderer8": 429
+ },
+ "chain_ok": {
+  "orderer1": true,
+  "orderer2": true,
+  "orderer3": true,
+  "orderer4": true,
+  "orderer5": true,
+  "orderer6": true,
+  "orderer7": true,
+  "orderer8": true
+ },
+ "common_height": 429,
+ "max_height": 429,
+ "first_mismatch": null,
+ "hash_at_common_height": "d6042cdf17a672dcfe29a282d62e528f62f0c3be89a6b50748cf4bb61de24acf",
+ "consistent": true
+}

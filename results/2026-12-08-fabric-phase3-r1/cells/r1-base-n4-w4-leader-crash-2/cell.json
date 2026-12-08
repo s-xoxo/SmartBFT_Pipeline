@@ -1,0 +1,1 @@
+{"name":"r1-base-n4-w4-leader-crash-2","variant":"p3base","depth":4,"rtt_ms":50,"mode":"leader-crash","duration_s":60,"load":400,"rate":"","workers":4,"adaptive_batch":false,"adaptive_depth":false,"sync_follow":false,"genesis":"genesis.block","netem_when":"early","netem_side":"send","slow4_ms":0,"cpus4":"","ghost4":"","orderers":4,"ramdisk":"","req_cache":false}

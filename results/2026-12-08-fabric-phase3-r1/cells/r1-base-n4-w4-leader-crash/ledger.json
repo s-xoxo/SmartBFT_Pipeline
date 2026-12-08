@@ -1,0 +1,25 @@
+{
+ "compared": [
+  "orderer2",
+  "orderer3",
+  "orderer4"
+ ],
+ "not_running": [
+  "orderer1"
+ ],
+ "height": {
+  "orderer2": 797,
+  "orderer3": 797,
+  "orderer4": 798
+ },
+ "chain_ok": {
+  "orderer2": true,
+  "orderer3": true,
+  "orderer4": true
+ },
+ "common_height": 797,
+ "max_height": 798,
+ "first_mismatch": null,
+ "hash_at_common_height": "1acea55891bd9b8e456fce8d6d6350c5bd0e18085b9681451be277b05e953c43",
+ "consistent": true
+}

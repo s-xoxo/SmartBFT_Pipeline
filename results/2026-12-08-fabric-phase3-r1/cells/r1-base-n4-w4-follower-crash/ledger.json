@@ -1,0 +1,26 @@
+{
+ "compared": [
+  "orderer1",
+  "orderer2",
+  "orderer3",
+  "orderer4"
+ ],
+ "not_running": [],
+ "height": {
+  "orderer1": 1706,
+  "orderer2": 1706,
+  "orderer3": 1706,
+  "orderer4": 1706
+ },
+ "chain_ok": {
+  "orderer1": true,
+  "orderer2": true,
+  "orderer3": true,
+  "orderer4": true
+ },
+ "common_height": 1706,
+ "max_height": 1706,
+ "first_mismatch": null,
+ "hash_at_common_height": "17e309d84dde24a7dad66ab1ca0f14e99ac2f3afe1a07287c15e6c27b05b7164",
+ "consistent": true
+}

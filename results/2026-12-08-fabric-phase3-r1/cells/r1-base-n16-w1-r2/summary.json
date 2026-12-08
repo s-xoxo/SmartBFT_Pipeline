@@ -1,0 +1,1211 @@
+{
+ "name": "r1-base-n16-w1-r2",
+ "variant": "p3base",
+ "depth": 1,
+ "rtt_ms": 50,
+ "mode": "normal",
+ "duration_s": 40,
+ "load": 400,
+ "rate": "",
+ "workers": 4,
+ "adaptive_batch": false,
+ "adaptive_depth": false,
+ "sync_follow": false,
+ "genesis": "genesis-n16.block",
+ "netem_when": "early",
+ "netem_side": "send",
+ "slow4_ms": 0,
+ "cpus4": "",
+ "ghost4": "",
+ "orderers": {
+  "orderer1": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2863,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.79,
+   "tx_per_s": 67.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     29,
+     10.0
+    ],
+    [
+     25,
+     36,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 120.0,
+   "longest_gap_s": 0.852,
+   "longest_gap_from": "12:53:51.327"
+  },
+  "orderer2": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 122.0,
+   "longest_gap_s": 0.862,
+   "longest_gap_from": "12:53:51.325"
+  },
+  "orderer3": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.82,
+   "tx_per_s": 68.2,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 120.0,
+   "longest_gap_s": 0.851,
+   "longest_gap_from": "12:53:51.327"
+  },
+  "orderer4": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 121.0,
+   "longest_gap_s": 0.919,
+   "longest_gap_from": "12:53:51.326"
+  },
+  "orderer5": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 121.0,
+   "longest_gap_s": 0.851,
+   "longest_gap_from": "12:53:51.327"
+  },
+  "orderer6": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.82,
+   "tx_per_s": 68.2,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 121.0,
+   "longest_gap_s": 0.855,
+   "longest_gap_from": "12:53:51.324"
+  },
+  "orderer7": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.82,
+   "tx_per_s": 68.2,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 120.0,
+   "longest_gap_s": 0.852,
+   "longest_gap_from": "12:53:51.326"
+  },
+  "orderer8": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 120.0,
+   "longest_gap_s": 0.856,
+   "longest_gap_from": "12:53:51.327"
+  },
+  "orderer9": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.82,
+   "tx_per_s": 68.2,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 120.0,
+   "longest_gap_s": 0.868,
+   "longest_gap_from": "12:53:51.325"
+  },
+  "orderer10": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 122.0,
+   "longest_gap_s": 0.875,
+   "longest_gap_from": "12:53:51.330"
+  },
+  "orderer11": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 120.0,
+   "longest_gap_s": 0.868,
+   "longest_gap_from": "12:53:51.326"
+  },
+  "orderer12": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.82,
+   "tx_per_s": 68.2,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 121.0,
+   "longest_gap_s": 0.88,
+   "longest_gap_from": "12:53:51.324"
+  },
+  "orderer13": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2857,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 119.0,
+   "longest_gap_s": 0.854,
+   "longest_gap_from": "12:53:51.327"
+  },
+  "orderer14": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2858,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.79,
+   "tx_per_s": 67.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 122.0,
+   "longest_gap_s": 0.856,
+   "longest_gap_from": "12:53:51.324"
+  },
+  "orderer15": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2858,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.8,
+   "tx_per_s": 68.0,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     29,
+     10.0
+    ],
+    [
+     25,
+     36,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 121.0,
+   "longest_gap_s": 0.877,
+   "longest_gap_from": "12:53:51.325"
+  },
+  "orderer16": {
+   "view_changes": 0,
+   "syncs": 0,
+   "warnings": 2858,
+   "pipeline": null,
+   "batch_tuner": {},
+   "batch_last": null,
+   "sync_rounds": 0,
+   "synced_to": null,
+   "depth_changes": 0,
+   "depth_changes_first": [],
+   "blocks": 293,
+   "last_block": 293,
+   "load_blocks": 290,
+   "blocks_per_s": 6.79,
+   "tx_per_s": 67.9,
+   "tx_per_block": 10.0,
+   "by_5s": [
+    [
+     0,
+     5,
+     8.0
+    ],
+    [
+     5,
+     35,
+     10.0
+    ],
+    [
+     10,
+     36,
+     10.0
+    ],
+    [
+     15,
+     36,
+     10.0
+    ],
+    [
+     20,
+     30,
+     10.0
+    ],
+    [
+     25,
+     35,
+     10.0
+    ],
+    [
+     30,
+     33,
+     10.0
+    ],
+    [
+     35,
+     33,
+     10.0
+    ],
+    [
+     40,
+     42,
+     10.0
+    ],
+    [
+     45,
+     5,
+     3.4
+    ]
+   ],
+   "median_gap_ms": 121.0,
+   "longest_gap_s": 0.861,
+   "longest_gap_from": "12:53:51.325"
+  }
+ },
+ "ramdisk": "",
+ "req_cache": false,
+ "caliper": {
+  "succ": 2857.0,
+  "fail": 0.0,
+  "send_tps": 66.4,
+  "max_latency_s": 6.38,
+  "min_latency_s": 0.14,
+  "avg_latency_s": 4.17,
+  "tps": 66.0
+ },
+ "latency": {
+  "n": 2857,
+  "p50_s": 4.358,
+  "p90_s": 5.207,
+  "p95_s": 5.428,
+  "p99_s": 5.904,
+  "p999_s": 6.237,
+  "max_s": 6.381
+ },
+ "peer_source": "orderer2"
+}
