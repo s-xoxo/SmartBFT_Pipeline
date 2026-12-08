@@ -1,0 +1,32 @@
+n4-w1                      caliper tps 112.3   avg 2.48  fail 0.0   p50 2.535  p95 3.229  p99 3.386  | orderer2 blocks/s 11.58  tx/s 115.8   tx/block 10.0   gap 0.836  vc 0 depth changes 0 peer on orderer1
+n4-w1                  trace: 11.6 blocks/s, leader total p50 85 ms (prepare 54, commit 26, hol 0.0), transit p50 pp 26 prep 26 commit 26, rx wait p95 3.0, fsync p50 1.30
+n4-w4                      caliper tps 432.5   avg 0.59  fail 0.0   p50 0.574  p95 0.83   p99 0.93   | orderer2 blocks/s 44.58  tx/s 445.8   tx/block 10.0   gap 0.84   vc 0 depth changes 0 peer on orderer2
+n4-w4                  trace: 44.7 blocks/s, leader total p50 86 ms (prepare 54, commit 26, hol 0.0), transit p50 pp 26 prep 26 commit 26, rx wait p95 5.3, fsync p50 1.38
+n8-w1                      caliper tps 107.6   avg 2.52  fail 0.0   p50 2.582  p95 3.508  p99 3.676  | orderer2 blocks/s 11.05  tx/s 110.5   tx/block 10.0   gap 0.871  vc 0 depth changes 0 peer on orderer2
+n8-w1                  trace: 11.1 blocks/s, leader total p50 89 ms (prepare 56, commit 27, hol 0.0), transit p50 pp 26 prep 26 commit 26, rx wait p95 3.5, fsync p50 1.64
+n8-w4                      caliper tps 351.3   avg 0.77  fail 0.0   p50 0.738  p95 1.156  p99 1.412  | orderer2 blocks/s 36.97  tx/s 369.7   tx/block 10.0   gap 0.846  vc 0 depth changes 0 peer on orderer7
+n8-w4                  trace: 36.9 blocks/s, leader total p50 99 ms (prepare 59, commit 28, hol 0.0), transit p50 pp 26 prep 26 commit 26, rx wait p95 15.7, fsync p50 2.16
+n16-w1                     caliper tps 90.4    avg 2.93  fail 0.0   p50 2.983  p95 4.165  p99 4.531  | orderer2 blocks/s 9.41   tx/s 94.1    tx/block 10.0   gap 0.884  vc 0 depth changes 0 peer on orderer7
+n16-w1                 trace: 9.4 blocks/s, leader total p50 98 ms (prepare 59, commit 29, hol 0.0), transit p50 pp 27 prep 26 commit 27, rx wait p95 4.5, fsync p50 2.49
+n16-w4                     caliper tps 130.1   avg 1.84  fail 4.0   p50 1.59   p95 3.818  p99 4.324  | orderer2 blocks/s 14.19  tx/s 134.6   tx/block 9.48   gap 1.355  vc 0 depth changes 0 peer on orderer1
+n16-w4                 trace: 14.1 blocks/s, leader total p50 187 ms (prepare 94, commit 46, hol 0.0), transit p50 pp 29 prep 28 commit 29, rx wait p95 81.5, fsync p50 4.70
+n16-w2                     caliper tps 124.4   avg 2.16  fail 0.0   p50 2.025  p95 3.51   p99 3.824  | orderer2 blocks/s 12.75  tx/s 127.5   tx/block 10.0   gap 1.087  vc 0 depth changes 0 peer on orderer6
+n16-w2                 trace: 12.9 blocks/s, leader total p50 127 ms (prepare 70, commit 32, hol 0.0), transit p50 pp 28 prep 27 commit 28, rx wait p95 26.2, fsync p50 3.46
+n16-w8                     caliper tps 132.6   avg 1.71  fail 0.0   p50 1.735  p95 2.798  p99 3.039  | orderer2 blocks/s 14.62  tx/s 131.5   tx/block 8.99   gap 1.465  vc 0 depth changes 0 peer on orderer6
+n16-w8                 trace: 14.6 blocks/s, leader total p50 326 ms (prepare 144, commit 74, hol 0.0), transit p50 pp 30 prep 29 commit 29, rx wait p95 148.4, fsync p50 5.76
+n8-w4-prof                 caliper tps 240.4   avg 1.06  fail 0.0   p50 0.917  p95 1.926  p99 2.538  | orderer2 blocks/s 24.46  tx/s 243.0   tx/block 9.93   gap 1.168  vc 0 depth changes 0 peer on orderer4
+n8-w4-prof             trace: 24.6 blocks/s, leader total p50 110 ms (prepare 62, commit 29, hol 0.0), transit p50 pp 26 prep 26 commit 26, rx wait p95 60.0, fsync p50 2.35
+n16-w4-prof                caliper tps 155.1   avg 1.6   fail 1.0   p50 1.537  p95 2.644  p99 2.859  | orderer2 blocks/s 16.91  tx/s 161.4   tx/block 9.55   gap 1.16   vc 0 depth changes 0 peer on orderer3
+n16-w4-prof            trace: 17.1 blocks/s, leader total p50 168 ms (prepare 90, commit 40, hol 0.0), transit p50 pp 29 prep 28 commit 28, rx wait p95 62.5, fsync p50 4.58
+n8-w4-rtt0                 caliper tps 336.2   avg 0.73  fail 1.0   p50 0.712  p95 1.296  p99 1.374  | orderer2 blocks/s 35.38  tx/s 349.2   tx/block 9.87   gap 0.844  vc 0 depth changes 0 peer on orderer7
+n8-w4-rtt0             trace: 35.0 blocks/s, leader total p50 65 ms (prepare 25, commit 15, hol 0.0), transit p50 pp 1 prep 1 commit 1, rx wait p95 59.4, fsync p50 2.92
+n16-w4-rtt0                caliper tps 128.1   avg 1.83  fail 22.0  p50 1.806  p95 3.678  p99 3.993  | orderer2 blocks/s 14.68  tx/s 136.8   tx/block 9.32   gap 1.555  vc 0 depth changes 0 peer on orderer1
+n16-w4-rtt0            trace: 14.2 blocks/s, leader total p50 163 ms (prepare 66, commit 42, hol 0.0), transit p50 pp 4 prep 3 commit 3, rx wait p95 141.0, fsync p50 6.12
+n8-w4-ram                  caliper tps 365.8   avg 0.69  fail 0.0   p50 0.646  p95 1.079  p99 1.621  | orderer2 blocks/s 37.99  tx/s 379.3   tx/block 9.99   gap 0.852  vc 0 depth changes 0 peer on orderer8
+n8-w4-ram              trace: 37.5 blocks/s, leader total p50 94 ms (prepare 59, commit 28, hol 0.0), transit p50 pp 27 prep 26 commit 26, rx wait p95 9.7, fsync p50 0.00
+n16-w4-ram                 caliper tps 111.4   avg 2.17  fail 25.0  p50 2.024  p95 3.768  p99 4.003  | orderer2 blocks/s 12.77  tx/s 113.1   tx/block 8.86   gap 1.551  vc 0 depth changes 0 peer on orderer1
+n16-w4-ram             trace: 12.3 blocks/s, leader total p50 193 ms (prepare 103, commit 46, hol 0.0), transit p50 pp 34 prep 31 commit 31, rx wait p95 64.4, fsync p50 0.00
+n8-w4-b                    caliper tps 326.1   avg 0.76  fail 0.0   p50 0.735  p95 1.372  p99 1.521  | orderer2 blocks/s 33.83  tx/s 338.2   tx/block 10.0   gap 0.837  vc 0 depth changes 0 peer on orderer5
+n8-w4-b                trace: 34.1 blocks/s, leader total p50 99 ms (prepare 60, commit 28, hol 0.0), transit p50 pp 26 prep 26 commit 26, rx wait p95 23.4, fsync p50 2.08
+n16-w4-b                   caliper tps 155.1   avg 1.57  fail 1.0   p50 1.397  p95 4.665  p99 5.481  | orderer2 blocks/s 16.54  tx/s 160.4   tx/block 9.7    gap 2.091  vc 0 depth changes 0 peer on orderer6
+n16-w4-b               trace: 15.8 blocks/s, leader total p50 169 ms (prepare 85, commit 42, hol 0.0), transit p50 pp 28 prep 28 commit 28, rx wait p95 67.5, fsync p50 4.49

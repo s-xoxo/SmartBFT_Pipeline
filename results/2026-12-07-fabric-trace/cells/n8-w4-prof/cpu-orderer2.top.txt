@@ -1,0 +1,409 @@
+File: orderer-trace
+Build ID: 7224c574d018164fadccc01d1179f56afa447d82
+Type: cpu
+Time: 2026-12-07 19:30:22 KST
+Duration: 20.01s, Total samples = 5.99s (29.93%)
+Showing nodes accounting for 4.50s, 75.13% of 5.99s total
+Dropped 484 nodes (cum <= 0.03s)
+Showing top 400 nodes out of 410
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      1.77s 29.55%  google.golang.org/grpc.(*Server).handleStream
+         0     0%     0%      1.77s 29.55%  google.golang.org/grpc.(*Server).serveStreams.func2.1
+         0     0%     0%      1.74s 29.05%  google.golang.org/grpc.(*Server).processRPC
+         0     0%     0%      1.73s 28.88%  github.com/hyperledger/fabric/common/grpclogging.StreamServerInterceptor.func1
+         0     0%     0%      1.73s 28.88%  github.com/hyperledger/fabric/common/grpcmetrics.StreamServerInterceptor.func1
+         0     0%     0%      1.73s 28.88%  google.golang.org/grpc.chainStreamInterceptors.func1
+         0     0%     0%      1.73s 28.88%  google.golang.org/grpc.getChainStreamHandler.func1
+     0.01s  0.17%  0.17%      1.44s 24.04%  github.com/hyperledger/fabric/common/policies.(*PolicyLogger).EvaluateSignedData
+         0     0%  0.17%      1.43s 23.87%  github.com/hyperledger/fabric/common/cauthdsl.(*policy).EvaluateSignedData
+         0     0%  0.17%      1.43s 23.87%  github.com/hyperledger/fabric/common/policies.(*ImplicitMetaPolicy).EvaluateSignedData
+     0.01s  0.17%  0.33%      1.41s 23.54%  github.com/hyperledger/fabric/common/policies.SignatureSetToValidIdentities
+     0.01s  0.17%   0.5%      1.33s 22.20%  github.com/hyperledger/fabric-protos-go-apiv2/orderer._AtomicBroadcast_Broadcast_Handler
+     0.01s  0.17%  0.67%      1.32s 22.04%  github.com/hyperledger/fabric/orderer/common/server.(*ThrottlingAtomicBroadcast).Broadcast
+     0.01s  0.17%  0.83%      1.31s 21.87%  github.com/hyperledger/fabric/orderer/common/broadcast.(*Handler).Handle
+         0     0%  0.83%      1.31s 21.87%  github.com/hyperledger/fabric/orderer/common/server.(*server).Broadcast
+         0     0%  0.83%      1.25s 20.87%  github.com/hyperledger/fabric/msp.(*identity).Verify
+         0     0%  0.83%      1.19s 19.87%  github.com/hyperledger/fabric-lib-go/bccsp/sw.(*CSP).Verify
+         0     0%  0.83%      1.19s 19.87%  github.com/hyperledger/fabric-lib-go/bccsp/sw.(*ecdsaPublicKeyKeyVerifier).Verify
+         0     0%  0.83%      1.19s 19.87%  github.com/hyperledger/fabric-lib-go/bccsp/sw.verifyECDSA
+         0     0%  0.83%      1.18s 19.70%  crypto/ecdsa.Verify
+         0     0%  0.83%      1.17s 19.53%  crypto/ecdsa.VerifyASN1
+         0     0%  0.83%      1.17s 19.53%  crypto/ecdsa.verifyFIPS[go.shape.*crypto/internal/fips140/nistec.P256Point]
+         0     0%  0.83%      1.16s 19.37%  crypto/internal/fips140/ecdsa.Verify[go.shape.*crypto/internal/fips140/nistec.P256Point]
+         0     0%  0.83%      1.16s 19.37%  crypto/internal/fips140/ecdsa.verifyGeneric[go.shape.*crypto/internal/fips140/nistec.P256Point]
+         0     0%  0.83%      1.16s 19.37%  crypto/internal/fips140/ecdsa.verify[go.shape.*crypto/internal/fips140/nistec.P256Point] (inline)
+         0     0%  0.83%      1.16s 19.37%  github.com/hyperledger/fabric/orderer/common/broadcast.(*Handler).ProcessMessage
+     0.91s 15.19% 16.03%      0.91s 15.19%  internal/runtime/syscall/linux.Syscall6
+         0     0% 16.03%      0.90s 15.03%  syscall.Syscall
+         0     0% 16.03%      0.87s 14.52%  syscall.RawSyscall6
+         0     0% 16.03%      0.84s 14.02%  github.com/hyperledger/SmartBFT/internal/bft.(*View).Start.func1
+         0     0% 16.03%      0.84s 14.02%  github.com/hyperledger/SmartBFT/internal/bft.(*View).run
+         0     0% 16.03%      0.83s 13.86%  github.com/hyperledger/fabric/orderer/common/msgprocessor.(*RuleSet).Apply (inline)
+         0     0% 16.03%      0.83s 13.86%  github.com/hyperledger/fabric/orderer/common/msgprocessor.(*StandardChannel).ProcessNormalMsg
+         0     0% 16.03%      0.82s 13.69%  crypto/internal/fips140/nistec.(*P256Point).ScalarMult
+         0     0% 16.03%      0.82s 13.69%  crypto/internal/fips140/nistec.(*P256Point).p256ScalarMult
+     0.02s  0.33% 16.36%      0.79s 13.19%  google.golang.org/protobuf/proto.Unmarshal
+     0.02s  0.33% 16.69%      0.76s 12.69%  runtime.mallocgc
+         0     0% 16.69%      0.75s 12.52%  github.com/hyperledger/SmartBFT/internal/bft.(*View).doPhase
+     0.02s  0.33% 17.03%      0.75s 12.52%  google.golang.org/protobuf/proto.UnmarshalOptions.unmarshal
+     0.01s  0.17% 17.20%      0.74s 12.35%  runtime.systemstack
+     0.02s  0.33% 17.53%      0.73s 12.19%  github.com/hyperledger/SmartBFT/internal/bft.(*View).stepWindow
+         0     0% 17.53%      0.67s 11.19%  github.com/hyperledger/fabric/orderer/consensus/smartbft.validateTransactions.func1
+         0     0% 17.53%      0.66s 11.02%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).verifyRequest
+         0     0% 17.53%      0.62s 10.35%  github.com/hyperledger/fabric/orderer/common/msgprocessor.(*SigFilter).Apply
+         0     0% 17.53%      0.60s 10.02%  github.com/hyperledger/SmartBFT/internal/bft.(*View).stepCommits.func1
+         0     0% 17.53%      0.60s 10.02%  github.com/hyperledger/SmartBFT/internal/bft.(*voteVerifier).verifyVote
+         0     0% 17.53%      0.59s  9.85%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).VerifyConsenterSig
+     0.14s  2.34% 19.87%      0.58s  9.68%  crypto/internal/fips140/nistec.p256PointDoubleAsm
+         0     0% 19.87%      0.57s  9.52%  internal/poll.ignoringEINTRIO (inline)
+     0.55s  9.18% 29.05%      0.55s  9.18%  runtime.memclrNoHeapPointers
+         0     0% 29.05%      0.54s  9.02%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshal
+         0     0% 29.05%      0.54s  9.02%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointer
+     0.02s  0.33% 29.38%      0.54s  9.02%  google.golang.org/protobuf/internal/impl.(*MessageInfo).unmarshalPointerEager
+         0     0% 29.38%      0.51s  8.51%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*chainACL).Evaluate
+     0.03s   0.5% 29.88%      0.45s  7.51%  runtime.growslice
+         0     0% 29.88%      0.41s  6.84%  github.com/hyperledger/SmartBFT/internal/bft.(*PersistedState).Save
+     0.41s  6.84% 36.73%      0.41s  6.84%  p256MulInternal
+         0     0% 36.73%      0.40s  6.68%  github.com/hyperledger/SmartBFT/pkg/wal.(*WriteAheadLogFile).Append
+         0     0% 36.73%      0.40s  6.68%  github.com/hyperledger/SmartBFT/pkg/wal.(*WriteAheadLogFile).append
+         0     0% 36.73%      0.40s  6.68%  internal/poll.(*FD).Write
+         0     0% 36.73%      0.40s  6.68%  syscall.Write (inline)
+         0     0% 36.73%      0.40s  6.68%  syscall.write
+         0     0% 36.73%      0.39s  6.51%  runtime.gcBgMarkWorker
+         0     0% 36.73%      0.36s  6.01%  github.com/hyperledger/fabric/common/ledger/blkstorage.(*BlockStore).AddBlock
+         0     0% 36.73%      0.36s  6.01%  github.com/hyperledger/fabric/common/ledger/blkstorage.(*blockfileMgr).addBlock
+         0     0% 36.73%      0.36s  6.01%  github.com/hyperledger/fabric/common/ledger/blockledger/fileledger.(*FileLedger).Append
+         0     0% 36.73%      0.36s  6.01%  github.com/hyperledger/fabric/orderer/common/multichannel.(*BlockWriter).WriteBlock.func1
+         0     0% 36.73%      0.36s  6.01%  github.com/hyperledger/fabric/orderer/common/multichannel.(*BlockWriter).commitBlock
+         0     0% 36.73%      0.36s  6.01%  runtime.gcBgMarkWorker.func2
+         0     0% 36.73%      0.36s  6.01%  runtime.gcDrain
+         0     0% 36.73%      0.35s  5.84%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*consenterVerifier).Evaluate
+         0     0% 36.73%      0.35s  5.84%  google.golang.org/grpc/internal/transport.(*loopyWriter).run
+         0     0% 36.73%      0.35s  5.84%  runtime.gcDrainMarkWorkerDedicated (inline)
+         0     0% 36.73%      0.34s  5.68%  github.com/hyperledger/SmartBFT/internal/bft.(*View).processProposal
+         0     0% 36.73%      0.34s  5.68%  internal/poll.(*FD).Fsync
+         0     0% 36.73%      0.34s  5.68%  internal/poll.(*FD).Fsync.func1 (inline)
+         0     0% 36.73%      0.34s  5.68%  internal/poll.ignoringEINTR (inline)
+         0     0% 36.73%      0.34s  5.68%  os.(*File).Sync
+     0.01s  0.17% 36.89%      0.34s  5.68%  runtime.mallocgcSmallNoscan
+         0     0% 36.89%      0.34s  5.68%  syscall.Fsync
+         0     0% 36.89%      0.31s  5.18%  google.golang.org/grpc.(*Server).handleRawConn.func1
+         0     0% 36.89%      0.31s  5.18%  google.golang.org/grpc.(*Server).serveStreams
+         0     0% 36.89%      0.31s  5.18%  google.golang.org/grpc/internal/transport.(*http2Server).HandleStreams
+         0     0% 36.89%      0.30s  5.01%  github.com/hyperledger/SmartBFT/internal/bft.(*View).stepPrepares
+         0     0% 36.89%      0.30s  5.01%  runtime.mcall
+     0.01s  0.17% 37.06%      0.29s  4.84%  google.golang.org/protobuf/internal/impl.consumeBytesNoZero
+         0     0% 37.06%      0.29s  4.84%  runtime.schedule
+     0.28s  4.67% 41.74%      0.28s  4.67%  p256SqrInternal
+         0     0% 41.74%      0.28s  4.67%  runtime.park_m
+         0     0% 41.74%      0.27s  4.51%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*BFTChain).Order
+         0     0% 41.74%      0.27s  4.51%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*BFTChain).submit
+         0     0% 41.74%      0.27s  4.51%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*RequestInspector).unwrapReq
+         0     0% 41.74%      0.26s  4.34%  github.com/hyperledger/SmartBFT/pkg/consensus.(*Consensus).SubmitRequest
+         0     0% 41.74%      0.26s  4.34%  github.com/hyperledger/fabric/orderer/consensus/smartbft.ProposalToBlock
+     0.26s  4.34% 46.08%      0.26s  4.34%  runtime.futex
+     0.01s  0.17% 46.24%      0.26s  4.34%  runtime.makeslice
+         0     0% 46.24%      0.25s  4.17%  github.com/hyperledger/fabric-protos-go-apiv2/orderer._ClusterNodeService_Step_Handler
+         0     0% 46.24%      0.25s  4.17%  github.com/hyperledger/fabric/orderer/common/cluster.(*ClusterService).Step
+         0     0% 46.24%      0.25s  4.17%  github.com/hyperledger/fabric/orderer/common/cluster.(*ClusterService).handleMessage
+         0     0% 46.24%      0.25s  4.17%  go.uber.org/zap.(*SugaredLogger).log
+     0.01s  0.17% 46.41%      0.25s  4.17%  runtime.findRunnable
+         0     0% 46.41%      0.25s  4.17%  runtime.newstack
+         0     0% 46.41%      0.23s  3.84%  google.golang.org/grpc/internal/transport.(*framer).readFrame
+     0.03s   0.5% 46.91%      0.22s  3.67%  crypto/internal/fips140/nistec.p256PointAddAsm
+         0     0% 46.91%      0.22s  3.67%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).verifySignatureIsBoundToProposal
+         0     0% 46.91%      0.22s  3.67%  os.(*File).Write
+         0     0% 46.91%      0.22s  3.67%  os.(*File).write (inline)
+         0     0% 46.91%      0.22s  3.67%  runtime.copystack
+         0     0% 46.91%      0.21s  3.51%  crypto/tls.(*Conn).Write
+     0.01s  0.17% 47.08%      0.21s  3.51%  github.com/hyperledger/fabric/orderer/common/msgprocessor.(*expirationRejectRule).Apply
+     0.01s  0.17% 47.25%      0.21s  3.51%  golang.org/x/net/http2.(*Framer).ReadFrameHeader
+         0     0% 47.25%      0.21s  3.51%  google.golang.org/grpc/internal/transport.(*bufWriter).Flush
+         0     0% 47.25%      0.21s  3.51%  google.golang.org/grpc/internal/transport.(*bufWriter).flushKeepBuffer
+         0     0% 47.25%      0.21s  3.51%  google.golang.org/grpc/internal/transport.NewServerTransport.func3
+         0     0% 47.25%      0.20s  3.34%  bufio.(*Reader).Read
+         0     0% 47.25%      0.20s  3.34%  crypto/tls.(*Conn).writeRecordLocked
+     0.01s  0.17% 47.41%      0.20s  3.34%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*RequestInspector).RequestID
+     0.01s  0.17% 47.58%      0.20s  3.34%  golang.org/x/net/http2.readFrameHeader
+         0     0% 47.58%      0.20s  3.34%  io.ReadAtLeast
+         0     0% 47.58%      0.20s  3.34%  io.ReadFull (inline)
+         0     0% 47.58%      0.19s  3.17%  crypto/tls.(*Conn).Read
+         0     0% 47.58%      0.19s  3.17%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*RequestInspector).unwrapReqFromEnvelop
+         0     0% 47.58%      0.18s  3.01%  crypto/tls.(*Conn).readRecord (inline)
+         0     0% 47.58%      0.18s  3.01%  crypto/tls.(*Conn).readRecordOrCCS
+         0     0% 47.58%      0.18s  3.01%  crypto/tls.(*Conn).write
+         0     0% 47.58%      0.18s  3.01%  github.com/hyperledger/fabric/common/crypto.ExpiresAt
+         0     0% 47.58%      0.18s  3.01%  google.golang.org/protobuf/internal/impl.consumeMessageInfo
+         0     0% 47.58%      0.18s  3.01%  net.(*conn).Write
+         0     0% 47.58%      0.18s  3.01%  net.(*netFD).Write
+         0     0% 47.58%      0.18s  3.01%  runtime.futexwakeup
+         0     0% 47.58%      0.17s  2.84%  crypto/tls.(*Conn).readFromUntil
+         0     0% 47.58%      0.17s  2.84%  encoding/asn1.Unmarshal (inline)
+         0     0% 47.58%      0.17s  2.84%  encoding/asn1.UnmarshalWithParams
+     0.01s  0.17% 47.75%      0.17s  2.84%  encoding/asn1.parseField
+         0     0% 47.75%      0.17s  2.84%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Ingress).OnConsensus
+         0     0% 47.75%      0.17s  2.84%  internal/poll.(*FD).Read
+         0     0% 47.75%      0.17s  2.84%  net.(*conn).Read
+         0     0% 47.75%      0.17s  2.84%  net.(*netFD).Read
+         0     0% 47.75%      0.17s  2.84%  runtime.scanSpan
+     0.01s  0.17% 47.91%      0.17s  2.84%  syscall.Read (inline)
+         0     0% 47.91%      0.16s  2.67%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Core).Write
+         0     0% 47.91%      0.16s  2.67%  github.com/hyperledger/fabric/common/crypto.certExpirationTime
+         0     0% 47.91%      0.16s  2.67%  go.uber.org/zap/zapcore.(*CheckedEntry).Write
+         0     0% 47.91%      0.16s  2.67%  runtime.notewakeup
+     0.05s  0.83% 48.75%      0.16s  2.67%  runtime.pcvalue
+     0.09s  1.50% 50.25%      0.16s  2.67%  runtime.scanObjectsSmall
+         0     0% 50.25%      0.16s  2.67%  syscall.read
+         0     0% 50.25%      0.15s  2.50%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).SubmitRequest
+         0     0% 50.25%      0.15s  2.50%  google.golang.org/protobuf/internal/impl.(*messageState).Interface
+     0.15s  2.50% 52.75%      0.15s  2.50%  runtime.memmove
+         0     0% 52.75%      0.15s  2.50%  runtime.newarray
+         0     0% 52.75%      0.14s  2.34%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).Start.func1
+         0     0% 52.75%      0.14s  2.34%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).run
+         0     0% 52.75%      0.14s  2.34%  github.com/hyperledger/fabric/msp.(*mspManagerImpl).DeserializeIdentity
+         0     0% 52.75%      0.14s  2.34%  google.golang.org/grpc/internal/transport.NewHTTP2Client.func6
+         0     0% 52.75%      0.14s  2.34%  runtime.mallocgcLarge
+         0     0% 52.75%      0.14s  2.34%  runtime.startm
+         0     0% 52.75%      0.13s  2.17%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).decide
+         0     0% 52.75%      0.13s  2.17%  github.com/hyperledger/SmartBFT/internal/bft.MsgToString
+         0     0% 52.75%      0.13s  2.17%  github.com/hyperledger/fabric/common/ledger/blkstorage.(*blockfileWriter).append
+         0     0% 52.75%      0.13s  2.17%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*ByteBufferTuple).FromBytes
+         0     0% 52.75%      0.13s  2.17%  github.com/syndtr/goleveldb/leveldb.(*DB).writeLocked
+         0     0% 52.75%      0.13s  2.17%  google.golang.org/protobuf/internal/impl.(*messageState).protoUnwrap
+         0     0% 52.75%      0.13s  2.17%  reflect.MakeSlice
+         0     0% 52.75%      0.13s  2.17%  reflect.unsafe_NewArray
+         0     0% 52.75%      0.13s  2.17%  runtime.(*mcache).nextFree
+         0     0% 52.75%      0.13s  2.17%  runtime.bgsweep
+         0     0% 52.75%      0.13s  2.17%  runtime.memclrNoHeapPointersChunked
+         0     0% 52.75%      0.12s  2.00%  crypto/x509.ParseCertificate
+         0     0% 52.75%      0.12s  2.00%  crypto/x509.parseCertificate
+         0     0% 52.75%      0.12s  2.00%  github.com/hyperledger/SmartBFT/smartbftprotos.(*Message).String (inline)
+         0     0% 52.75%      0.12s  2.00%  github.com/syndtr/goleveldb/leveldb.(*DB).writeJournal
+         0     0% 52.75%      0.12s  2.00%  google.golang.org/protobuf/encoding/prototext.MarshalOptions.Format
+         0     0% 52.75%      0.12s  2.00%  google.golang.org/protobuf/internal/impl.Export.MessageStringOf
+     0.01s  0.17% 52.92%      0.12s  2.00%  google.golang.org/protobuf/internal/impl.consumeBytesSlice
+         0     0% 52.92%      0.12s  2.00%  runtime.(*mcache).refill
+         0     0% 52.92%      0.12s  2.00%  runtime.wakep
+         0     0% 52.92%      0.11s  1.84%  crypto/internal/fips140/ecdsa.inverse[go.shape.*crypto/internal/fips140/nistec.P256Point]
+         0     0% 52.92%      0.11s  1.84%  crypto/internal/fips140/nistec.P256OrdInverse
+         0     0% 52.92%      0.11s  1.84%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).ProcessMessages
+         0     0% 52.92%      0.11s  1.84%  github.com/hyperledger/SmartBFT/pkg/consensus.(*Consensus).HandleMessage
+         0     0% 52.92%      0.11s  1.84%  github.com/hyperledger/fabric/common/ledger/blkstorage.(*blockIndex).indexBlock
+         0     0% 52.92%      0.11s  1.84%  github.com/hyperledger/fabric/common/ledger/util/leveldbhelper.(*DB).writeLevelDBBatch
+         0     0% 52.92%      0.11s  1.84%  github.com/hyperledger/fabric/common/ledger/util/leveldbhelper.(*DBHandle).WriteBatch
+         0     0% 52.92%      0.11s  1.84%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*BFTChain).HandleMessage
+         0     0% 52.92%      0.11s  1.84%  github.com/syndtr/goleveldb/leveldb.(*DB).Write
+         0     0% 52.92%      0.11s  1.84%  google.golang.org/protobuf/encoding/prototext.MarshalOptions.Marshal (inline)
+         0     0% 52.92%      0.11s  1.84%  google.golang.org/protobuf/encoding/prototext.MarshalOptions.marshal
+         0     0% 52.92%      0.11s  1.84%  google.golang.org/protobuf/encoding/prototext.encoder.marshalMessage
+         0     0% 52.92%      0.11s  1.84%  google.golang.org/protobuf/internal/impl.pointer.AsIfaceOf
+         0     0% 52.92%      0.11s  1.84%  google.golang.org/protobuf/internal/impl.pointer.AsValueOf
+         0     0% 52.92%      0.11s  1.84%  reflect.(*rtype).ptrTo
+         0     0% 52.92%      0.11s  1.84%  reflect.(*rtype).typeOff (inline)
+         0     0% 52.92%      0.11s  1.84%  reflect.NewAt (inline)
+         0     0% 52.92%      0.11s  1.84%  reflect.resolveTypeOff
+         0     0% 52.92%      0.10s  1.67%  crypto/internal/fips140/nistec.(*P256Point).ScalarBaseMult
+     0.10s  1.67% 54.59%      0.10s  1.67%  crypto/internal/fips140/nistec.p256OrdSqr
+         0     0% 54.59%      0.10s  1.67%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).addRequest
+         0     0% 54.59%      0.10s  1.67%  github.com/hyperledger/SmartBFT/internal/bft.(*Pool).Submit
+         0     0% 54.59%      0.10s  1.67%  github.com/hyperledger/fabric-lib-go/common/flogging.(*FabricLogger).Infof (partial-inline)
+         0     0% 54.59%      0.10s  1.67%  github.com/hyperledger/fabric-lib-go/common/flogging.(*FabricLogger).Warningf (inline)
+         0     0% 54.59%      0.10s  1.67%  github.com/syndtr/goleveldb/leveldb/storage.(*fileWrap).Sync
+         0     0% 54.59%      0.10s  1.67%  go.uber.org/zap.(*Logger).Check (inline)
+         0     0% 54.59%      0.10s  1.67%  go.uber.org/zap.(*Logger).check
+         0     0% 54.59%      0.10s  1.67%  go.uber.org/zap.(*SugaredLogger).Infof (inline)
+         0     0% 54.59%      0.10s  1.67%  go.uber.org/zap.(*SugaredLogger).Warnf (inline)
+         0     0% 54.59%      0.10s  1.67%  google.golang.org/protobuf/internal/order.RangeFields
+         0     0% 54.59%      0.10s  1.67%  runtime.(*mcentral).cacheSpan
+         0     0% 54.59%      0.10s  1.67%  runtime.(*unwinder).next
+     0.01s  0.17% 54.76%      0.10s  1.67%  runtime.(*unwinder).resolveInternal
+     0.03s   0.5% 55.26%      0.10s  1.67%  runtime.adjustframe
+     0.10s  1.67% 56.93%      0.10s  1.67%  runtime.asyncPreempt
+         0     0% 56.93%      0.10s  1.67%  runtime.newobject
+     0.08s  1.34% 58.26%      0.10s  1.67%  runtime.tryDeferToSpanScan
+         0     0% 58.26%      0.09s  1.50%  _.goready.func1
+         0     0% 58.26%      0.09s  1.50%  crypto/internal/fips140/nistec.(*P256Point).p256BaseMult
+         0     0% 58.26%      0.09s  1.50%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0% 58.26%      0.09s  1.50%  crypto/internal/fips140/sha256.block
+     0.09s  1.50% 59.77%      0.09s  1.50%  crypto/internal/fips140/sha256.blockSHA2
+         0     0% 59.77%      0.09s  1.50%  github.com/hyperledger/fabric/protoutil.UnmarshalChannelHeader
+         0     0% 59.77%      0.09s  1.50%  google.golang.org/protobuf/encoding/prototext.encoder.marshalField
+         0     0% 59.77%      0.09s  1.50%  google.golang.org/protobuf/encoding/prototext.encoder.marshalMessage.func1
+         0     0% 59.77%      0.09s  1.50%  runtime.callers
+         0     0% 59.77%      0.09s  1.50%  runtime.callers.func1
+         0     0% 59.77%      0.09s  1.50%  runtime.funcspdelta (inline)
+         0     0% 59.77%      0.09s  1.50%  runtime.goready (inline)
+     0.01s  0.17% 59.93%      0.09s  1.50%  runtime.mPark (inline)
+     0.01s  0.17% 60.10%      0.09s  1.50%  runtime.mallocgcSmallScanNoHeader
+         0     0% 60.10%      0.09s  1.50%  runtime.ready
+     0.04s  0.67% 60.77%      0.09s  1.50%  runtime.scanObject
+         0     0% 60.77%      0.09s  1.50%  runtime.stopm
+         0     0% 60.77%      0.08s  1.34%  github.com/hyperledger/SmartBFT/pkg/types.Proposal.Digest
+         0     0% 60.77%      0.08s  1.34%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Logging).Write
+         0     0% 60.77%      0.08s  1.34%  github.com/hyperledger/fabric/common/grpclogging.(*serverStream).RecvMsg
+         0     0% 60.77%      0.08s  1.34%  github.com/hyperledger/fabric/common/grpcmetrics.(*serverStream).RecvMsg
+         0     0% 60.77%      0.08s  1.34%  github.com/hyperledger/fabric/protoutil.UnmarshalEnvelope
+         0     0% 60.77%      0.08s  1.34%  go.uber.org/zap/zapcore.(*lockedWriteSyncer).Write
+         0     0% 60.77%      0.08s  1.34%  google.golang.org/grpc.(*GenericServerStream[go.shape.struct { github.com/hyperledger/fabric-protos-go-apiv2/orderer.state google.golang.org/protobuf/internal/impl.MessageState; github.com/hyperledger/fabric-protos-go-apiv2/orderer.sizeCache int32; github.com/hyperledger/fabric-protos-go-apiv2/orderer.unknownFields []uint8; Payload github.com/hyperledger/fabric-protos-go-apiv2/orderer.isClusterNodeServiceStepRequest_Payload "protobuf_oneof:\"payload\"" },go.shape.struct { github.com/hyperledger/fabric-protos-go-apiv2/orderer.state google.golang.org/protobuf/internal/impl.MessageState; github.com/hyperledger/fabric-protos-go-apiv2/orderer.sizeCache int32; github.com/hyperledger/fabric-protos-go-apiv2/orderer.unknownFields []uint8; Payload github.com/hyperledger/fabric-protos-go-apiv2/orderer.isClusterNodeServiceStepResponse_Payload "protobuf_oneof:\"payload\"" }]).Recv
+     0.01s  0.17% 60.93%      0.08s  1.34%  google.golang.org/grpc.(*serverStream).RecvMsg
+         0     0% 60.93%      0.08s  1.34%  google.golang.org/grpc/internal/transport.(*loopyWriter).handle
+         0     0% 60.93%      0.08s  1.34%  google.golang.org/protobuf/encoding/prototext.encoder.marshalSingular
+         0     0% 60.93%      0.08s  1.34%  google.golang.org/protobuf/internal/encoding/text.(*Encoder).WriteString
+     0.04s  0.67% 61.60%      0.08s  1.34%  google.golang.org/protobuf/internal/encoding/text.appendString
+         0     0% 61.60%      0.08s  1.34%  google.golang.org/protobuf/proto.MarshalOptions.marshal
+     0.01s  0.17% 61.77%      0.08s  1.34%  runtime.(*mheap).allocSpan
+     0.02s  0.33% 62.10%      0.08s  1.34%  runtime.(*stkframe).getStackMap
+         0     0% 62.10%      0.08s  1.34%  runtime.futexsleep
+     0.01s  0.17% 62.27%      0.08s  1.34%  runtime.notesleep
+         0     0% 62.27%      0.08s  1.34%  runtime.sweepone
+         0     0% 62.27%      0.08s  1.34%  runtime.tracebackPCs
+         0     0% 62.27%      0.08s  1.34%  time.Now
+     0.05s  0.83% 63.11%      0.08s  1.34%  time.now
+         0     0% 63.11%      0.08s  1.34%  time.runtimeNow
+         0     0% 63.11%      0.07s  1.17%  crypto/internal/fips140/bigmod.(*Nat).Mul
+         0     0% 63.11%      0.07s  1.17%  crypto/internal/fips140/nistec.p256PointAddAffineAsm
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/SmartBFT/internal/bft.(*MutuallyExclusiveDeliver).Deliver
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/SmartBFT/internal/bft.(*View).applicationVerify
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/SmartBFT/internal/bft.(*View).verifyProposal
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/SmartBFT/pkg/consensus.(*Consensus).Deliver
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/fabric-lib-go/common/flogging/fabenc.(*FormatEncoder).EncodeEntry
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/fabric/common/ledger/blkstorage.addDataBytesAndConstructTxIndexInfo
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/fabric/common/ledger/blkstorage.serializeBlock
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*BFTChain).Deliver
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*RequestInspector).requestIDFromSigHeader
+         0     0% 63.11%      0.07s  1.17%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).VerifyProposalAfter
+         0     0% 63.11%      0.07s  1.17%  google.golang.org/grpc.recv
+     0.01s  0.17% 63.27%      0.07s  1.17%  google.golang.org/grpc/internal/transport.(*controlBuffer).executeAndPut
+         0     0% 63.27%      0.07s  1.17%  google.golang.org/protobuf/internal/impl.(*MessageInfo).initOneofFieldCoders.func1
+         0     0% 63.27%      0.07s  1.17%  runtime.(*mcentral).grow
+         0     0% 63.27%      0.07s  1.17%  runtime.(*mheap).alloc
+         0     0% 63.27%      0.07s  1.17%  runtime.(*mheap).alloc.func1
+         0     0% 63.27%      0.07s  1.17%  runtime.markroot
+         0     0% 63.27%      0.07s  1.17%  runtime.markroot.func1
+     0.01s  0.17% 63.44%      0.07s  1.17%  runtime.profilealloc
+         0     0% 63.44%      0.07s  1.17%  runtime.send
+     0.01s  0.17% 63.61%      0.07s  1.17%  runtime.slicebytetostring
+     0.04s  0.67% 64.27%      0.07s  1.17%  runtime.step
+         0     0% 64.27%      0.07s  1.17%  runtime.unlock (inline)
+     0.03s   0.5% 64.77%      0.07s  1.17%  runtime.unlock2
+         0     0% 64.77%      0.07s  1.17%  runtime.unlockWithRank (inline)
+     0.02s  0.33% 65.11%      0.06s  1.00%  fmt.(*pp).doPrintf
+     0.01s  0.17% 65.28%      0.06s  1.00%  github.com/hyperledger/SmartBFT/pkg/types.computeDigest
+         0     0% 65.28%      0.06s  1.00%  github.com/hyperledger/fabric/common/grpclogging.getFields
+         0     0% 65.28%      0.06s  1.00%  go.uber.org/zap/internal/stacktrace.Capture
+         0     0% 65.28%      0.06s  1.00%  google.golang.org/grpc/encoding/proto.(*codecV2).Unmarshal
+         0     0% 65.28%      0.06s  1.00%  google.golang.org/grpc/internal/transport.(*controlBuffer).put (inline)
+         0     0% 65.28%      0.06s  1.00%  google.golang.org/protobuf/internal/impl.consumeStringValidateUTF8
+     0.03s   0.5% 65.78%      0.06s  1.00%  runtime.(*sweepLocked).sweep
+         0     0% 65.78%      0.06s  1.00%  runtime.chansend
+         0     0% 65.78%      0.06s  1.00%  runtime.mProf_Malloc
+         0     0% 65.78%      0.06s  1.00%  runtime.selectnbsend
+         0     0% 65.78%      0.05s  0.83%  fmt.Sprintf
+         0     0% 65.78%      0.05s  0.83%  github.com/hyperledger/SmartBFT/internal/bft.(*View).processMsg
+     0.01s  0.17% 65.94%      0.05s  0.83%  github.com/hyperledger/fabric-lib-go/bccsp/sw.(*CSP).Hash
+         0     0% 65.94%      0.05s  0.83%  github.com/hyperledger/fabric-lib-go/common/flogging.(*FabricLogger).Debugf (partial-inline)
+     0.04s  0.67% 66.61%      0.05s  0.83%  github.com/hyperledger/fabric-lib-go/common/flogging.(*LoggerLevels).Enabled
+         0     0% 66.61%      0.05s  0.83%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Signer).SignProposal
+         0     0% 66.61%      0.05s  0.83%  github.com/hyperledger/fabric/protoutil.EnvelopeAsSignedData
+         0     0% 66.61%      0.05s  0.83%  github.com/hyperledger/fabric/protoutil.UnmarshalPayload
+         0     0% 66.61%      0.05s  0.83%  go.uber.org/zap.(*SugaredLogger).Debugf (inline)
+         0     0% 66.61%      0.05s  0.83%  google.golang.org/protobuf/proto.Marshal
+         0     0% 66.61%      0.05s  0.83%  runtime.Callers (inline)
+     0.01s  0.17% 66.78%      0.05s  0.83%  runtime.netpoll
+         0     0% 66.78%      0.05s  0.83%  runtime.scanstack
+         0     0% 66.78%      0.04s  0.67%  crypto/ecdsa.Sign
+         0     0% 66.78%      0.04s  0.67%  crypto/ecdsa.SignASN1
+         0     0% 66.78%      0.04s  0.67%  crypto/ecdsa.signFIPS[go.shape.*crypto/internal/fips140/nistec.P256Point]
+         0     0% 66.78%      0.04s  0.67%  crypto/sha256.Sum256
+         0     0% 66.78%      0.04s  0.67%  crypto/x509.parseName
+         0     0% 66.78%      0.04s  0.67%  crypto/x509/pkix.Name.String
+         0     0% 66.78%      0.04s  0.67%  encoding/pem.Decode
+         0     0% 66.78%      0.04s  0.67%  fmt.(*pp).printArg
+         0     0% 66.78%      0.04s  0.67%  github.com/hyperledger/fabric-lib-go/bccsp/signer.(*bccspCryptoSigner).Sign
+         0     0% 66.78%      0.04s  0.67%  github.com/hyperledger/fabric-lib-go/bccsp/sw.(*CSP).Sign
+         0     0% 66.78%      0.04s  0.67%  github.com/hyperledger/fabric-lib-go/bccsp/sw.(*ecdsaSigner).Sign
+     0.02s  0.33% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric-lib-go/bccsp/sw.(*hasher).Hash
+         0     0% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric-lib-go/bccsp/sw.signECDSA
+         0     0% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric/msp.(*signingidentity).Sign
+         0     0% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric/orderer/common/cluster.(*NodeClientStream).Send
+         0     0% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric/orderer/common/cluster.(*Stream).operateWithTimeout.func1
+         0     0% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric/orderer/common/cluster.(*Stream).sendMessage.func2
+         0     0% 67.11%      0.04s  0.67%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).verifyBlock
+     0.01s  0.17% 67.28%      0.04s  0.67%  github.com/hyperledger/fabric/protoutil.GetOrComputeTxIDFromEnvelope
+         0     0% 67.28%      0.04s  0.67%  github.com/hyperledger/fabric/protoutil.MarshalOrPanic
+         0     0% 67.28%      0.04s  0.67%  github.com/hyperledger/fabric/protoutil.SignOrPanic
+         0     0% 67.28%      0.04s  0.67%  google.golang.org/grpc.(*GenericClientStream[go.shape.struct { github.com/hyperledger/fabric-protos-go-apiv2/orderer.state google.golang.org/protobuf/internal/impl.MessageState; github.com/hyperledger/fabric-protos-go-apiv2/orderer.sizeCache int32; github.com/hyperledger/fabric-protos-go-apiv2/orderer.unknownFields []uint8; Payload github.com/hyperledger/fabric-protos-go-apiv2/orderer.isClusterNodeServiceStepRequest_Payload "protobuf_oneof:\"payload\"" },go.shape.struct { github.com/hyperledger/fabric-protos-go-apiv2/orderer.state google.golang.org/protobuf/internal/impl.MessageState; github.com/hyperledger/fabric-protos-go-apiv2/orderer.sizeCache int32; github.com/hyperledger/fabric-protos-go-apiv2/orderer.unknownFields []uint8; Payload github.com/hyperledger/fabric-protos-go-apiv2/orderer.isClusterNodeServiceStepResponse_Payload "protobuf_oneof:\"payload\"" }]).Send
+         0     0% 67.28%      0.04s  0.67%  google.golang.org/grpc.(*clientStream).SendMsg
+         0     0% 67.28%      0.04s  0.67%  google.golang.org/grpc.(*clientStreamWrapper).SendMsg
+         0     0% 67.28%      0.04s  0.67%  google.golang.org/protobuf/encoding/protowire.AppendBytes (inline)
+         0     0% 67.28%      0.04s  0.67%  google.golang.org/protobuf/internal/impl.(*MessageInfo).marshal
+         0     0% 67.28%      0.04s  0.67%  google.golang.org/protobuf/internal/impl.(*MessageInfo).marshalAppendPointer
+     0.01s  0.17% 67.45%      0.04s  0.67%  google.golang.org/protobuf/proto.Reset
+     0.04s  0.67% 68.11%      0.04s  0.67%  internal/runtime/atomic.(*UnsafePointer).Load (inline)
+         0     0% 68.11%      0.04s  0.67%  internal/runtime/syscall/linux.EpollWait
+     0.04s  0.67% 68.78%      0.04s  0.67%  p256SubInternal
+     0.02s  0.33% 69.12%      0.04s  0.67%  runtime.(*spanSet).push
+         0     0% 69.12%      0.04s  0.67%  runtime.gcStart
+     0.04s  0.67% 69.78%      0.04s  0.67%  runtime.greyobject
+     0.01s  0.17% 69.95%      0.04s  0.67%  runtime.mapaccess2_faststr
+     0.04s  0.67% 70.62%      0.04s  0.67%  runtime.nanotime (inline)
+         0     0% 70.62%      0.04s  0.67%  runtime.pcdatavalue
+         0     0% 70.62%      0.04s  0.67%  runtime.resetspinning
+     0.01s  0.17% 70.78%      0.04s  0.67%  runtime.selectgo
+         0     0% 70.78%      0.04s  0.67%  runtime.stackalloc
+         0     0% 70.78%      0.04s  0.67%  runtime.stackcacherefill
+     0.03s   0.5% 71.29%      0.04s  0.67%  runtime.stackpoolalloc
+         0     0% 71.29%      0.03s   0.5%  crypto/internal/fips140/ecdsa.Sign[go.shape.*crypto/internal/fips140/nistec.P256Point,go.shape.interface { BlockSize int; Reset; Size int; Sum []uint8; Write  }]
+         0     0% 71.29%      0.03s   0.5%  crypto/internal/fips140/nistec.(*P256Point).BytesX
+         0     0% 71.29%      0.03s   0.5%  crypto/internal/fips140/nistec.(*P256Point).bytesX
+         0     0% 71.29%      0.03s   0.5%  crypto/internal/fips140/nistec.p256Inverse
+         0     0% 71.29%      0.03s   0.5%  crypto/internal/fips140/nistec.p256Sqr
+     0.01s  0.17% 71.45%      0.03s   0.5%  crypto/x509/pkix.RDNSequence.String
+         0     0% 71.45%      0.03s   0.5%  encoding/asn1.Marshal (inline)
+         0     0% 71.45%      0.03s   0.5%  encoding/asn1.MarshalWithParams
+         0     0% 71.45%      0.03s   0.5%  fmt.(*pp).handleMethods
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).BroadcastConsensus
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).forgetStaleInFlight
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).removeDeliveredFromPool
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/internal/bft.(*InFlightData).forgetStale
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/internal/bft.(*Pool).RemoveRequest
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/internal/bft.(*Pool).deleteRequest
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/pkg/trace.Event (inline)
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/SmartBFT/pkg/trace.EventS
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/fabric-lib-go/common/flogging/fabenc.(*MultiFormatter).Format
+         0     0% 71.45%      0.03s   0.5%  github.com/hyperledger/fabric/common/ledger/blkstorage.(*blockfileMgr).saveBlkfilesInfo
+         0     0% 71.45%      0.03s   0.5%  google.golang.org/grpc.(*clientStream).SendMsg.func3
+         0     0% 71.45%      0.03s   0.5%  google.golang.org/grpc.(*clientStream).withRetry
+         0     0% 71.45%      0.03s   0.5%  google.golang.org/grpc.(*csAttempt).sendMsg
+         0     0% 71.45%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*ClientStream).Write (inline)
+     0.01s  0.17% 71.62%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*bufWriter).Write
+         0     0% 71.62%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*controlBuffer).get
+     0.01s  0.17% 71.79%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*http2Client).write
+     0.01s  0.17% 71.95%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*http2Server).operateHeaders
+         0     0% 71.95%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*loopyWriter).pingHandler
+     0.01s  0.17% 72.12%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*loopyWriter).preprocessData
+         0     0% 72.12%      0.03s   0.5%  google.golang.org/grpc/internal/transport.(*loopyWriter).processData
+         0     0% 72.12%      0.03s   0.5%  google.golang.org/grpc/metadata.FromIncomingContext
+     0.01s  0.17% 72.29%      0.03s   0.5%  google.golang.org/protobuf/encoding/protowire.AppendVarint
+         0     0% 72.29%      0.03s   0.5%  google.golang.org/protobuf/internal/impl.appendBytesNoZero
+         0     0% 72.29%      0.03s   0.5%  internal/runtime/atomic.(*Pointer[go.shape.struct { runtime.spanSetBlockHeader2; runtime.spans [512]runtime.atomicMSpanPointer }]).Load (inline)
+     0.01s  0.17% 72.45%      0.03s   0.5%  internal/strconv.AppendUint
+     0.01s  0.17% 72.62%      0.03s   0.5%  reflect.Value.Elem
+         0     0% 72.62%      0.03s   0.5%  runtime.(*inlineUnwinder).resolveInternal (inline)
+         0     0% 72.62%      0.03s   0.5%  runtime.(*spanSet).reset
+         0     0% 72.62%      0.03s   0.5%  runtime.(*unwinder).initAt
+     0.03s   0.5% 73.12%      0.03s   0.5%  runtime.acquirem (inline)
+     0.03s   0.5% 73.62%      0.03s   0.5%  runtime.casgstatus
+     0.03s   0.5% 74.12%      0.03s   0.5%  runtime.findfunc
+         0     0% 74.12%      0.03s   0.5%  runtime.finishsweep_m
+     0.01s  0.17% 74.29%      0.03s   0.5%  runtime.freeDeadSpanSPMCs
+         0     0% 74.29%      0.03s   0.5%  runtime.gcMarkDone
+         0     0% 74.29%      0.03s   0.5%  runtime.gcMarkTermination
+         0     0% 74.29%      0.03s   0.5%  runtime.gcStart.func3
+         0     0% 74.29%      0.03s   0.5%  runtime.injectglist
+         0     0% 74.29%      0.03s   0.5%  runtime.injectglist.func1
+         0     0% 74.29%      0.03s   0.5%  runtime.lock (inline)
+     0.02s  0.33% 74.62%      0.03s   0.5%  runtime.lock2
+         0     0% 74.62%      0.03s   0.5%  runtime.lockWithRank (inline)
+     0.01s  0.17% 74.79%      0.03s   0.5%  runtime.makechan
+     0.02s  0.33% 75.13%      0.03s   0.5%  runtime.mallocgcSmallNoScanSC6

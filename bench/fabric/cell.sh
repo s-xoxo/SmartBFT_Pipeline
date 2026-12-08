@@ -6,25 +6,46 @@
 # GENESIS (a block under work/config), NETEM_WHEN (early, or late as in the first run), NETEM_SIDE (send or
 # recv), SLOW4_MS (extra one-way delay between orderer 4 and the others), CPUS4 (CPU limit of orderer 4),
 # GHOST4 (follower-crash: an idle container takes orderer 4's address while it is down), N (orderers, 4 unless
-# setup-n.sh made the network of that size).
+# setup-n.sh made the network of that size), TRACE (the trace build: keep the event trace of every orderer and the
+# CPU and IO accounting of every container over the load), PROFILE (orderers to take a 20 s CPU profile of, "1 2"),
+# RAMDISK (diagnosis only: the orderers keep their WAL and ledger in memory, so that an fsync costs nothing).
 set -euo pipefail
 HERE=$(cd "$(dirname "$0")" && pwd)
 NAME=$1 VARIANT=$2 DEPTH=$3 RTT=$4 MODE=${5:-normal} DURATION=${6:-60}
 LOAD=${LOAD:-400} RATE=${RATE:-} WORKERS=${WORKERS:-4} CRASH_AFTER=${CRASH_AFTER:-30} DOWN_FOR=${DOWN_FOR:-10}
 GENESIS=${GENESIS:-genesis.block} NETEM_WHEN=${NETEM_WHEN:-early} NETEM_SIDE=${NETEM_SIDE:-send}
-SLOW4_MS=${SLOW4_MS:-0} CPUS4=${CPUS4:-} GHOST4=${GHOST4:-} N=${N:-4}
+SLOW4_MS=${SLOW4_MS:-0} CPUS4=${CPUS4:-} GHOST4=${GHOST4:-} N=${N:-4} TRACE=${TRACE:-} PROFILE=${PROFILE:-}
+RAMDISK=${RAMDISK:-}
 COMPOSE=$HERE/compose.yaml
 [ "$N" = 4 ] || { COMPOSE=$HERE/work/compose-n$N.yaml; GENESIS=${GENESIS_N:-genesis-n$N.block}; }
 export ADAPTIVE_BATCH=${ADAPTIVE_BATCH:-false} ADAPTIVE_DEPTH=${ADAPTIVE_DEPTH:-false} SYNC_FOLLOW=${SYNC_FOLLOW:-false}
+export PIPEBFT_TRACE= PROFILE_ENABLED=false
+[ -z "$TRACE" ] || PIPEBFT_TRACE=/tmp/trace.csv
+[ -z "$PROFILE" ] || PROFILE_ENABLED=true
 OUT=${OUT_DIR:-$HERE/work/results}/$NAME
 TLS=/var/hyperledger/orderer/tls
 mkdir -p "$OUT"
 export ORDERER_IMAGE=pipebft/orderer:$VARIANT PIPELINE_DEPTH=$DEPTH CC_PACKAGE_ID=$(cat "$HERE/work/config/package-id")
 
 now() { python3 -c 'import datetime; print(datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M:%S.%f")[:-3])'; }
-dc() { docker compose --project-directory "$HERE" -f "$COMPOSE" "$@"; }
+OVERRIDE=()
+if [ -n "$RAMDISK" ]; then
+  { echo "services:"; for i in $(seq 1 "$N"); do printf '  orderer%s.example.com:\n    tmpfs:\n      - /var/hyperledger/production\n' "$i"; done; } > "$HERE/work/compose-ramdisk-n$N.yaml"
+  OVERRIDE=(-f "$HERE/work/compose-ramdisk-n$N.yaml")
+fi
+dc() { docker compose --project-directory "$HERE" -f "$COMPOSE" ${OVERRIDE[@]+"${OVERRIDE[@]}"} "$@"; }
 retry() { local n=0; until "$@" >> "$OUT/setup.log" 2>&1; do n=$((n + 1)); [ $n -ge 40 ] && { echo "failed: $*" >&2; return 1; }; sleep 1; done; }
 osn() { local i=$1; shift; docker exec "orderer$i" osnadmin channel "$@" -o localhost:9443 --ca-file $TLS/ca.crt --client-cert $TLS/server.crt --client-key $TLS/server.key; }
+# What the kernel accounted to every container so far: CPU time, and the time its tasks stalled for CPU and IO.
+cgroups() {
+  local c
+  for c in $(seq -f orderer%g 1 "$N") peer0; do
+    docker exec "$c" sh -c 'cd /sys/fs/cgroup && for f in cpu.stat cpu.pressure io.pressure io.stat; do echo "== $f"; cat $f; done' > "$OUT/cg-$1-$c.txt" 2>&1 &
+  done
+  # the whole Docker VM: what all of its processors did, and how long some task waited for one
+  docker exec orderer1 sh -c 'head -1 /proc/stat; nproc; cat /proc/pressure/cpu' > "$OUT/vm-$1.txt" 2>&1 &
+  wait
+}
 peer() { docker exec -e CORE_PEER_MSPCONFIGPATH=/admin/msp peer0 peer "$@"; }
 # Delays the traffic between orderers by half the round trip time in each direction; clients and the peer are
 # not delayed. Orderer 4 gets SLOW4_MS more in both directions.
@@ -75,12 +96,19 @@ retry peer chaincode invoke $ORD -C bench -n kv -c '{"Args":["put","warm","up"]}
 
 TMPL=benchmark.tmpl.yaml; [ -z "$RATE" ] || TMPL=benchmark-rate.tmpl.yaml
 sed -e "s/@DURATION@/$DURATION/" -e "s/@LOAD@/$LOAD/" -e "s/@RATE@/$RATE/" -e "s/@WORKERS@/$WORKERS/" "$HERE/caliper/$TMPL" > "$OUT/benchmark.yaml"
-echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"sync_follow\":$SYNC_FOLLOW,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\",\"orderers\":$N}" > "$OUT/cell.json"
+echo "{\"name\":\"$NAME\",\"variant\":\"$VARIANT\",\"depth\":$DEPTH,\"rtt_ms\":$RTT,\"mode\":\"$MODE\",\"duration_s\":$DURATION,\"load\":$LOAD,\"rate\":\"$RATE\",\"workers\":$WORKERS,\"adaptive_batch\":$ADAPTIVE_BATCH,\"adaptive_depth\":$ADAPTIVE_DEPTH,\"sync_follow\":$SYNC_FOLLOW,\"genesis\":\"$GENESIS\",\"netem_when\":\"$NETEM_WHEN\",\"netem_side\":\"$NETEM_SIDE\",\"slow4_ms\":$SLOW4_MS,\"cpus4\":\"$CPUS4\",\"ghost4\":\"$GHOST4\",\"orderers\":$N,\"ramdisk\":\"$RAMDISK\"}" > "$OUT/cell.json"
 rm -rf "$OUT/lat"; mkdir -p "$OUT/lat"; export LAT_DIR=$OUT/lat
+[ -z "$TRACE" ] || cgroups start
 now > "$OUT/load-start"
 (cd "$HERE/caliper" && npx caliper launch manager --caliper-workspace . --caliper-networkconfig network.yaml \
   --caliper-benchconfig "$OUT/benchmark.yaml" --caliper-flow-only-test --caliper-report-path "$OUT/report.html" > "$OUT/caliper.log" 2>&1) &
 CALIPER=$!
+# the host under the VM (macOS): its processors in the middle of the load, Caliper's workers included
+[ -z "$TRACE" ] || ! command -v top > /dev/null || (sleep 20; top -l 2 -s 15 -n 12 -o cpu 2>/dev/null | awk '/^Processes:/{n++} n==2' > "$OUT/host-top.txt") &
+for i in $PROFILE; do
+  (sleep 25; docker run --rm --network pipebft_bench --entrypoint wget campaign/netem -qO- \
+    "http://172.30.0.1$i:6060/debug/pprof/profile?seconds=20" > "$OUT/cpu-orderer$i.pprof" 2>> "$OUT/setup.log") &
+done
 case "$MODE" in
   follower-crash)
     # docker kill takes the container's address off the network, so a connection attempt to it gets no answer.
@@ -94,8 +122,13 @@ case "$MODE" in
 esac
 wait $CALIPER || echo "caliper exited with an error" >> "$OUT/setup.log"
 now > "$OUT/load-end"
+if [ -n "$TRACE" ]; then
+  cgroups end
+  for i in $(seq 1 "$N"); do docker cp "orderer$i:/tmp/trace.csv" "$OUT/trace-orderer$i.csv" >> "$OUT/setup.log" 2>&1 || true; done
+fi
 
 for c in $(seq -f orderer%g 1 "$N") peer0; do docker logs "$c" > "$OUT/$c.log" 2>&1 || true; done
 python3 "$HERE/parse.py" "$OUT"
 gzip -f "$OUT"/orderer*.log "$OUT/peer0.log"
+[ -z "$TRACE" ] || { python3 "$HERE/trace.py" "$OUT" || true; gzip -f "$OUT"/trace-orderer*.csv; }
 dc down -v --remove-orphans > /dev/null 2>&1 || true

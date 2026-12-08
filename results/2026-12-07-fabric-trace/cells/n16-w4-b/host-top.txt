@@ -1,0 +1,14 @@
+Processes: 534 total, 45 running, 489 sleeping, 
+2026/12/07 19:44:45
+Load Avg: 21.41, 13.73, 11.38 
+CPU usage: 71.27% user, 20.82% sys, 7.90% idle 
+PhysMem: 15G used (2325M wired, 7945M compressor
+PID    COMMAND          %CPU  TIME     #TH    #W
+7400   com.apple.Virtua 479.5 15:27.50 27/10  4/
+0      kernel_task      71.9  17:47:31 676/10 0 
+156    WindowServer     21.7  20:08:24 20/1   4 
+9972   node             17.9  00:08.36 12     1 
+9974   node             16.8  00:07.58 12/4   1 
+9973   node             13.9  00:07.39 12     1 
+28546  com.docker.backe 11.8  03:45:38 115    1 
+9975   node             11.8  00:06.60 12     1 
