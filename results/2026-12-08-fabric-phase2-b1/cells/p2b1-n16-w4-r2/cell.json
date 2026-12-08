@@ -1,0 +1,1 @@
+{"name":"p2b1-n16-w4-r2","variant":"p2b1","depth":4,"rtt_ms":50,"mode":"normal","duration_s":40,"load":400,"rate":"","workers":4,"adaptive_batch":false,"adaptive_depth":false,"sync_follow":false,"genesis":"genesis-n16.block","netem_when":"early","netem_side":"send","slow4_ms":0,"cpus4":"","ghost4":"","orderers":16,"ramdisk":""}
