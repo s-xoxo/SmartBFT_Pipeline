@@ -82,7 +82,7 @@ class Node:
         self.propose, self.ppstore, self.prop, self.prepq, self.prepd = {}, {}, {}, {}, {}
         self.commitq, self.dlv, self.app = {}, {}, {}
         self.rx, self.tx, self.sq, self.sub, self.wal, self.sigv, self.loop, self.sched = [], [], [], [], [], [], [], []
-        self.mar, self.rt = [], []
+        self.mar, self.rt, self.sm, self.rxbusy = [], [], [], []
         opener = gzip.open if path.endswith('.gz') else open
         with opener(path, 'rt') as f:
             for line in f:
@@ -97,8 +97,11 @@ class Node:
                     a = [int(x) for x in p[2:]]
                 except ValueError:
                     continue  # a line cut short by the end of the run
-                if kind == 'rx' and len(a) == 8:
-                    self.rx.append((ts, *a))        # type, view, seq, sender, bytes, wait, source, queue
+                if kind == 'rx' and len(a) in (8, 9):
+                    self.rx.append((ts, *a[:8]))    # type, view, seq, sender, bytes, wait, source, queue
+                    self.rxbusy.append(a[8] if len(a) == 9 else None)  # the part of the wait the view goroutine was busy
+                elif kind == 'sm' and len(a) == 20:
+                    self.sm.append((ts, *a))        # the counters of traceSM (view.go of diag/p2-*)
                 elif kind == 'tx' and len(a) == 5:
                     self.tx.append((ts, *a))        # type, view, seq, dest, bytes
                 elif kind == 'sched':
@@ -155,7 +158,7 @@ def summarize(cell):
     seconds = (end - begin) / 1e9
     inwin = lambda ts: begin <= ts <= end
     out = {'cell': meta['name'], 'orderers': n, 'depth': depth, 'quorum': quorum, 'rtt_ms': meta['rtt_ms'], 'leader': leader,
-           'window': {'seconds': round(seconds, 2), 'sequences': len(seqs)}}
+           'window': {'seconds': round(seconds, 2), 'sequences': len(seqs), 'begin_ns': begin, 'end_ns': end}}
 
     txs = sum(lead.propose[s][3] for s in seqs)
     out['rates'] = {'blocks_per_s': round(len(seqs) / seconds, 2), 'tx_per_s': round(txs / seconds, 1), 'tx_per_block': round(txs / len(seqs), 2)}
@@ -276,6 +279,67 @@ def summarize(cell):
                    'per_seq_per_node': round(sum(1 for i in nodes for e in nodes[i].sigv if e[1] in seqset) / len(seqs) / n, 2)}
     out['app'] = {'deliver': dist([v[1] for i in nodes for s, v in nodes[i].app.items() if s in seqset]),
                   'pool_remove': dist([v[2] for i in nodes for s, v in nodes[i].app.items() if s in seqset])}
+
+    # the state machine (traces of the Phase 2 builds only): how often it passes over the window and for what
+    sm_rows = {i: [r for r in nodes[i].sm if inwin(r[0])] for i in nodes}
+    sm_rows = {i: rows for i, rows in sm_rows.items() if len(rows) > 1}
+    if sm_rows:
+        names = ['msgs', 'sigs', 'passes', 'idle', 'ns_idle', 'windows', 'slots', 'step_prep', 'step_commit', 'votes_prep', 'votes_commit',
+                 'ns_prop', 'ns_prepared', 'ns_deliver', 'ns_broadcast', 'prev_seq', 'late_prep', 'late_commit', 'surplus', 'early']
+        def machine(ids):
+            tot, span, busy_ns = defaultdict(int), 0, 0
+            for i in ids:
+                rows = sm_rows[i]
+                span += rows[-1][0] - rows[0][0]
+                for r in rows[1:]:
+                    for k, name in enumerate(names):
+                        tot[name] += r[1 + k]
+                loops = [r for r in nodes[i].loop if rows[0][0] < r[0] <= rows[-1][0]]
+                busy_ns += sum(r[2] + r[3] + r[4] for r in loops)
+                tot['ns_pass'] += sum(r[4] for r in loops)
+            blocks = len(seqs) / seconds * span / 1e9  # blocks delivered while these nodes were counted, summed over the nodes
+            per = lambda name: round(tot[name] / blocks, 2)
+            share = lambda name: round(tot[name] / max(1, busy_ns), 4)
+            rest = tot['ns_pass'] - tot['ns_prop'] - tot['ns_prepared'] - tot['ns_deliver'] - tot['ns_broadcast']
+            return {'events_per_block': per('msgs') + per('sigs'), 'messages_per_block': per('msgs'), 'verified_per_block': per('sigs'),
+                    'passes_per_block': per('passes'), 'passes_per_message': round(tot['passes'] / max(1, tot['msgs']), 3),
+                    'idle_pass_share': round(tot['idle'] / max(1, tot['passes']), 4),
+                    'idle_pass_us': round(tot['ns_idle'] / max(1, tot['idle']) / 1e3, 2),
+                    'window_walks_per_block': per('windows'), 'slots_looked_at_per_block': per('slots'),
+                    'slots_per_walk': round(tot['slots'] / max(1, tot['windows']), 2),
+                    'step_prepares_per_block': per('step_prep'), 'step_commits_per_block': per('step_commit'),
+                    'prepares_counted_per_block': per('votes_prep'), 'commits_verified_per_block': per('votes_commit'),
+                    'messages_for_delivered_per_block': per('prev_seq'), 'late_prepares_per_block': per('late_prep'),
+                    'late_commits_per_block': per('late_commit'), 'surplus_commits_per_block': per('surplus'), 'early_votes_per_block': per('early'),
+                    'busy_share': round(busy_ns / max(1, span), 4),
+                    'of_busy': {'proposal': share('ns_prop'), 'sign_and_save_commit': share('ns_prepared'), 'deliver': share('ns_deliver'),
+                                'broadcast': share('ns_broadcast'), 'idle_passes': share('ns_idle'),
+                                'rest_of_passes': round(rest / max(1, busy_ns), 4),
+                                'taking_events_in': round((busy_ns - tot['ns_pass']) / max(1, busy_ns), 4)},
+                    'ms_per_block': {'busy': round(busy_ns / blocks / 1e6, 3), 'idle_passes': round(tot['ns_idle'] / blocks / 1e6, 4),
+                                     'rest_of_passes': round(rest / blocks / 1e6, 4)}}
+        out['state_machine'] = {'leader': machine([leader]) if leader in sm_rows else None,
+                                'followers': machine([i for i in sm_rows if i != leader])}
+        # the wait of a message, split: while the view goroutine worked on earlier events, and after it was free
+        split = [(w, b) for i in nodes for (ts, kind, view, seq, sender, size, w, source, queue), b in zip(nodes[i].rx, nodes[i].rxbusy)
+                 if seq in seqset and sender != i and b is not None]
+        if split:
+            total = sum(w for w, b in split)
+            out['rx_wait']['while_view_busy'] = dist([b for w, b in split])
+            out['rx_wait']['after_view_free'] = dist([w - b for w, b in split])
+            out['rx_wait']['busy_share_of_wait'] = round(sum(b for w, b in split) / max(1, total), 4)
+            out['rx_wait']['arrived_while_busy_share'] = round(sum(1 for w, b in split if b > 0) / len(split), 4)
+        # how many passes a drain of the queue would leave: a run of messages taken with others already waiting is one pass
+        runs = taken = 0
+        for i in nodes:
+            prev = 0
+            for ts, kind, view, seq, sender, size, w, source, queue in nodes[i].rx:
+                if not inwin(ts) or source:
+                    continue
+                taken += 1
+                runs += prev == 0
+                prev = queue
+        out['rx_wait']['taken_with_more_waiting_share'] = round(1 - runs / max(1, taken), 4)
 
     # wire encodings of consensus messages, and what the Go runtime reports (traces of the Phase 1 builds only)
     mar = [e for i in nodes for e in nodes[i].mar if inwin(e[0])]

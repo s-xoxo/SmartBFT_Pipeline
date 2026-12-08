@@ -8,6 +8,8 @@
 # GHOST4 (follower-crash: an idle container takes orderer 4's address while it is down), N (orderers, 4 unless
 # setup-n.sh made the network of that size), TRACE (the trace build: keep the event trace of every orderer and the
 # CPU and IO accounting of every container over the load), PROFILE (orderers to take a 20 s CPU profile of, "1 2"),
+# PROFILE_RATES (with PROFILE: the orderers also sample mutex and blocking delays and those two profiles are kept;
+# PROFILE alone keeps the CPU profile and a goroutine dump),
 # RAMDISK (diagnosis only: the orderers keep their WAL and ledger in memory, so that an fsync costs nothing),
 # CGROUPS (keep the CPU and IO accounting of every container over the load for a build without the trace).
 set -euo pipefail
@@ -23,6 +25,9 @@ export ADAPTIVE_BATCH=${ADAPTIVE_BATCH:-false} ADAPTIVE_DEPTH=${ADAPTIVE_DEPTH:-
 export PIPEBFT_TRACE= PROFILE_ENABLED=false
 [ -z "$TRACE" ] || PIPEBFT_TRACE=/tmp/trace.csv
 [ -z "$PROFILE" ] || PROFILE_ENABLED=true
+# the mutex and block profiles need a rate set when the orderer starts (the trace build reads it); with it set
+# the cell is a profiling cell and its rates are not compared with those of the other cells
+export PIPEBFT_PROFILE_RATES=${PROFILE_RATES:-}
 OUT=${OUT_DIR:-$HERE/work/results}/$NAME
 TLS=/var/hyperledger/orderer/tls
 mkdir -p "$OUT"
@@ -108,7 +113,12 @@ CALIPER=$!
 [ -z "$TRACE" ] || ! command -v top > /dev/null || (sleep 20; top -l 2 -s 15 -n 12 -o cpu 2>/dev/null | awk '/^Processes:/{n++} n==2' > "$OUT/host-top.txt") &
 for i in $PROFILE; do
   (sleep 25; docker run --rm --network pipebft_bench --entrypoint wget campaign/netem -qO- \
-    "http://172.30.0.1$i:6060/debug/pprof/profile?seconds=20" > "$OUT/cpu-orderer$i.pprof" 2>> "$OUT/setup.log") &
+    "http://172.30.0.1$i:6060/debug/pprof/profile?seconds=20" > "$OUT/cpu-orderer$i.pprof" 2>> "$OUT/setup.log"
+    [ -z "${PROFILE_RATES:-}" ] || for p in mutex block; do
+      docker run --rm --network pipebft_bench --entrypoint wget campaign/netem -qO- \
+        "http://172.30.0.1$i:6060/debug/pprof/$p" > "$OUT/$p-orderer$i.pprof" 2>> "$OUT/setup.log"; done) &
+  (sleep 30; docker run --rm --network pipebft_bench --entrypoint wget campaign/netem -qO- \
+    "http://172.30.0.1$i:6060/debug/pprof/goroutine?debug=1" > "$OUT/goroutine-orderer$i.txt" 2>> "$OUT/setup.log") &
 done
 case "$MODE" in
   follower-crash)

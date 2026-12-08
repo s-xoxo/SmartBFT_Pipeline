@@ -1,0 +1,50 @@
+File: orderer-p2base
+Build ID: 633989775ad86104ec98657dd7835df252622f54
+Type: cpu
+Time: 2026-12-08 16:47:57 KST
+Duration: 20.02s, Total samples = 3.65s (18.23%)
+Active filters:
+   focus=bft\.\(\*View\)\.run
+Showing nodes accounting for 0.31s, 8.49% of 3.65s total
+Showing top 40 nodes out of 168
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%      0.52s 14.25%  github.com/hyperledger/SmartBFT/internal/bft.(*View).Start.func1
+         0     0%     0%      0.52s 14.25%  github.com/hyperledger/SmartBFT/internal/bft.(*View).run
+         0     0%     0%      0.49s 13.42%  github.com/hyperledger/SmartBFT/internal/bft.(*View).doPhase
+         0     0%     0%      0.48s 13.15%  github.com/hyperledger/SmartBFT/internal/bft.(*View).stepWindow
+         0     0%     0%      0.24s  6.58%  github.com/hyperledger/SmartBFT/internal/bft.(*PersistedState).Save
+         0     0%     0%      0.23s  6.30%  github.com/hyperledger/SmartBFT/pkg/wal.(*WriteAheadLogFile).Append
+         0     0%     0%      0.23s  6.30%  github.com/hyperledger/SmartBFT/pkg/wal.(*WriteAheadLogFile).append
+         0     0%     0%      0.22s  6.03%  github.com/hyperledger/SmartBFT/internal/bft.(*View).processProposal
+         0     0%     0%      0.22s  6.03%  github.com/hyperledger/SmartBFT/internal/bft.(*View).stepPrepares
+     0.15s  4.11%  4.11%      0.15s  4.11%  internal/runtime/syscall/linux.Syscall6
+         0     0%  4.11%      0.15s  4.11%  syscall.RawSyscall6
+         0     0%  4.11%      0.15s  4.11%  syscall.Syscall
+         0     0%  4.11%      0.13s  3.56%  internal/poll.(*FD).Fsync
+         0     0%  4.11%      0.13s  3.56%  os.(*File).Sync
+         0     0%  4.11%      0.12s  3.29%  internal/poll.(*FD).Fsync.func1 (inline)
+         0     0%  4.11%      0.12s  3.29%  internal/poll.ignoringEINTR (inline)
+         0     0%  4.11%      0.12s  3.29%  runtime.mallocgc
+         0     0%  4.11%      0.12s  3.29%  syscall.Fsync
+     0.10s  2.74%  6.85%      0.10s  2.74%  runtime.memclrNoHeapPointers
+         0     0%  6.85%      0.09s  2.47%  github.com/hyperledger/fabric/orderer/consensus/smartbft.ProposalToBlock
+         0     0%  6.85%      0.08s  2.19%  runtime.makeslice
+         0     0%  6.85%      0.07s  1.92%  go.uber.org/zap.(*SugaredLogger).log
+         0     0%  6.85%      0.06s  1.64%  encoding/asn1.Unmarshal (inline)
+         0     0%  6.85%      0.06s  1.64%  encoding/asn1.UnmarshalWithParams
+     0.01s  0.27%  7.12%      0.06s  1.64%  encoding/asn1.parseField
+         0     0%  7.12%      0.06s  1.64%  github.com/hyperledger/SmartBFT/pkg/types.Proposal.Digest
+         0     0%  7.12%      0.06s  1.64%  github.com/hyperledger/fabric-lib-go/common/flogging.(*FabricLogger).Infof
+         0     0%  7.12%      0.06s  1.64%  go.uber.org/zap.(*SugaredLogger).Infof (inline)
+         0     0%  7.12%      0.06s  1.64%  runtime.mallocgcLarge
+         0     0%  7.12%      0.06s  1.64%  runtime.memclrNoHeapPointersChunked
+         0     0%  7.12%      0.05s  1.37%  crypto/internal/fips140/sha256.(*Digest).Write
+         0     0%  7.12%      0.05s  1.37%  crypto/internal/fips140/sha256.block
+     0.05s  1.37%  8.49%      0.05s  1.37%  crypto/internal/fips140/sha256.blockSHA2
+         0     0%  8.49%      0.05s  1.37%  github.com/hyperledger/SmartBFT/internal/bft.(*View).applicationVerify
+         0     0%  8.49%      0.05s  1.37%  github.com/hyperledger/SmartBFT/internal/bft.(*View).verifyProposal
+         0     0%  8.49%      0.05s  1.37%  github.com/hyperledger/SmartBFT/pkg/types.computeDigest
+         0     0%  8.49%      0.05s  1.37%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Core).Write
+         0     0%  8.49%      0.05s  1.37%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).VerifyProposalAfter
+         0     0%  8.49%      0.05s  1.37%  go.uber.org/zap/zapcore.(*CheckedEntry).Write
+         0     0%  8.49%      0.04s  1.10%  google.golang.org/protobuf/proto.MarshalOptions.marshal

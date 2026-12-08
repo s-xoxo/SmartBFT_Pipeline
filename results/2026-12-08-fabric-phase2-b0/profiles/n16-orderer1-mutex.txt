@@ -1,0 +1,48 @@
+File: orderer-p2base
+Build ID: 633989775ad86104ec98657dd7835df252622f54
+Type: delay
+Time: 2026-12-08 16:48:17 KST
+Showing nodes accounting for 33.36s, 99.75% of 33.44s total
+Dropped 325 nodes (cum <= 0.17s)
+Showing top 40 nodes out of 158
+      flat  flat%   sum%        cum   cum%
+    16.72s 50.00% 50.00%     16.72s 50.00%  runtime.unlock (partial-inline)
+    16.64s 49.75% 99.75%     16.64s 49.75%  sync.(*Mutex).Unlock (partial-inline)
+         0     0% 99.75%     15.98s 47.79%  google.golang.org/grpc.(*Server).handleStream
+         0     0% 99.75%     15.98s 47.79%  google.golang.org/grpc.(*Server).serveStreams.func2.1
+         0     0% 99.75%     15.98s 47.79%  github.com/hyperledger/fabric/common/grpclogging.StreamServerInterceptor.func1
+         0     0% 99.75%     15.98s 47.79%  github.com/hyperledger/fabric/common/grpcmetrics.StreamServerInterceptor.func1
+         0     0% 99.75%     15.98s 47.79%  google.golang.org/grpc.(*Server).processRPC
+         0     0% 99.75%     15.98s 47.79%  google.golang.org/grpc.chainStreamInterceptors.func1
+         0     0% 99.75%     15.98s 47.79%  google.golang.org/grpc.getChainStreamHandler.func1
+         0     0% 99.75%     14.57s 43.56%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Core).Write
+         0     0% 99.75%     14.57s 43.56%  go.uber.org/zap/zapcore.(*CheckedEntry).Write
+         0     0% 99.75%     14.56s 43.55%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Logging).Write
+         0     0% 99.75%     14.56s 43.55%  go.uber.org/zap/zapcore.(*lockedWriteSyncer).Write
+         0     0% 99.75%     11.49s 34.36%  runtime.mcall
+         0     0% 99.75%      9.88s 29.56%  github.com/hyperledger/fabric-protos-go-apiv2/orderer._AtomicBroadcast_Broadcast_Handler
+         0     0% 99.75%      9.88s 29.56%  github.com/hyperledger/fabric/orderer/common/broadcast.(*Handler).Handle
+         0     0% 99.75%      9.88s 29.56%  github.com/hyperledger/fabric/orderer/common/server.(*ThrottlingAtomicBroadcast).Broadcast
+         0     0% 99.75%      9.88s 29.56%  github.com/hyperledger/fabric/orderer/common/server.(*server).Broadcast
+         0     0% 99.75%      9.13s 27.31%  go.uber.org/zap.(*SugaredLogger).log
+         0     0% 99.75%      8.68s 25.97%  runtime.park_m
+         0     0% 99.75%      8.66s 25.89%  github.com/hyperledger/fabric-lib-go/common/flogging.(*FabricLogger).Warningf (inline)
+         0     0% 99.75%      8.66s 25.89%  go.uber.org/zap.(*SugaredLogger).Warnf (inline)
+         0     0% 99.75%      6.72s 20.09%  runtime.schedule
+         0     0% 99.75%      5.72s 17.12%  runtime.findRunnable
+         0     0% 99.75%      2.58s  7.72%  runtime.wakep
+         0     0% 99.75%      2.53s  7.58%  runtime.systemstack
+         0     0% 99.75%      2.51s  7.51%  runtime.goschedImpl
+         0     0% 99.75%      2.30s  6.88%  runtime.gosched_m
+         0     0% 99.75%      2.09s  6.26%  runtime.selparkcommit
+         0     0% 99.75%      1.89s  5.64%  runtime.injectglist
+         0     0% 99.75%      1.62s  4.84%  runtime.injectglist.func1
+         0     0% 99.75%      1.47s  4.41%  runtime.selectgo
+         0     0% 99.75%      1.47s  4.39%  runtime.send
+         0     0% 99.75%      1.45s  4.33%  runtime.selunlock
+         0     0% 99.75%      1.26s  3.76%  _.goready.func1
+         0     0% 99.75%      1.26s  3.76%  runtime.goready (inline)
+         0     0% 99.75%      1.26s  3.76%  runtime.ready
+         0     0% 99.75%      1.23s  3.67%  runtime.chansend
+         0     0% 99.75%      1.23s  3.67%  runtime.selectnbsend
+         0     0% 99.75%      1.13s  3.37%  github.com/hyperledger/fabric/orderer/common/multichannel.(*BlockWriter).WriteBlock.func1

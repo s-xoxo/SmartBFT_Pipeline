@@ -1,0 +1,4 @@
+goroutine profile: total 132
+goroutines in View.run: 1
+largest groups (count):
+24 14 10 10 10 8 8 8 

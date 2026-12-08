@@ -1,0 +1,48 @@
+File: orderer-p2base
+Build ID: 633989775ad86104ec98657dd7835df252622f54
+Type: delay
+Time: 2026-12-08 16:48:17 KST
+Showing nodes accounting for 26.80s, 99.92% of 26.83s total
+Dropped 343 nodes (cum <= 0.13s)
+Showing top 40 nodes out of 118
+      flat  flat%   sum%        cum   cum%
+    17.85s 66.53% 66.53%     17.85s 66.56%  sync.(*Mutex).Unlock (partial-inline)
+         0     0% 66.53%     15.46s 57.64%  github.com/hyperledger/fabric/common/grpclogging.StreamServerInterceptor.func1
+         0     0% 66.53%     15.46s 57.64%  github.com/hyperledger/fabric/common/grpcmetrics.StreamServerInterceptor.func1
+         0     0% 66.53%     15.46s 57.64%  google.golang.org/grpc.(*Server).handleStream
+         0     0% 66.53%     15.46s 57.64%  google.golang.org/grpc.(*Server).processRPC
+         0     0% 66.53%     15.46s 57.64%  google.golang.org/grpc.(*Server).serveStreams.func2.1
+         0     0% 66.53%     15.46s 57.64%  google.golang.org/grpc.chainStreamInterceptors.func1
+         0     0% 66.53%     15.46s 57.64%  google.golang.org/grpc.getChainStreamHandler.func1
+         0     0% 66.53%     12.77s 47.60%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Core).Write
+         0     0% 66.53%     12.77s 47.60%  github.com/hyperledger/fabric-lib-go/common/flogging.(*Logging).Write
+         0     0% 66.53%     12.77s 47.60%  go.uber.org/zap/zapcore.(*CheckedEntry).Write
+         0     0% 66.53%     12.77s 47.60%  go.uber.org/zap/zapcore.(*lockedWriteSyncer).Write
+         0     0% 66.53%      9.38s 34.95%  github.com/hyperledger/fabric-protos-go-apiv2/orderer._AtomicBroadcast_Broadcast_Handler
+         0     0% 66.53%      9.38s 34.95%  github.com/hyperledger/fabric/orderer/common/broadcast.(*Handler).Handle
+         0     0% 66.53%      9.38s 34.95%  github.com/hyperledger/fabric/orderer/common/server.(*ThrottlingAtomicBroadcast).Broadcast
+         0     0% 66.53%      9.38s 34.95%  github.com/hyperledger/fabric/orderer/common/server.(*server).Broadcast
+     8.96s 33.38% 99.92%      8.96s 33.38%  runtime.unlock (partial-inline)
+         0     0% 99.92%      7.81s 29.12%  go.uber.org/zap.(*SugaredLogger).log
+         0     0% 99.92%      7.47s 27.84%  github.com/hyperledger/fabric-lib-go/common/flogging.(*FabricLogger).Warningf (inline)
+         0     0% 99.92%      7.47s 27.84%  go.uber.org/zap.(*SugaredLogger).Warnf (inline)
+         0     0% 99.92%      5.80s 21.62%  runtime.mcall
+         0     0% 99.92%      3.69s 13.75%  runtime.schedule
+         0     0% 99.92%      3.65s 13.62%  github.com/hyperledger/fabric/orderer/common/multichannel.(*BlockWriter).WriteBlock.func1
+         0     0% 99.92%      3.53s 13.15%  runtime.park_m
+         0     0% 99.92%      3.51s 13.09%  runtime.findRunnable
+         0     0% 99.92%      2.05s  7.63%  runtime.goschedImpl
+         0     0% 99.92%      2.01s  7.51%  runtime.gosched_m
+         0     0% 99.92%      1.80s  6.72%  github.com/hyperledger/fabric/orderer/common/broadcast.(*Handler).ProcessMessage
+         0     0% 99.92%      1.67s  6.21%  runtime.injectglist
+         0     0% 99.92%      1.63s  6.08%  runtime.selectgo
+         0     0% 99.92%      1.63s  6.06%  runtime.selunlock
+         0     0% 99.92%      1.51s  5.62%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*BFTChain).Order
+         0     0% 99.92%      1.51s  5.62%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*BFTChain).submit
+         0     0% 99.92%      1.50s  5.60%  github.com/hyperledger/SmartBFT/pkg/consensus.(*Consensus).SubmitRequest
+         0     0% 99.92%      1.50s  5.58%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).SubmitRequest
+         0     0% 99.92%      1.48s  5.53%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).addRequest
+         0     0% 99.92%      1.48s  5.53%  github.com/hyperledger/SmartBFT/internal/bft.(*Pool).Submit
+         0     0% 99.92%      1.39s  5.18%  sync.(*RWMutex).Unlock
+         0     0% 99.92%      1.29s  4.79%  runtime.injectglist.func1
+         0     0% 99.92%      1.26s  4.71%  github.com/hyperledger/SmartBFT/internal/bft.(*Pool).Submit.deferwrap1

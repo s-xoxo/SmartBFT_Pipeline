@@ -35,6 +35,7 @@ x-orderer-env: &orderer-env
   ORDERER_CONSENSUS_SYNCFOLLOW: ${SYNC_FOLLOW:-false}
   # the trace build only: the file its event trace goes to (empty: no trace), and the pprof endpoint
   PIPEBFT_TRACE: ${PIPEBFT_TRACE:-}
+  PIPEBFT_PROFILE_RATES: ${PIPEBFT_PROFILE_RATES:-}
   ORDERER_GENERAL_PROFILE_ENABLED: ${PROFILE_ENABLED:-false}
   ORDERER_GENERAL_PROFILE_ADDRESS: 0.0.0.0:6060
 

@@ -1,0 +1,25 @@
+File: orderer-p2base
+Build ID: 633989775ad86104ec98657dd7835df252622f54
+Type: delay
+Time: 2026-12-08 16:47:13 KST
+Active filters:
+   focus=bft\.\(\*View\)\.run
+Showing nodes accounting for 27.95s, 1.47% of 1906.82s total
+Dropped 27 nodes (cum <= 9.53s)
+      flat  flat%   sum%        cum   cum%
+         0     0%     0%     27.95s  1.47%  github.com/hyperledger/SmartBFT/internal/bft.(*View).Start.func1
+         0     0%     0%     27.95s  1.47%  github.com/hyperledger/SmartBFT/internal/bft.(*View).run
+    25.59s  1.34%  1.34%     25.59s  1.34%  runtime.selectgo
+         0     0%  1.34%      4.86s  0.26%  github.com/hyperledger/SmartBFT/internal/bft.(*View).doPhase
+         0     0%  1.34%      2.51s  0.13%  github.com/hyperledger/SmartBFT/internal/bft.(*Controller).Decide
+         0     0%  1.34%      2.51s  0.13%  github.com/hyperledger/SmartBFT/internal/bft.(*View).tryDeliver
+         0     0%  1.34%      2.35s  0.12%  github.com/hyperledger/SmartBFT/internal/bft.(*View).stepWindow
+         0     0%  1.34%      2.28s  0.12%  github.com/hyperledger/SmartBFT/internal/bft.(*View).processProposal
+         0     0%  1.34%      2.22s  0.12%  github.com/hyperledger/SmartBFT/internal/bft.(*View).applicationVerify
+         0     0%  1.34%      2.22s  0.12%  github.com/hyperledger/SmartBFT/internal/bft.(*View).verifyProposal
+         0     0%  1.34%      2.22s  0.12%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).verifyBlock
+         0     0%  1.34%      2.22s  0.12%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).verifyBlockDataAndMetadata
+         0     0%  1.34%      2.22s  0.12%  github.com/hyperledger/fabric/orderer/consensus/smartbft.validateTransactions
+     2.22s  0.12%  1.46%      2.22s  0.12%  sync.(*WaitGroup).Wait
+         0     0%  1.46%      2.21s  0.12%  github.com/hyperledger/fabric/orderer/consensus/smartbft.(*Verifier).VerifyProposalAfter
+     0.14s 0.0073%  1.47%      0.14s 0.0073%  sync.(*Mutex).Lock (inline)
